@@ -194,6 +194,11 @@
         .tabs::-webkit-scrollbar { height: 0; }
         .tabs { scrollbar-width: none; }
 
+        /* Esconde o menu central (tabs) inicialmente */
+        .tabs.hidden-tabs {
+            display: none !important;
+        }
+
         .tab-btn {
             background: transparent;
             color: var(--bone-dim);
@@ -4555,7 +4560,7 @@
             </div>
 
             <!-- NAVEGAÇÃO HORIZONTAL (centralizada na barra fixa) -->
-            <nav class="tabs" role="tablist">
+            <nav class="tabs header-tabs hidden-tabs" role="tablist">
                 <button class="tab-btn active" data-tab="identidade" type="button">Dados Pessoais</button>
                 <button class="tab-btn" data-tab="atributos" type="button">Atributos</button>
                 <button class="tab-btn" data-tab="grimoire" type="button">Grimório</button>
@@ -4574,6 +4579,9 @@
             <aside class="sidebar" role="navigation" aria-label="Navegação da ficha">
                 <button type="button" class="sidebar-item active" data-sidebar="ficha-completa">
                     <span class="icon">📁</span>Resumo da Ficha
+                </button>
+                <button type="button" class="sidebar-item" data-sidebar="dados-pessoais">
+                    <span class="icon">🆔</span>Dados Pessoais
                 </button>
                 <button type="button" class="sidebar-item" data-sidebar="combate">
                     <span class="icon">⚔️</span>Combate
@@ -8275,9 +8283,17 @@ function renderIdentity() {
 
         function setupResumoSidebar() {
             const rightPanel = document.querySelector('.right-panel');
+            const headerTabs = document.querySelector('.header-tabs');
             const sync = () => {
                 const active = document.querySelector('.sidebar-item.active');
                 const isResumo = active && active.dataset.sidebar === 'ficha-completa';
+                const isDadosPessoais = active && active.dataset.sidebar === 'dados-pessoais';
+
+                // Mostra o menu central apenas quando está na aba Dados Pessoais
+                if (headerTabs) {
+                    headerTabs.classList.toggle('hidden-tabs', !isDadosPessoais);
+                }
+
                 if (rightPanel) rightPanel.classList.toggle('hidden', !isResumo);
                 if (isResumo) renderResumo();
             };
@@ -8290,6 +8306,17 @@ function renderIdentity() {
                     const targetPanel = document.getElementById(btn.dataset.sidebar);
                     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
                     if (targetPanel) targetPanel.classList.add('active');
+
+                    // Se clicou em "Dados Pessoais", ativa a aba "identidade" do menu central
+                    if (btn.dataset.sidebar === 'dados-pessoais') {
+                        const tabBtn = document.querySelector('.tab-btn[data-tab="identidade"]');
+                        if (tabBtn) {
+                            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                            tabBtn.classList.add('active');
+                            const idPanel = document.getElementById('identidade');
+                            if (idPanel) idPanel.classList.add('active');
+                        }
+                    }
 
                     // Esconde o painel direito quando não está na aba Resumo
                     sync();
