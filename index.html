@@ -5440,24 +5440,9 @@
 
                                     <button type="button" class="cb-die" id="cbDieFace" data-sides="20" data-state="" aria-label="Rolar o dado selecionado">
                                         <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-                                            <!-- Símbolo tradicional do D20 (icosaedro) - apenas contorno, vazado -->
-                                            <!-- Contorno exterior -->
-                                            <polygon points="50,8 88,29 88,71 50,92 12,71 12,29" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-                                            <!-- Linhas internas principais (faces do icosaedro) -->
-                                            <g stroke="#000" stroke-width="2" stroke-linejoin="round" fill="none">
-                                                <line x1="50" y1="8" x2="50" y2="29"/>
-                                                <line x1="50" y1="8" x2="88" y2="29"/>
-                                                <line x1="50" y1="8" x2="12" y2="29"/>
-                                                <line x1="50" y1="8" x2="50" y2="71"/>
-                                                <line x1="50" y1="8" x2="88" y2="71"/>
-                                                <line x1="50" y1="8" x2="12" y2="71"/>
-                                                <line x1="20" y1="50" x2="80" y2="50"/>
-                                                <line x1="50" y1="50" x2="88" y2="71"/>
-                                                <line x1="50" y1="50" x2="12" y2="71"/>
-                                                <line x1="50" y1="50" x2="50" y2="92"/>
-                                                <line x1="20" y1="50" x2="50" y2="92"/>
-                                                <line x1="80" y1="50" x2="50" y2="92"/>
-                                            </g>
+                                            <!-- Símbolo tradicional do D20 (icosaedro) - vazio, apenas contorno -->
+                                            <polygon id="cbDiePoly" points="50,8 88,29 88,71 50,92 12,71 12,29" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+                                            <polyline id="cbDieInner" points="" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
                                         </svg>
                                         <span class="cb-die-inner">
                                             <span class="cb-die-face" id="cbDieNum">D20</span>
@@ -7883,18 +7868,18 @@ function updateOrganizationDetails(organization) {
             8:   '50,8 88,50 50,92 12,50',
             10:  '50,8 89,38 74,88 26,88 11,38',
             12:  '50,8 84,29 84,71 50,92 16,71 16,29',
-            20:  '50,92 90,14 10,14',
+            20:  '50,8 88,29 88,71 50,92 12,71 12,29',
             100: '50,8 74.7,16 89.9,37 89.9,63 74.7,84 50,92 25.3,84 10.1,63 10.1,37 25.3,16'
         };
-        // Linhas internas de cada poliedro (detalhe visual)
+        // Linhas internas de cada poliedro (detalhe visual) - vazado, sem linhas internas
         const CB_DICE_INNER = {
-            4:   '50,8 50,86 10,86',
-            6:   '18,18 82,82',
-            8:   '12,50 88,50',
-            10:  '11,38 74,88',
-            12:  '16,29 84,71',
-            20:  '50,92 50,14',
-            100: '50,8 50,92'
+            4:   '',
+            6:   '',
+            8:   '',
+            10:  '',
+            12:  '',
+            20:  '',
+            100: ''
         };
         let cbDiceFocus = 20;      // dado selecionado (aparece no centro)
         let cbDiceMode = 'normal'; // normal | vantagem | desvantagem
