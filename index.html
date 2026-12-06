@@ -4739,24 +4739,50 @@
             </div>
         </header>
 
-        <!-- MENU LATERAL ESQUERDO (abre ao clicar no logo) -->
-        <nav class="menu-sidebar" id="menuSidebar" aria-hidden="true">
-            <button type="button" class="menu-close" id="menuClose" aria-label="Fechar menu">×</button>
-            <ul class="menu-list">
-                <li><button type="button" class="menu-item active" data-sidebar="ficha-completa"><span class="menu-icon">📁</span>Resumo da Ficha</button></li>
-                <li><button type="button" class="menu-item" data-sidebar="dados-pessoais"><span class="menu-icon">🆔</span>Dados Pessoais</button></li>
-                <li><button type="button" class="menu-item" data-sidebar="combate"><span class="menu-icon">⚔️</span>Combate</button></li>
-                <li><button type="button" class="menu-item" data-sidebar="investigacao"><span class="menu-icon">🔍</span>Investigação</button></li>
-                <li><button type="button" class="menu-item" data-sidebar="configuracoes"><span class="menu-icon">⚙️</span>Configurações</button></li>
-            </ul>
-            <div class="menu-footer">
-                <span>ABSCONDITUS · SISTEMA DE FICHA v1.0</span>
-                <span style="color:var(--blood-bright); font-size: .7rem;">SOMENTE USO INTERNO</span>
-            </div>
-        </nav>
+        <!-- LAYOUT PRINCIPAL: SIDEBAR + CONTEÚDO -->
+        <div class="dossier-body">
+            <aside class="sidebar" role="navigation" aria-label="Navegação da ficha">
+                <button type="button" class="sidebar-item active" data-sidebar="ficha-completa">
+                    <span class="icon">📁</span>Resumo da Ficha
+                </button>
+                <button type="button" class="sidebar-item" data-sidebar="dados-pessoais">
+                    <span class="icon">🆔</span>Dados Pessoais
+                </button>
+                <button type="button" class="sidebar-item" data-sidebar="combate">
+                    <span class="icon">⚔️</span>Combate
+                </button>
+                <button type="button" class="sidebar-item" data-sidebar="investigacao">
+                    <span class="icon">🔍</span>Investigação
+                </button>
+                <div class="sidebar-divider"></div>
+                <button type="button" class="sidebar-item" data-sidebar="configuracoes">
+                    <span class="icon">⚙️</span>Configurações
+                </button>
+                <div class="sidebar-footer">
+                    ABSCONDITUS · SISTEMA DE FICHA v1.0<br>
+                    <span style="color:var(--blood-bright)">SOMENTE USO INTERNO</span>
+                </div>
+            </aside>
 
-        <div class="menu-backdrop" id="menuBackdrop"></div>
+            <!-- MENU LATERAL DESLIZANTE (overlay ao clicar no logo) -->
+            <nav class="menu-sidebar" id="menuSidebar" aria-hidden="true">
+                <button type="button" class="menu-close" id="menuClose" aria-label="Fechar menu">×</button>
+                <ul class="menu-list">
+                    <li><button type="button" class="menu-item active" data-sidebar="ficha-completa"><span class="menu-icon">📁</span>Resumo da Ficha</button></li>
+                    <li><button type="button" class="menu-item" data-sidebar="dados-pessoais"><span class="menu-icon">🆔</span>Dados Pessoais</button></li>
+                    <li><button type="button" class="menu-item" data-sidebar="combate"><span class="menu-icon">⚔️</span>Combate</button></li>
+                    <li><button type="button" class="menu-item" data-sidebar="investigacao"><span class="menu-icon">🔍</span>Investigação</button></li>
+                    <li><button type="button" class="menu-item" data-sidebar="configuracoes"><span class="menu-icon">⚙️</span>Configurações</button></li>
+                </ul>
+                <div class="menu-footer">
+                    <span>ABSCONDITUS · SISTEMA DE FICHA v1.0</span>
+                    <span style="color:var(--blood-bright); font-size: .7rem;">SOMENTE USO INTERNO</span>
+                </div>
+            </nav>
 
+            <div class="menu-backdrop" id="menuBackdrop"></div>
+
+            <!-- LAYOUT PRINCIPAL: CONTEÚDO -->
             <main class="main-content" role="main">
                 <!-- ============ RESUMO (NOVA ABA PRINCIPAL) ============ -->
                 <section id="ficha-completa" class="tab-panel active">
@@ -5534,9 +5560,9 @@
                     </section>
                 </div>
             </section>
-</main>
+        </main>
 
-            <!-- PAINEL CONTEXTUAL À DIREITA: STATUS RÁPIDO -->
+        <!-- PAINEL CONTEXTUAL À DIREITA: STATUS RÁPIDO -->
             <aside class="right-panel" data-right-panel="ficha-completa">
                 <div class="panel-card rp-status">
                     <h2><span class="icon">📈</span>Status Rápido</h2>
@@ -5606,6 +5632,7 @@
                     </div>
                 </div>
             </aside>
+        </div>
         </div>
 
     </div>
