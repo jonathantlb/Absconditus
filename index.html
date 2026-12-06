@@ -5291,26 +5291,46 @@
 
                 <div class="card">
                     <h2>Pistas</h2>
+                    <div class="field-row-col"><label>Nova pista</label><input type="text" class="input" placeholder="Descreva a pista encontrada" data-field="investigacao.pistaNova"></div>
+                    <button type="button" class="btn-add" data-add="pistas">+ Adicionar pista ao catálogo</button>
                     <div id="pistasList" class="dyn-list"></div>
-                    <button type="button" class="btn-add" data-add="pistas">+ Adicionar pista</button>
                 </div>
 
                 <div class="card">
                     <h2>Suspeitos</h2>
+                    <div class="field-row-col"><label>Nome do suspeito</label><input type="text" class="input" placeholder="Nome do suspeito" data-field="investigacao.suspeitoNovo"></div>
+                    <button type="button" class="btn-add" data-add="suspeitos">+ Adicionar suspeito ao catálogo</button>
                     <div id="suspeitosList" class="dyn-list"></div>
-                    <button type="button" class="btn-add" data-add="suspeitos">+ Adicionar suspeito</button>
                 </div>
 
                 <div class="card">
                     <h2>Locais</h2>
+                    <div class="field-row-col"><label>Nome do local</label><input type="text" class="input" placeholder="Nome do local visitado" data-field="investigacao.localNovo"></div>
+                    <button type="button" class="btn-add" data-add="locais">+ Adicionar local ao catálogo</button>
                     <div id="locaisList" class="dyn-list"></div>
-                    <button type="button" class="btn-add" data-add="locais">+ Adicionar local</button>
                 </div>
 
                 <div class="card">
                     <h2>Entidades Envolvidas</h2>
+                    <div class="field-row-col"><label>Nome da entidade</label><input type="text" class="input" placeholder="Nome da entidade" data-field="investigacao.entidadeNova"></div>
+                    <button type="button" class="btn-add" data-add="entidades">+ Adicionar entidade ao catálogo</button>
                     <div id="entidadesList" class="dyn-list"></div>
-                    <button type="button" class="btn-add" data-add="entidades">+ Adicionar entidade</button>
+                </div>
+
+                <div class="card">
+                    <h2>Bestiário</h2>
+                    <p class="hint">Catálogo de criaturas encontradas — anote fraquezas, poderes e como lidar.</p>
+                    <div class="bestiario-form">
+                        <div class="field-row-col"><label>Nome da Criatura</label><input type="text" class="input" data-field="bestiario.nome" placeholder="Ex: Lobisomem, Vampiro, etc."></div>
+                        <div class="field-row-col"><label>Tipo / Classificação</label><input type="text" class="input" data-field="bestiario.tipo" placeholder="Ex: Morto-vivo, Fada, Demônio."></div>
+                        <div class="field-row-col span2"><label>Fraquezas</label><textarea class="input textarea-md" data-field="bestiario.fraquezas" rows="3" placeholder="O que enfraquece ou machuca a criatura."></textarea></div>
+                        <div class="field-row-col span2"><label>Poderes / Habilidades</label><textarea class="input textarea-md" data-field="bestiario.poderes" rows="3" placeholder="O que a criatura é capaz de fazer."></textarea></div>
+                        <div class="field-row-col span2"><label>Como Lidar</label><textarea class="input textarea-md" data-field="bestiario.como_lidar" rows="3" placeholder="Táticas, rituais, itens ou estratégias para derrotar ou contornar."></textarea></div>
+                        <div class="field-row-col span2"><label>Anotações</label><textarea class="input textarea-md" data-field="bestiario.anotacoes" rows="3" placeholder="Outras informações relevantes."></textarea></div>
+                        <button type="button" class="btn-save-best" data-action="salvar-bestiario">💾 Salvar Criatura</button>
+                    </div>
+                    <div id="bestiarioList" class="dyn-list"></div>
+                    <button type="button" class="btn-add" data-add="bestiario">+ Adicionar ao Catálogo</button>
                 </div>
             </section>
             <!-- ============ COMBATE ============ -->
@@ -5927,6 +5947,7 @@
                 pactos: [],
                 relacionamentos: [],
                 subjugacoes: [],
+                bestiario: [],
                 fama,
                 reputacao: '',
                 diario: { casos: '', entidades: '', objetos: '', pessoas: '', segredos: '' },
@@ -7776,7 +7797,15 @@ function updateOrganizationDetails(organization) {
                 { id: 'invocationList', key: 'invocacoes', fields: [{ key: 'nome', label: 'Nome da Invocação' }, { key: 'custo', label: 'Custo SP' }] },
                 { id: 'pactList', key: 'pactos', fields: [{ key: 'entidade', label: 'Entidade' }, { key: 'pacto', label: 'Termos do Pacto' }] },
                 { id: 'relationshipList', key: 'relacionamentos', fields: [{ key: 'nome', label: 'NPC / Aliado' }, { key: 'status', label: 'Relação' }] },
-                { id: 'subjugationList', key: 'subjugacoes', fields: [{ key: 'entidade', label: 'Entidade' }, { key: 'subjugacao', label: 'Tipo de Subjugação' }] }
+                { id: 'subjugationList', key: 'subjugacoes', fields: [{ key: 'entidade', label: 'Entidade' }, { key: 'subjugacao', label: 'Tipo de Subjugação' }] },
+                { id: 'bestiarioList', key: 'bestiario', fields: [
+                    { key: 'nome', label: 'Nome da Criatura' },
+                    { key: 'tipo', label: 'Tipo / Classificação' },
+                    { key: 'fraquezas', label: 'Fraquezas' },
+                    { key: 'poderes', label: 'Poderes / Habilidades' },
+                    { key: 'como_lidar', label: 'Como Lidar' },
+                    { key: 'anotacoes', label: 'Anotações' }
+                ]}
             ];
 
             configs.forEach(cfg => {
@@ -8992,7 +9021,7 @@ function renderIdentity() {
         };
         const eqSvg = k => `<svg class="eq-svg" viewBox="0 0 200 120" fill="currentColor" stroke="none" aria-hidden="true">${EQ_ICONS[k] || EQ_ICONS.sword}</svg>`;
 
-        const EQ_CATS = [['armas-brancas', 'Armas Brancas'], ['granadas', 'Granadas'], ['armas-fogo', 'Armas de Fogo'], ['itens-superno', 'Itens Superno'], ['consumiveis', 'Consumíveis'], ['lendarias', 'Armas Superno Lendárias'], ['equipados', 'Equipados']];
+        const EQ_CATS = [['armas-brancas', 'Armas Brancas'], ['arremessaveis', 'Arremessáveis'], ['armas-fogo', 'Armas de Fogo'], ['itens-superno', 'Itens Superno'], ['consumiveis', 'Consumíveis'], ['lendarias', 'Armas Superno Lendárias'], ['equipados', 'Equipados']];
         const EQ_FORM = 'Dano = dados da arma + Atributo + Habilidade relevante. Ex.: uma arma de 2D6 com Destreza 4 e Habilidade 4 usa 2D6 + 4 + 4.';
         const EQ_BLEED = 'Sangramento (crítico 20): 1D4 por turno até curado, acumula até 2× (2D4/turno). Teste de Medicina CD 12, ou Kit Médico + Medicina CD 10, encerra.';
         const EQ_ITEMS = [];
@@ -9010,9 +9039,7 @@ function renderIdentity() {
          ['C', 'Rapieira', 'rapier', 'Média', '2D6', 'Destreza', 'Sangramento no crítico 20|Favorece estocadas|Crítico 19-20 se o alvo estiver desprevenido'],
          ['C', 'Machado 1 mão', 'axe', 'Grande', '2D6+1', 'Força', 'Sangramento no crítico 20'],
          ['B', 'Machado 2 mãos', 'axe2', 'Muito grande', '3D6', 'Força', 'Sangramento no crítico 20|Requer duas mãos|−2 Agilidade na iniciativa'],
-         ['E', 'Faca', 'knife', 'Leve', '1D6', 'Destreza', 'Sangramento no crítico 20'],
          ['D', 'Adaga', 'dagger', 'Leve', '1D6+1', 'Destreza', 'Sangramento no crítico 20'],
-         ['E', 'Estrelas ninja', 'shuriken', 'Leve', '1D6', 'Destreza', 'Sangramento no crítico 20|Arremesso usa Precisão'],
          ['D', 'Arco & Flecha', 'bow', 'Médio', '2D6', 'Precisão', 'Sangramento no crítico 20|Longo alcance'],
          ['E', 'Bastão curto', 'baton', 'Médio', '1D6+1', 'Força', 'Contundente; sem sangramento|Causa Atordoamento se dano > Força do alvo'],
          ['D', 'Bastão longo', 'baton2', 'Grande', '2D6', 'Força', 'Contundente; sem sangramento|Causa Atordoamento'],
@@ -9024,11 +9051,16 @@ function renderIdentity() {
          ['B', 'Rifle de assalto', 'rifle', '3D6+2', 'Precisão', 'Médio / longo', 'Sangramento no crítico 20'],
          ['A', 'Rifle de precisão', 'sniper', '4D6+3', 'Precisão', 'Longo', 'Sangramento no crítico 20|Requer 1 ação para mirar (+2 Precisão no disparo)']
         ].forEach(([rk, nome, icon, dano, atr, alc, rg]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'armas-fogo', cls: 'Arma de fogo', dano, atr, t3: ['Alcance', alc], regras: rg.split('|'), info: [EQ_FORM, 'No crítico 20, armas de fogo aplicam 1D4 de Sangramento por turno até o alvo ser curado (máximo 2D4).'], req: 'Atributo: Precisão · Dados + Atributo + Habilidade' }));
+        // arremessáveis: rank, nome, ícone, classe, porte/raio, dano, atributo, efeitos
+        // Arremessáveis leves (Faca, Estrelas ninja) usam o mesmo formato das armas brancas.
+        [['E', 'Faca', 'knife', 'Arma branca · arremessável', 'Leve', '1D6', 'Destreza', 'Sangramento no crítico 20|Arremessável'],
+         ['E', 'Estrelas ninja', 'shuriken', 'Arma branca · arremessável', 'Leve', '1D6', 'Destreza', 'Sangramento no crítico 20|Arremesso usa Precisão']
+        ].forEach(([rk, nome, icon, cls, porte, dano, atr, rg]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'arremessaveis', cls, dano, atr, t3: ['Porte', porte], regras: rg.split('|'), info: [EQ_FORM, EQ_BLEED], req: 'Atributo: ' + atr + ' · Dados + Atributo + Habilidade' }));
         // granadas: rank, nome, ícone, raio, dano, efeitos
         [['B', 'Granada de Fragmentação', 'nade', '4 m', '3D6', 'Dano a todos na área|Aliados fazem teste de Agilidade CD 14 para sofrer meio dano'],
          ['C', 'Granada de Luz', 'flash', '5 m', '—', 'Sem dano|Alvos na área fazem teste de Percepção CD 13|Falha: cegueira por 1 turno e −2 Precisão por 2 turnos'],
          ['C', 'Granada de Fumaça', 'smoke', '6 m', '—', 'Sem dano|Cobertura pesada por 3 turnos|Quem atacar através da área tem Desvantagem|Quem entrar faz teste de Percepção CD 12']
-        ].forEach(([rk, nome, icon, raio, dano, ef]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'granadas', cls: 'Granada · equipamento de área', dano, atr: '—', t3: ['Raio', raio], rows: [['Raio', raio], ...(dano !== '—' ? [['Dano', dano]] : []), ...ef.split('|').map(x => ['Efeito', x])], info: ['Estas granadas são equipamentos de área e não usam o custo de SAN.'], req: 'Não usa custo de SAN' }));
+        ].forEach(([rk, nome, icon, raio, dano, ef]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'arremessaveis', cls: 'Granada · equipamento de área', dano, atr: '—', t3: ['Raio', raio], rows: [['Raio', raio], ...(dano !== '—' ? [['Dano', dano]] : []), ...ef.split('|').map(x => ['Efeito', x])], info: ['Estas granadas são equipamentos de área e não usam o custo de SAN.'], req: 'Não usa custo de SAN' }));
         // itens superno: rank, nome, ícone, efeito passivo, regra de uso
         [['D', 'Grimório/Tomo', 'tome', '+2 Superno em testes de conjuração/ocultismo feitos através dele', 'Não reduz custo de SAN'],
          ['D', 'Grimório/Tomo Marcado', 'tome2', '+2 Superno, como o Grimório/Tomo comum', 'Roubado e marcado (Kurotsuki): ao usar magia de Rank B ou superior através dele, role 1D6. Em 1, um Coletor ou entidade rastreadora sente a localização do Grimório'],
@@ -9083,7 +9115,7 @@ function renderIdentity() {
 
         function eqToggle(it) {
             const inv = state.inventory;
-            if (it.cat === 'granadas') {
+            if (GRENADES.includes(it.nome)) {
                 // Granada 1 e 2: permite duas cópias da mesma granada
                 if (inv.granada1 === it.nome) {
                     inv.granada1 = '';
