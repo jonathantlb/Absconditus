@@ -5793,7 +5793,7 @@
         };
 
         const RESISTANCES = ['Físico', 'Espiritual', 'Mágica', 'Veneno', 'Elemental'];
-        const GRENADES = ['Granada de Fragmentação', 'Granada de Luz', 'Granada de Fumaça'];
+        const GRENADES = ['Granada de Fragmentação', 'Granada de Luz', 'Granada de Fumaça', 'Estrelas ninja'];
 
         const FAME_FACTIONS = [
             { key: 'credo', label: 'Credo' },
@@ -9314,9 +9314,14 @@ function renderIdentity() {
             const photoBox = document.getElementById('credPhotoBox');
             const photoUpload = document.getElementById('credPhotoUpload');
 
-            // O flip e ativado EXCLUSIVAMENTE pelo botao de troca no canto superior direito.
-            // Clicar no restante do cartao nao vira o cartao.
-            const flipBtn = document.getElementById('credFlipBtn');
+            // Garante que o botão de flip funcione mesmo após recarregar ficha salva.
+            // Clona o botão para remover event listeners antigos e adiciona um novo.
+            const oldBtn = document.getElementById('credFlipBtn');
+            const flipBtn = oldBtn ? oldBtn.cloneNode(true) : null;
+            if (oldBtn && flipBtn && oldBtn.parentNode) {
+                oldBtn.parentNode.replaceChild(flipBtn, oldBtn);
+            }
+
             if (flipBtn && card) {
                 flipBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
