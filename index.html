@@ -9115,22 +9115,23 @@ function renderIdentity() {
 
         function eqToggle(it) {
             const inv = state.inventory;
-            if (GRENADES.includes(it.nome)) {
-                // Granada 1 e 2: permite duas cópias da mesma granada
+            // Arremessáveis (granadas e estrelas ninja) usam os slots Granada 1 e Granada 2
+            if (GRENADES.includes(it.nome) || it.cat === 'arremessaveis') {
+                // Granada 1 e 2: permite duas cópias do mesmo arremessável
                 if (inv.granada1 === it.nome) {
                     inv.granada1 = '';
-                    eqSay(it.nome + ' removido(a) da Granada 1.');
+                    eqSay(it.nome + ' removido(a) do Arremessável 1.');
                 } else if (inv.granada2 === it.nome) {
                     inv.granada2 = '';
-                    eqSay(it.nome + ' removido(a) da Granada 2.');
+                    eqSay(it.nome + ' removido(a) do Arremessável 2.');
                 } else if (!inv.granada1) {
                     inv.granada1 = it.nome;
-                    eqSay(it.nome + ' equipado(a) na Granada 1.');
+                    eqSay(it.nome + ' equipado(a) no Arremessável 1.');
                 } else if (!inv.granada2) {
                     inv.granada2 = it.nome;
-                    eqSay(it.nome + ' equipado(a) na Granada 2.');
+                    eqSay(it.nome + ' equipado(a) no Arremessável 2.');
                 } else {
-                    eqSay('Slots de granada cheios: remova uma granada antes.', true);
+                    eqSay('Slots de arremessável cheios: remova um arremessável antes.', true);
                     return eqRender();
                 }
             } else {
@@ -9814,8 +9815,8 @@ function renderIdentity() {
                 m2: { label: 'Arma 2', tipo: 'arma', nome: inv.armaSecundaria || '' },
                 m3: { label: 'Kit Medic', tipo: 'consumivel', nome: 'Kit Médico' },
                 m4: { label: 'Erva San', tipo: 'consumivel', nome: 'Erva do Véu' },
-                m5: { label: 'Granada 1', tipo: 'granada', nome: inv.granada1 || '' },
-                m6: { label: 'Granada 2', tipo: 'granada', nome: inv.granada2 || '' }
+                m5: { label: 'Arremessável 1', tipo: 'granada', nome: inv.granada1 || '' },
+                m6: { label: 'Arremessável 2', tipo: 'granada', nome: inv.granada2 || '' }
             };
 
             // Modo MAGIAS — ordem conforme a referencia
