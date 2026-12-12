@@ -6,11 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://fonts.cdnfonts.com/css/absolute-empire" rel="stylesheet">
     <title>ABSCONDITUS — Ficha do Jogador</title>
-    <script type="text/javascript"
-        src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=OwMtN8wj9z-66Yedbu6wFxvf28tdMuTfhXlSLIIbGfg2EZBZF8S4X0MRoCNG0pBq-hBrwJ5pwsMNtmZQr3L1g-Vi9vmoIHCdT8CteZkQ_HdQvbrwjPyzYouae-F0s_yJvGSvlKvWReMufA01hddw--9eIhLgXoDI_PJ3mEklRJWa7PPX_EP-sj77LsrcQPHTPjuAx6zjEok1jFxoywXigQERN6YKp1ZXAaBuiG7ahqahxms2gTYeti5ZBs8XHyGn8xUjYheiEM25Z5J5xiHMcUJ4F4F1phutFxy_3gGi83mY6HTUzIHyreJzMHksN9fgJ9femziI_--tWkkG4lUPxJIwFntb4G33pqKbW0OvXxc"
-        charset="UTF-8"></script>
-    <link rel="stylesheet" crossorigin="anonymous"
-        href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMDQzODg4MjBlOTc1YmFiMmZkOWJlODdhMCZmbj1hYnNjb25kaXR1c19pbmRleF9ub3ZvX2NhcnRhb19naXRodWIuaHRtbCZjZD1hdHRhY2htZW50JnRzPTQ5NjM2NSZwPWZzJmNpZD0xJnNpZz04Y2JlYmRmYTNiM2UwNmM2YzM0NzZjMTU5MzBjZTkwZTU3YWI2Mjg0NTczOGFlY2ExODE0MTczMTVmY2RkMGY3JnY9MA" />
     <style>
         @font-face {
             font-family: 'Absolute Empire';
@@ -9115,23 +9110,22 @@ function renderIdentity() {
 
         function eqToggle(it) {
             const inv = state.inventory;
-            // Arremessáveis (granadas e estrelas ninja) usam os slots Granada 1 e Granada 2
-            if (GRENADES.includes(it.nome) || it.cat === 'arremessaveis') {
-                // Granada 1 e 2: permite duas cópias do mesmo arremessável
+            if (GRENADES.includes(it.nome)) {
+                // Granada 1 e 2: permite duas cópias da mesma granada
                 if (inv.granada1 === it.nome) {
                     inv.granada1 = '';
-                    eqSay(it.nome + ' removido(a) do Arremessável 1.');
+                    eqSay(it.nome + ' removido(a) da Granada 1.');
                 } else if (inv.granada2 === it.nome) {
                     inv.granada2 = '';
-                    eqSay(it.nome + ' removido(a) do Arremessável 2.');
+                    eqSay(it.nome + ' removido(a) da Granada 2.');
                 } else if (!inv.granada1) {
                     inv.granada1 = it.nome;
-                    eqSay(it.nome + ' equipado(a) no Arremessável 1.');
+                    eqSay(it.nome + ' equipado(a) na Granada 1.');
                 } else if (!inv.granada2) {
                     inv.granada2 = it.nome;
-                    eqSay(it.nome + ' equipado(a) no Arremessável 2.');
+                    eqSay(it.nome + ' equipado(a) na Granada 2.');
                 } else {
-                    eqSay('Slots de arremessável cheios: remova um arremessável antes.', true);
+                    eqSay('Slots de granada cheios: remova uma granada antes.', true);
                     return eqRender();
                 }
             } else {
@@ -9815,8 +9809,8 @@ function renderIdentity() {
                 m2: { label: 'Arma 2', tipo: 'arma', nome: inv.armaSecundaria || '' },
                 m3: { label: 'Kit Medic', tipo: 'consumivel', nome: 'Kit Médico' },
                 m4: { label: 'Erva San', tipo: 'consumivel', nome: 'Erva do Véu' },
-                m5: { label: 'Arremessável 1', tipo: 'granada', nome: inv.granada1 || '' },
-                m6: { label: 'Arremessável 2', tipo: 'granada', nome: inv.granada2 || '' }
+                m5: { label: 'Granada 1', tipo: 'granada', nome: inv.granada1 || '' },
+                m6: { label: 'Granada 2', tipo: 'granada', nome: inv.granada2 || '' }
             };
 
             // Modo MAGIAS — ordem conforme a referencia
