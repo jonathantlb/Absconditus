@@ -3230,10 +3230,10 @@
         /* ================= COMBATE — LAYOUT 3 COLUNAS + RODAPE ================= */
         #combate .cb-layout3{
             display:grid;
-            grid-template-columns:200px minmax(370px,1.06fr) minmax(400px,1.15fr);
+            grid-template-columns:200px minmax(250px,0.40fr) minmax(620px,1.55fr);
             gap:16px;align-items:start;
         }
-        @media (max-width:1420px){#combate .cb-layout3{grid-template-columns:190px minmax(330px,1fr) minmax(330px,1fr)}}
+        @media (max-width:1560px){#combate .cb-layout3{grid-template-columns:190px minmax(240px,0.40fr) minmax(0,1fr)}}
         @media (max-width:1180px){#combate .cb-layout3{grid-template-columns:190px minmax(0,1fr)}}
         @media (max-width:780px){#combate .cb-layout3{grid-template-columns:1fr}}
 
@@ -3420,6 +3420,75 @@
         #combate .cb-slots-tab.on{background:var(--blood);border-color:var(--blood-bright);color:var(--bone)}
 
         #combate .cb-panel.cb-highlight{border-color:var(--blood-bright);box-shadow:0 0 18px rgba(196,31,46,.25)}
+
+        /* ================= COMBATE — ARSENAL: RODA MAGIAS/ACESSÓRIOS + BARRA FIXA ================= */
+        #combate .cb-arsenal-split{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(290px,.94fr);gap:12px;align-items:start}
+        @media (max-width:1560px){#combate .cb-arsenal-split{grid-template-columns:1fr}}
+        #combate .cb-arsenal-panel{padding:12px;gap:10px}
+        #combate .cb-arsenal-panel.cb-collapsed .cb-wheel-zone,
+        #combate .cb-arsenal-panel.cb-collapsed .cb-ar-bar{display:none}
+
+        /* --- Zona da roda (magias <-> acessórios) --- */
+        #combate .cb-wheel-zone{position:relative;width:100%;max-width:470px;aspect-ratio:1/1;margin:0 auto}
+        #combate .cb-wheel{position:absolute;inset:0;opacity:0;transform:scale(.9);pointer-events:none;transition:opacity .34s ease,transform .34s ease}
+        #combate .cb-wheel.is-on{opacity:1;transform:scale(1);pointer-events:auto}
+        #combate .cb-wheel-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+        #combate .cb-wheel-svg .ring{fill:none;stroke:var(--line-strong);stroke-width:.5}
+        #combate .cb-wheel-svg .ring-in{fill:none;stroke:rgba(196,31,46,.42);stroke-width:.5}
+        #combate .cb-wheel-svg .arc{fill:none;stroke:var(--blood-bright);stroke-width:.7;filter:drop-shadow(0 0 1.2px rgba(196,31,46,.75))}
+        #combate .cb-wheel-svg .ray{fill:none;stroke:rgba(242,239,232,.26);stroke-width:.35}
+        #combate .cb-wheel-svg .star{fill:none;stroke:var(--bone-dim);stroke-width:.55;stroke-linejoin:round}
+        #combate .cb-wheel-svg .star-red{fill:none;stroke:var(--blood-bright);stroke-width:.9;stroke-linejoin:round}
+        #combate .cb-wheel-nodes{position:absolute;inset:0;pointer-events:none}
+        #combate .cb-wheel-node{position:absolute;display:grid;place-items:center;width:7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);border:1px solid var(--line-strong);font-size:.72rem;color:var(--bone-dim);line-height:1}
+        #combate .cb-wheel-node.on{border-color:var(--blood-bright);color:var(--bone);box-shadow:0 0 10px rgba(196,31,46,.6)}
+        #combate .cb-wheel-slots{position:absolute;inset:0}
+
+        /* Slots hexagonais da roda (mesmo design da aba Acessórios) */
+        #combate .cb-ar-slot{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;background:none;border:0;cursor:pointer}
+        #combate .cb-ar-slot .fr{position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--ink),var(--void));border:3px solid var(--line-strong);box-shadow:0 0 0 3px var(--void),0 0 0 4px var(--line);transition:all .15s;display:grid;place-items:center}
+        #combate .cb-ar-slot .gem{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font-size:clamp(.95rem,2.2vw,1.45rem);opacity:.38;line-height:1}
+        #combate .cb-ar-slot.full .fr{border-color:var(--blood-bright);box-shadow:0 0 0 3px var(--void),0 0 0 5px var(--blood-bright),0 0 20px rgba(196,31,46,.6)}
+        #combate .cb-ar-slot.full .gem{opacity:1}
+        #combate .cb-ar-slot.sel .fr{border-color:var(--bone);box-shadow:0 0 0 3px var(--void),0 0 0 5px var(--bone),0 0 22px rgba(255,255,255,.5)}
+        #combate .cb-ar-slot:hover .fr{border-color:var(--bone-dim)}
+        #combate .cb-ar-slot.lock{cursor:not-allowed}
+        #combate .cb-ar-slot.lock .fr{border-color:var(--line);box-shadow:0 0 0 3px var(--void)}
+        #combate .cb-ar-slot em{position:absolute;top:100%;left:50%;transform:translate(-50%,35%);font-style:normal;font-family:var(--font-mono);font-size:.53rem;letter-spacing:.8px;text-transform:uppercase;color:var(--bone-dim);white-space:nowrap;background:rgba(5,5,5,.85);padding:1px 4px}
+
+        /* Botao central: pentagrama (magias -> acessórios / acessórios -> magias) */
+        #combate .cb-wheel-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:25%;aspect-ratio:1;padding:0;background:radial-gradient(circle,rgba(138,20,32,.20),transparent 72%);border:1px solid rgba(196,31,46,.38);border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:border-color .18s,box-shadow .18s,transform .18s}
+        #combate .cb-wheel-core:hover{border-color:var(--blood-bright);box-shadow:0 0 24px rgba(196,31,46,.55);transform:translate(-50%,-50%) scale(1.05)}
+        #combate .cb-wheel-core img{width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 0 7px rgba(196,31,46,.45))}
+
+        /* --- Barra fixa: consumiveis / armas / arremessaveis --- */
+        #combate .cb-ar-bar{display:flex;align-items:flex-end;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-strong)}
+        #combate .cb-ar-group{display:flex;flex-direction:column;align-items:center;gap:6px}
+        #combate .cb-ar-group-label{font-family:var(--font-display);font-size:.66rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--bone-dim);white-space:nowrap}
+        #combate .cb-ar-group-items{display:flex;gap:6px}
+        #combate .cb-ar-slot-wrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+        #combate .cb-ar-cap{font-family:var(--font-mono);font-size:.5rem;letter-spacing:.8px;text-transform:uppercase;color:var(--bone-dim);white-space:nowrap;opacity:.8}
+        #combate .cb-ar-tile{position:relative;width:58px;height:58px;display:grid;place-items:center;background:linear-gradient(180deg,var(--ink-raised),var(--void));border:1px solid var(--line-strong);border-bottom:3px solid var(--line-strong);border-radius:3px;cursor:pointer;color:var(--bone);transition:all .15s;padding:0}
+        #combate .cb-ar-tile:hover{border-color:var(--blood-bright);transform:translateY(-2px)}
+        #combate .cb-ar-tile.sel{border-color:var(--blood-bright);box-shadow:0 0 16px rgba(196,31,46,.5)}
+        #combate .cb-ar-tile .eq-svg{width:34px;height:22px}
+        #combate .cb-ar-tile .ic{font-size:1.45rem;line-height:1}
+        #combate .cb-ar-tile .cnt{position:absolute;right:3px;top:2px;font-family:var(--font-mono);font-size:.55rem;color:var(--bone)}
+        #combate .cb-ar-tile.empty{opacity:.42;cursor:default;border-style:dashed}
+        #combate .cb-ar-tile.empty:hover{transform:none;border-color:var(--line-strong)}
+
+        /* --- Painel de detalhe do item selecionado --- */
+        #combate .cb-hud--item .cb-hud-art-big{position:relative;display:grid;place-items:center;min-height:200px;margin:10px;background:radial-gradient(circle at 50% 42%,rgba(138,20,32,.12),var(--void) 72%);border:1px solid var(--line-strong);overflow:hidden}
+        #combate .cb-hud--item .cb-hud-art-ph{font-family:var(--font-mono);font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--bone-dim);text-align:center;padding:12px;line-height:1.7}
+        #combate .cb-hud--item .cb-hud-art-big .eq-svg{width:220px;height:132px;color:var(--bone)}
+        #combate .cb-hud--item .cb-hud-art-big .glyph{font-size:4.6rem;line-height:1;filter:drop-shadow(0 0 14px rgba(196,31,46,.6))}
+        #combate .cb-hud--item .cb-hud-name-big{font-family:var(--font-display);font-size:1.05rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--bone);padding:0 12px 4px}
+        #combate .cb-hud--item .cb-hud-rank-big{margin-left:6px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:1px;text-transform:uppercase;color:var(--rk,var(--bone-dim))}
+        #combate .cb-hud--item .cb-hud-sub-big{font-family:var(--font-mono);font-size:.64rem;letter-spacing:1px;text-transform:uppercase;color:var(--bone-dim);padding:0 12px 8px;border-bottom:1px solid var(--line-strong);margin-bottom:8px}
+        #combate .cb-hud--item .cb-hud-power{margin:10px 12px 0;padding-top:8px;border-top:1px solid var(--line-strong)}
+        #combate .cb-hud--item .cb-hud-power-lab{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.6rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--bone-dim);margin-bottom:5px}
+        #combate .cb-hud--item .cb-hud-power-bar{height:8px;background:var(--void);border:1px solid var(--line-strong)}
+        #combate .cb-hud--item .cb-hud-power-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blood),var(--blood-bright))}
 
         /* --- BARRAS DE VITALS (TOPO) — estilo simples da referencia --- */
         #combate .cb-vitals-top{
@@ -5522,12 +5591,8 @@
                                     <div class="cb-console-label">Tipo de dado</div>
                                     <div class="cb-chips" id="cbDiceChips">
                                         <button type="button" class="cb-chip" data-dice="d4">D4<span class="cb-chip-count"></span></button>
-                                        <button type="button" class="cb-chip" data-dice="d6">D6<span class="cb-chip-count"></span></button>
-                                        <button type="button" class="cb-chip" data-dice="d8">D8<span class="cb-chip-count"></span></button>
-                                        <button type="button" class="cb-chip" data-dice="d10">D10<span class="cb-chip-count"></span></button>
-                                        <button type="button" class="cb-chip" data-dice="d12">D12<span class="cb-chip-count"></span></button>
                                         <button type="button" class="cb-chip" data-dice="d20">D20<span class="cb-chip-count"></span></button>
-                                        <button type="button" class="cb-chip" data-dice="d100">D100<span class="cb-chip-count"></span></button>
+                                        <button type="button" class="cb-chip" data-dice="d6">D6<span class="cb-chip-count"></span></button>
                                     </div>
                                 </div>
 
@@ -5606,77 +5671,64 @@
                             </section>
                         </div>
 
-                        <!-- ===== COLUNA 3: ARSENAL (SLOTS) + MAGIAS + CONSUMIVEIS ===== -->
+                        <!-- ===== COLUNA 3: ARSENAL (RODA MAGIAS/ACESSÓRIOS) + DETALHE DO ITEM ===== -->
                         <div class="cb-col cb-col-right">
-                            <section class="cb-panel cb-slots-panel">
-                                <div class="cb-slots-head">
-                                    <span class="cb-slots-title">Arsenal de Combate</span>
-                                    <button type="button" class="cb-slots-close" id="cbSlotsToggle" aria-label="Alternar arsenal">✕</button>
-                                </div>
+                            <div class="cb-arsenal-split">
 
-                                <div class="cb-slots-grid" id="cbSlotsGrid">
-                                    <button type="button" class="cb-slot cb-slot-m6" data-slot-id="m6" data-slot-pos="top">
-                                        <span class="cb-slot-ring"></span>
-                                        <span class="cb-slot-label">Magia 6</span>
-                                        <span class="cb-slot-item"></span>
-                                    </button>
-                                    <button type="button" class="cb-slot cb-slot-m1" data-slot-id="m1" data-slot-pos="left">
-                                        <span class="cb-slot-ring"></span>
-                                        <span class="cb-slot-label">Arma 1</span>
-                                        <span class="cb-slot-item"></span>
-                                    </button>
-                                    <span class="cb-slot cb-slot-core">
-                                        <span class="cb-slot-ring"></span>
-                                        <span class="cb-core-art" id="cbCoreArt"></span>
-                                        <span class="cb-slot-cross" id="cbCoreEmpty">✕</span>
-                                    </span>
-                                    <button type="button" class="cb-slot cb-slot-m2" data-slot-id="m2" data-slot-pos="right">
-                                        <span class="cb-slot-ring"></span>
-                                        <span class="cb-slot-label">Arma 2</span>
-                                        <span class="cb-slot-item"></span>
-                                    </button>
-                                    <button type="button" class="cb-slot cb-slot-m3" data-slot-id="m3" data-slot-pos="bl">
-                                        <span class="cb-slot-ring"></span>
-                                        <span class="cb-slot-label">Kit Medic</span>
-                                        <span class="cb-slot-item"></span>
-                                        <span class="cb-slot-qtd" data-mirror="arsenal.kits">0</span>
-                                    </button>
-                                    <button type="button" class="cb-slot cb-slot-m4" data-slot-id="m4" data-slot-pos="br">
-                                        <span class="cb-slot-ring"></span>
-                                        <span class="cb-slot-label">Erva San</span>
-                                        <span class="cb-slot-item"></span>
-                                        <span class="cb-slot-qtd" data-mirror="arsenal.ervas">0</span>
-                                    </button>
-                                    <button type="button" class="cb-slot cb-slot-m5" data-slot-id="m5" data-slot-pos="bottom">
-                                        <span class="cb-slot-ring"></span>
-                                        <span class="cb-slot-label">Magia 5</span>
-                                        <span class="cb-slot-item"></span>
-                                    </button>
-                                </div>
+                                <!-- ===== RODA + BARRA FIXA ===== -->
+                                <section class="cb-panel cb-arsenal-panel">
+                                    <div class="cb-slots-head">
+                                        <span class="cb-slots-title">Arsenal de Combate</span>
+                                        <button type="button" class="cb-slots-close" id="cbSlotsToggle" aria-label="Alternar arsenal">✕</button>
+                                    </div>
 
-                                <div class="cb-slots-tabs">
-                                    <button type="button" class="cb-slots-tab on" data-slots="armas">ARMAS</button>
-                                    <button type="button" class="cb-slots-tab" data-slots="magias">MAGIAS</button>
-                                </div>
-                            </section>
-
-                            <section class="cb-panel cb-panel-flush">
-                                <!-- HUD: informações do item selecionado -->
-                                <div class="cb-hud">
-                                    <div class="cb-hud-head">
-                                        <span class="cb-hud-label">INFORMAÇÕES</span>
-                                        <div class="cb-hud-tabs">
-                                            <button type="button" class="cb-hud-tab active" data-hud-tab="traits">TRAITS</button>
-                                            <button type="button" class="cb-hud-tab" data-hud-tab="info">INFO</button>
+                                    <div class="cb-wheel-zone" id="cbWheelZone" data-view="magias">
+                                        <!-- RODA DE MAGIAS -->
+                                        <div class="cb-wheel cb-wheel--magic is-on" id="cbWheelMagic">
+                                            <svg class="cb-wheel-svg" id="cbWheelSvgMagic" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                                            <div class="cb-wheel-nodes" id="cbWheelNodesMagic"></div>
+                                            <div class="cb-wheel-slots" id="cbWheelSlotsMagic"></div>
+                                            <button type="button" class="cb-wheel-core" id="cbWheelCoreMagic" aria-label="Mostrar acessórios" title="Acessórios">
+                                                <img src="assets/logos/heptagrama.png" alt="Acessórios">
+                                            </button>
+                                        </div>
+                                        <!-- RODA DE ACESSÓRIOS -->
+                                        <div class="cb-wheel cb-wheel--acc" id="cbWheelAcc">
+                                            <svg class="cb-wheel-svg" id="cbWheelSvgAcc" viewBox="0 0 100 100" aria-hidden="true"></svg>
+                                            <div class="cb-wheel-nodes" id="cbWheelNodesAcc"></div>
+                                            <div class="cb-wheel-slots" id="cbWheelSlotsAcc"></div>
+                                            <button type="button" class="cb-wheel-core" id="cbWheelCoreAcc" aria-label="Voltar para magias" title="Magias">
+                                                <img src="assets/logos/heptagrama.png" alt="Magias">
+                                            </button>
                                         </div>
                                     </div>
 
-                                    <div id="cbHudBody">
-                                        <!-- Injetado via JS por renderInfoBox() -->
-                                    </div>
-                                </div>
-                            </section>
+                                    <!-- BARRA FIXA: consumiveis / armas / arremessaveis -->
+                                    <div class="cb-ar-bar" id="cbArBar"></div>
+                                </section>
 
+                                <!-- ===== DETALHE DO ITEM SELECIONADO ===== -->
+                                <section class="cb-panel cb-panel-flush">
+                                    <div class="cb-hud cb-hud--item">
+                                        <div class="cb-hud-head">
+                                            <span class="cb-hud-label" id="cbHudName">SELECIONE UM ITEM</span>
+                                            <div class="cb-hud-tabs">
+                                                <button type="button" class="cb-hud-tab active" data-hud-tab="traits">ATRIBUTOS</button>
+                                                <button type="button" class="cb-hud-tab" data-hud-tab="info">INFO</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="cb-hud-art-big" id="cbHudArtBig">
+                                            <span class="cb-hud-art-ph">IMAGEM DO ITEM<br>SELECIONADO</span>
+                                        </div>
+
+                                        <div id="cbHudBody">
+                                            <!-- Injetado via JS por renderInfoBox() -->
+                                        </div>
+                                    </div>
+                                </section>
+
+                            </div>
                         </div>
                     </div>
 
@@ -9881,12 +9933,49 @@ function renderIdentity() {
             });
         }
 
+        // Arte grande do item selecionado (painel a direita)
+        function cbHudArt(tipo, nome, id) {
+            const box = document.getElementById('cbHudArtBig');
+            if (!box) return;
+            const ph = '<span class="cb-hud-art-ph">IMAGEM DO ITEM<br>SELECIONADO</span>';
+            if (!tipo || !nome) { box.innerHTML = ph; return; }
+            if (tipo === 'magia') {
+                const s = GR_SPELLS.find(sp => sp[0] === nome);
+                const m = s ? (GR_EL[s[2]] || null) : null;
+                box.innerHTML = m ? `<span class="glyph" style="color:${m[1]}">${m[0]}</span>` : ph;
+                return;
+            }
+            if (tipo === 'acessorio') {
+                const it = (id && acItem(id)) || acItems().find(i => i.nome === nome);
+                box.innerHTML = it ? `<span class="glyph">${it.icon}</span>` : ph;
+                return;
+            }
+            const it = EQ_ITEMS.find(i => i.nome === nome);
+            box.innerHTML = it ? eqSvg(it.icon) : ph;
+        }
+
+        // Nome do item no cabecalho do painel
+        function cbHudTitle(tipo, nome) {
+            const el = document.getElementById('cbHudName');
+            if (!el) return;
+            el.textContent = (!tipo || !nome) ? 'SELECIONE UM ITEM' : String(nome).toUpperCase();
+        }
+
+        // Barra de potencia no rodape do painel
+        function cbHudPotencia(pct, label) {
+            const v = Math.max(0, Math.min(100, Math.round(pct || 0)));
+            return `<div class="cb-hud-power"><div class="cb-hud-power-lab"><span>Potencia</span><span>${idEsc(label || (v + '%'))}</span></div><div class="cb-hud-power-bar"><i style="width:${v}%"></i></div></div>`;
+        }
+
         function renderInfoBox() {
             const body = document.getElementById('cbHudBody');
             if (!body) return;
 
+            cbHudArt(cbSelecionado.tipo, cbSelecionado.nome, cbSelecionado.id);
+            cbHudTitle(cbSelecionado.tipo, cbSelecionado.nome);
+
             if (!cbSelecionado.tipo || !cbSelecionado.nome) {
-                body.innerHTML = `<div class="cb-hud-vazio">Selecione uma arma, magia ou consumível<br>para ver os dados de combate</div>`;
+                body.innerHTML = `<div class="cb-hud-vazio">Selecione uma arma, magia, acessório ou consumível<br>para ver os dados de combate</div>`;
                 return;
             }
 
@@ -9921,7 +10010,8 @@ function renderIdentity() {
                     <div class="cb-hud-roll">
                         <div class="cb-hud-dado">${idEsc(qtd)}D6</div>
                         <div class="cb-hud-mods">Mod: ${attr ? idEsc(attr) + ' (+' + attrVal + ')' : '—'} · Habilidade +0${flat ? ' · +' + flat : ''}</div>
-                            </div>`;
+                            </div>
+                    ${cbHudPotencia(12 + ['E','D','C','B','A','S'].indexOf(it.rk) * 14 + Math.min(18, Number(qtd) * 4), it.rk + ' · ' + idEsc(dano))}`;
             } else if (cbSelecionado.tipo === 'magia') {
                 const s = GR_SPELLS.find(sp => sp[0] === cbSelecionado.nome);
                 if (!s) {
@@ -9960,7 +10050,8 @@ function renderIdentity() {
                     <div class="cb-hud-roll">
                         <div class="cb-hud-dado">${idEsc(R.dado)}</div>
                         <div class="cb-hud-mods">+ Superno (+${sup}) · ${idEsc(f)}</div>
-                    </div>`;
+                    </div>
+                    ${cbHudPotencia(12 + ['E','D','C','B','A','S'].indexOf(rk) * 17, 'Rank ' + rk)}`;
             } else if (cbSelecionado.tipo === 'consumivel') {
                 const it = EQ_ITEMS.find(i => i.nome === cbSelecionado.nome);
                 if (!it) {
@@ -9981,7 +10072,35 @@ function renderIdentity() {
                     <div class="cb-hud-roll">
                         <div class="cb-hud-dado">${qtd}</div>
                         <div class="cb-hud-mods">${idEsc(uso)} · ${qtd} em estoque</div>
-                    </div>`;
+                    </div>
+                    ${cbHudPotencia(10 + ['E','D','C','B','A','S'].indexOf(it.rk) * 10, it.rk + ' · consumível')}`;
+            } else if (cbSelecionado.tipo === 'acessorio') {
+                const ac = (cbSelecionado.id && acItem(cbSelecionado.id)) || acItems().find(i => i.nome === cbSelecionado.nome);
+                if (!ac) {
+                    body.innerHTML = `<div class="cb-hud-vazio">Acessório não encontrado</div>`;
+                    return;
+                }
+                const ar2 = acE();
+                const idx = ar2.equipados.indexOf(ac.id);
+                const slotNome = idx >= 0 ? AC_SLOTS[idx].n : '—';
+                const tipoLabel = ac.tipo === 'anel' ? 'Anel' : ac.tipo === 'amuleto' ? 'Amuleto' : 'Slot extra';
+                const rkC = ac.rk ? eqRankVar(ac.rk) : 'var(--bone-dim)';
+                const traits = [
+                    { nome: tipoLabel, valor: slotNome },
+                    { nome: 'Tipo', valor: ac.tipo },
+                    { nome: 'Unidades', valor: (acUsed(ac.id) || 0) + '/' + (ac.units || 1) }
+                ];
+                const rows = [
+                    ['Rank', ac.rk ? (ac.rk + ' · ' + (EQ_RANK_LABEL[ac.rk] || ac.rk)) : '—'],
+                    ['Slot', slotNome],
+                    ['Equipado', (acUsed(ac.id) || 0) + '/' + (ac.units || 1)]
+                ];
+                body.innerHTML = `
+                    <div class="cb-hud-title">${idEsc(ac.nome)} ${ac.rk ? `<span class="cb-hud-rank" style="--rk:${rkC}">${ac.rk}</span>` : ''}</div>
+                    <div class="cb-hud-sub">${idEsc(tipoLabel)} · ${idEsc(slotNome)}</div>
+                    ${cbHudTraits(traits)}
+                    ${cbHudInfo(rows, [ac.efeito, ac.regra].filter(Boolean))}
+                    ${cbHudPotencia(ac.rk ? (12 + ['E','D','C','B','A','S'].indexOf(ac.rk) * 17) : 16, ac.rk ? ('Rank ' + ac.rk) : 'Item de campanha')}`;
             }
 
             cbHudApplyTab();
@@ -10016,110 +10135,228 @@ function renderIdentity() {
          * Modo MAGIAS: magia 1..6 na ordem das slots (1 e2 nas laterais,
          * 3 e4 embaixo, 5 embaixo-centro, 6 topo-centro)
          * ============================================= */
-        let cbSlotsMode = 'armas'; // 'armas' | 'magias'
+        // =============================================
+// ✨ COMBATE — Arsenal: roda de magias / acessorios + barra fixa
+// =============================================
+let cbWheelView = 'magias'; // 'magias' | 'acessorios'
+const CB_WHEEL_MAGIC_A = [-90, -30, 30, 90, 150, 210];
+const CB_WHEEL_MAGIC_R = 40;
+const CB_WHEEL_NODE_A = [-90, -18, 54, 126, 198];
+const CB_WHEEL_NODE_R = 19;
+const cbPt = (deg, r) => [50 + r * Math.cos(deg * Math.PI / 180), 50 + r * Math.sin(deg * Math.PI / 180)];
+const CB_EL_PADRAO = ['Fogo', 'Água', 'Terra', 'Ar', 'Luz'];
 
-        // Arte do item selecionado na moldura circular central do Arsenal
-        function renderCoreArt() {
-            const core = document.querySelector('#cbSlotsGrid .cb-slot-core');
-            if (!core) return;
-            const art = core.querySelector('.cb-core-art');
-            let html = '';
-            if (cbSelecionado && cbSelecionado.tipo && cbSelecionado.nome) {
-                if (cbSelecionado.tipo === 'magia') {
-                    const s = GR_SPELLS.find(sp => sp[0] === cbSelecionado.nome);
-                    const m = s ? (GR_EL[s[2]] || ['✦', '#aaa']) : ['✦', '#aaa'];
-                    html = `<span class="cb-core-glyph">${m[0]}</span>`;
-                } else {
-                    const it = EQ_ITEMS.find(i => i.nome === cbSelecionado.nome);
-                    if (it) html = eqSvg(it.icon);
-                }
-            }
-            if (art) art.innerHTML = html;
-            core.classList.toggle('has-art', !!html);
-        }
+// Desenha o selo da roda de magias: circulos, raios e pentagrama central
+function cbWheelSvgMagias() {
+    const star = [0, 2, 4, 1, 3].map(k => cbPt(-90 + 72 * k, 14).join(',')).join(' ');
+    const rays = Array.from({ length: 7 }, (_, k) => {
+        const a = -90 + (360 / 7) * k;
+        const p1 = cbPt(a - 25.7, 25), p2 = cbPt(a + 25.7, 25), tip = cbPt(a, 46);
+        return `<polygon class="ray" points="${p1[0]},${p1[1]} ${tip[0]},${tip[1]} ${p2[0]},${p2[1]}"/>`;
+    }).join('');
+    return `<circle class="ring" cx="50" cy="50" r="47"/>
+        <circle class="ring" cx="50" cy="50" r="44" stroke-dasharray="1.2 1.8"/>
+        <circle class="ring-in" cx="50" cy="50" r="25"/>
+        ${rays}
+        <polygon class="star-red" points="${star}"/>`;
+}
 
-        function renderCombatSlots() {
-            const grid = document.getElementById('cbSlotsGrid');
-            if (!grid) return;
-            const magias = (state.elemental && state.elemental.aprendidas) || [];
-            const inv = state.inventory || {};
-            const ar = state.arsenal || {};
+// Desenha o selo da roda de acessorios (mesmo desenho da aba Acessorios)
+function cbWheelSvgAcessorios() {
+    const e = acE(), R = 37;
+    const arcs = AC_RING.map((si, k) => {
+        const sj = AC_RING[(k + 1) % 5];
+        if (!e.equipados[si] || !e.equipados[sj]) return '';
+        const a = cbPt(AC_SLOTS[si].a, R), b = cbPt(AC_SLOTS[sj].a, R);
+        return `<path class="arc" d="M${a[0]} ${a[1]} A${R} ${R} 0 0 1 ${b[0]} ${b[1]}"/>`;
+    }).join('');
+    return `<circle class="ring" cx="50" cy="50" r="47"/>
+        <circle class="ring" cx="50" cy="50" r="44" stroke-dasharray="1.2 1.8"/>
+        ${arcs}`;
+}
 
-            // Modo ARMAS
-            const modoArmas = {
-                m1: { label: 'Arma 1', tipo: 'arma', nome: inv.armaPrincipal || '' },
-                m2: { label: 'Arma 2', tipo: 'arma', nome: inv.armaSecundaria || '' },
-                m3: { label: 'Kit Medic', tipo: 'consumivel', nome: 'Kit Médico' },
-                m4: { label: 'Erva San', tipo: 'consumivel', nome: 'Erva do Véu' },
-                m5: { label: 'Granada 1', tipo: 'granada', nome: inv.granada1 || '' },
-                m6: { label: 'Granada 2', tipo: 'granada', nome: inv.granada2 || '' }
-            };
+// Roda de magias: 6 slots hexagonais + selos das afinidades elementais
+function renderCombatWheelMagias() {
+    const magias = (state.elemental && state.elemental.aprendidas) || [];
+    const svg = document.getElementById('cbWheelSvgMagic');
+    if (svg) svg.innerHTML = cbWheelSvgMagias();
 
-            // Modo MAGIAS — ordem conforme a referencia
-            const modoMagias = {};
-            ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].forEach((id, idx) => {
-                const nome = magias[idx] || '';
-                modoMagias[id] = { label: 'Magia ' + (idx + 1), tipo: nome ? 'magia' : null, nome };
-            });
+    const afin = (state.elemental && Array.isArray(state.elemental.afinidades)) ? state.elemental.afinidades : [];
+    const elList = (afin.length ? afin : CB_EL_PADRAO).slice(0, 5);
 
-            const data = cbSlotsMode === 'magias' ? modoMagias : modoArmas;
+    const nodes = document.getElementById('cbWheelNodesMagic');
+    if (nodes) {
+        nodes.innerHTML = CB_WHEEL_NODE_A.map((a, i) => {
+            const el = elList[i % elList.length];
+            const m = GR_EL[el] || null;
+            const p = cbPt(a, CB_WHEEL_NODE_R);
+            return `<span class="cb-wheel-node ${m ? 'on' : ''}" style="left:${p[0]}%;top:${p[1]}%" title="${idEsc(el)}">${m ? m[0] : '✦'}</span>`;
+        }).join('');
+    }
 
-            grid.querySelectorAll('[data-slot-id]').forEach(btn => {
-                const d = data[btn.dataset.slotId] || { label: '', tipo: null, nome: '' };
-                const labelEl = btn.querySelector('.cb-slot-label');
-                const itemEl = btn.querySelector('.cb-slot-item');
-                if (labelEl) labelEl.textContent = d.label || '';
-                if (itemEl) itemEl.textContent = d.nome || '';
-                btn.dataset.tipo = d.tipo || '';
-                btn.dataset.nome = d.nome || '';
-                btn.classList.toggle('slot-vazio', !d.label && !d.nome);
-                btn.classList.toggle('slot-cheio', !!d.nome);
-                const sel = cbSelecionado && d.tipo && cbSelecionado.tipo === d.tipo && cbSelecionado.nome === d.nome;
-                btn.classList.toggle('selected', !!sel);
-                btn.disabled = !d.tipo;
-            });
+    const slots = document.getElementById('cbWheelSlotsMagic');
+    if (slots) {
+        slots.innerHTML = CB_WHEEL_MAGIC_A.map((a, i) => {
+            const nome = magias[i] || '';
+            const s = nome ? GR_SPELLS.find(sp => sp[0] === nome) : null;
+            const m = s ? (GR_EL[s[2]] || null) : null;
+            const p = cbPt(a, CB_WHEEL_MAGIC_R);
+            const sel = !!(cbSelecionado && cbSelecionado.tipo === 'magia' && cbSelecionado.nome === nome && nome);
+            const gem = m ? `<span class="gem" style="color:${m[1]}">${m[0]}</span>` : '<span class="gem">✦</span>';
+            return `<button type="button" class="cb-ar-slot ${s ? 'full' : ''} ${sel ? 'sel' : ''}" data-cb-magic="${i}" style="left:${p[0]}%;top:${p[1]}%" title="${idEsc(nome || ('Magia ' + (i + 1)))}"><span class="fr">${gem}</span><em>${s ? idEsc(s[1]) : '—'}</em></button>`;
+        }).join('');
+    }
+}
 
-            // Tabs refletem o modo atual
-            document.querySelectorAll('#combate .cb-slots-tab').forEach(b => {
-                b.classList.toggle('on', b.dataset.slots === cbSlotsMode);
-            });
+// Roda de acessorios: 5 slots (mesmo layout/padrao da aba Acessorios)
+function renderCombatWheelAcessorios() {
+    const e = acE();
+    const svg = document.getElementById('cbWheelSvgAcc');
+    if (svg) svg.innerHTML = cbWheelSvgAcessorios();
 
-            // A arte do item selecionado fica na moldura circular central
-            renderCoreArt();
-        }
+    const nodes = document.getElementById('cbWheelNodesAcc');
+    if (nodes) {
+        nodes.innerHTML = AC_RING.map((si, k) => {
+            const sj = AC_RING[(k + 1) % 5];
+            const a1 = AC_SLOTS[si].a, a2 = k === 4 ? 270 : AC_SLOTS[sj].a;
+            const p = cbPt((a1 + a2) / 2, 37);
+            const on = !!(e.equipados[si] && e.equipados[sj]);
+            return `<span class="cb-wheel-node ${on ? 'on' : ''}" style="left:${p[0]}%;top:${p[1]}%">${AC_NODES[k]}</span>`;
+        }).join('');
+    }
 
-        function setupCombatSlots() {
-            // Tabs ARMAS / MAGIAS
-            document.querySelectorAll('#combate .cb-slots-tab').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    cbSlotsMode = btn.dataset.slots === 'magias' ? 'magias' : 'armas';
-                    renderCombatSlots();
-                });
-            });
+    const slots = document.getElementById('cbWheelSlotsAcc');
+    if (slots) {
+        slots.innerHTML = AC_SLOTS.map((s, i) => {
+            const p = cbPt(s.a, 37);
+            const it = e.equipados[i] ? acItem(e.equipados[i]) : null;
+            const open = acOpen(i);
+            const sel = !!(cbSelecionado && cbSelecionado.tipo === 'acessorio' && it && cbSelecionado.nome === it.nome);
+            return `<button type="button" class="cb-ar-slot ${it ? 'full' : ''} ${open ? '' : 'lock'} ${sel ? 'sel' : ''}" data-cb-acc="${i}" style="left:${p[0]}%;top:${p[1]}%" title="${idEsc(s.n)}"><span class="fr"><span class="gem">${it ? it.icon : (open ? '◇' : '🔒')}</span></span><em>${idEsc(s.n)}</em></button>`;
+        }).join('');
+    }
+}
 
-            // Clique no slot seleciona o item no painel de informacoes
-            document.getElementById('cbSlotsGrid')?.addEventListener('click', (e) => {
-                // Clicar na arte do centro rola o dado / usa o item
-                if (e.target.closest('.cb-core-art')) {
-                    if (cbSelecionado && cbSelecionado.tipo) rolarSelecionado();
-                    return;
-                }
-                const btn = e.target.closest('[data-slot-id]');
-                if (!btn) return;
-                const tipo = btn.dataset.tipo, nome = btn.dataset.nome;
-                if (!tipo || !nome) return;
-                cbSelecionado = { tipo, nome };
-                renderInfoBox();
-                renderCombatSlots();
-            });
-        }
+// Barra fixa: consumiveis / armas / arremessaveis
+function renderCombatBar() {
+    const bar = document.getElementById('cbArBar');
+    if (!bar) return;
+    const inv = state.inventory || {};
+    const ar = eqAr();
 
-        function setupCombate() {
+    const tile = (tipo, nome, cap) => {
+        const it = nome ? eqByName(nome) : null;
+        const sel = !!(cbSelecionado && cbSelecionado.tipo === tipo && cbSelecionado.nome === nome && nome);
+        const art = it ? eqSvg(it.icon) : '<span class="ic">◇</span>';
+        return `<div class="cb-ar-slot-wrap"><button type="button" class="cb-ar-tile ${it ? '' : 'empty'} ${sel ? 'sel' : ''}" data-cb-item="${tipo}" data-cb-nome="${idEsc(nome || '')}" title="${idEsc(nome || cap)}">${art}</button>${cap ? `<span class="cb-ar-cap">${idEsc(cap)}</span>` : ''}</div>`;
+    };
+
+    const consum = [
+        { n: 'Kit Médico', cap: 'KIT MÉDICO', qtd: ar.kits || 0 },
+        { n: 'Erva do Véu', cap: 'ERVA SAN', qtd: ar.ervas || 0 }
+    ];
+    const armas = [
+        { n: inv.armaPrincipal || '', cap: 'ARMA 1' },
+        { n: inv.armaSecundaria || '', cap: 'ARMA 2' }
+    ];
+    const arrem = [
+        { n: inv.granada1 || '', cap: 'ARREMESSÁVEL 1' },
+        { n: inv.granada2 || '', cap: 'ARREMESSÁVEL 2' }
+    ];
+
+    const group = (label, items, tipo, comQtd) => {
+        const tiles = items.map(o => {
+            const it = o.n ? eqByName(o.n) : null;
+            const sel = !!(cbSelecionado && cbSelecionado.tipo === tipo && cbSelecionado.nome === o.n && o.n);
+            const art = it ? eqSvg(it.icon) : '<span class="ic">◇</span>';
+            const cnt = comQtd ? `<span class="cnt">${o.qtd}</span>` : '';
+            return `<div class="cb-ar-slot-wrap"><button type="button" class="cb-ar-tile ${it ? '' : 'empty'} ${sel ? 'sel' : ''}" data-cb-item="${tipo}" data-cb-nome="${idEsc(o.n || '')}" title="${idEsc(o.n || o.cap)}">${art}${cnt}</button><span class="cb-ar-cap">${idEsc(o.cap)}</span></div>`;
+        }).join('');
+        return `<div class="cb-ar-group"><div class="cb-ar-group-items">${tiles}</div><span class="cb-ar-group-label">${idEsc(label)}</span></div>`;
+    };
+
+    bar.innerHTML = group('CONSUMÍVEIS', consum, 'consumivel', true)
+        + group('ARMAS', armas, 'arma', false)
+        + group('ARREMESSÁVEIS', arrem, 'granada', false);
+}
+
+// Render completo do arsenal (rodas + barra)
+function renderCombatSlots() {
+    renderCombatWheelMagias();
+    renderCombatWheelAcessorios();
+    renderCombatBar();
+    const zone = document.getElementById('cbWheelZone');
+    if (zone) zone.dataset.view = cbWheelView;
+    document.getElementById('cbWheelMagic')?.classList.toggle('is-on', cbWheelView === 'magias');
+    document.getElementById('cbWheelAcc')?.classList.toggle('is-on', cbWheelView === 'acessorios');
+}
+
+// Clona o elemento antes de ligar o listener (evita acúmulo quando setupCombate roda de novo)
+function cbBindOnce(el, ev, fn) {
+    if (!el) return null;
+    const fresh = el.cloneNode(true);
+    el.parentNode.replaceChild(fresh, el);
+    fresh.addEventListener(ev, fn);
+    return fresh;
+}
+
+function setupCombatSlots() {
+    // Alterna a roda de magias <-> acessorios (fade in/out)
+    const setView = v => {
+        cbWheelView = v;
+        const zone = document.getElementById('cbWheelZone');
+        if (zone) zone.dataset.view = v;
+        document.getElementById('cbWheelMagic')?.classList.toggle('is-on', v === 'magias');
+        document.getElementById('cbWheelAcc')?.classList.toggle('is-on', v === 'acessorios');
+    };
+    const coreM = document.getElementById('cbWheelCoreMagic');
+    const coreA = document.getElementById('cbWheelCoreAcc');
+    if (coreM && !coreM.dataset.cbBound) { coreM.dataset.cbBound = '1'; coreM.addEventListener('click', () => setView('acessorios')); }
+    if (coreA && !coreA.dataset.cbBound) { coreA.dataset.cbBound = '1'; coreA.addEventListener('click', () => setView('magias')); }
+    setView(cbWheelView);
+
+    // Clique nos slots de magia
+    cbBindOnce(document.getElementById('cbWheelSlotsMagic'), 'click', (e) => {
+        const btn = e.target.closest('[data-cb-magic]');
+        if (!btn) return;
+        const magias = (state.elemental && state.elemental.aprendidas) || [];
+        const nome = magias[Number(btn.dataset.cbMagic)] || '';
+        if (!nome) return;
+        cbSelecionado = { tipo: 'magia', nome };
+        renderInfoBox();
+        renderCombatSlots();
+    });
+
+    // Clique nos slots de acessorios
+    cbBindOnce(document.getElementById('cbWheelSlotsAcc'), 'click', (e) => {
+        const btn = e.target.closest('[data-cb-acc]');
+        if (!btn) return;
+        const id = acE().equipados[Number(btn.dataset.cbAcc)];
+        const it = id ? acItem(id) : null;
+        if (!it) return;
+        cbSelecionado = { tipo: 'acessorio', nome: it.nome, id: it.id };
+        renderInfoBox();
+        renderCombatSlots();
+    });
+
+    // Clique nos tiles da barra (armas / consumiveis / arremessaveis)
+    cbBindOnce(document.getElementById('cbArBar'), 'click', (e) => {
+        const btn = e.target.closest('[data-cb-item]');
+        if (!btn) return;
+        const tipo = btn.dataset.cbItem, nome = btn.dataset.cbNome;
+        if (!nome) return;
+        cbSelecionado = { tipo, nome };
+        renderInfoBox();
+        renderCombatSlots();
+    });
+}
+
+function setupCombate() {
             setupCombatSlots();
 
             // Botao de fechar do painel (colapsa o arsenal)
             const toggle = document.getElementById('cbSlotsToggle');
-            const panel = document.querySelector('#combate .cb-slots-panel');
+            const panel = document.querySelector('#combate .cb-arsenal-panel');
             if (toggle && panel) {
                 toggle.addEventListener('click', () => {
                     panel.classList.toggle('cb-collapsed');
