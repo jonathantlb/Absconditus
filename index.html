@@ -4707,6 +4707,9 @@
         #equipamento .hud-btn{flex:1;padding:12px;background:rgba(138,20,32,.18);border:1px solid var(--blood-bright);color:var(--bone);font-size:.74rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:all .15s}
         #equipamento .hud-btn:hover:not(:disabled){background:var(--blood-bright);color:var(--void)}
         #equipamento .hud-btn.alt{background:transparent;border-color:var(--line-strong);color:var(--bone-dim)}
+        #equipamento .hud-btn-use{background:var(--blood);border:1px solid var(--blood-bright);color:#fff}
+        #equipamento .hud-btn-use:hover:not(:disabled){background:var(--blood-bright);color:var(--void);box-shadow:0 0 14px rgba(196,31,46,.6)}
+        #equipamento .hud-btn-use:disabled{opacity:.4;cursor:not-allowed}
         #equipamento .hud-btn:disabled{opacity:.35;cursor:not-allowed}
         #equipamento .hud-empty{padding:40px 10px;text-align:center;color:var(--bone-dim);letter-spacing:2px;font-size:.75rem}
         #equipamento .hud-foot{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:18px;padding-top:12px;border-top:1px solid rgba(138,20,32,.4);font-size:.66rem;letter-spacing:1px;text-transform:uppercase;color:var(--bone-dim)}
@@ -5933,7 +5936,7 @@
         };
 
         const RESISTANCES = ['Físico', 'Espiritual', 'Mágica', 'Veneno', 'Elemental'];
-        const GRENADES = ['Granada de Fragmentação', 'Granada de Luz', 'Granada de Fumaça', 'Estrelas ninja'];
+        const GRENADES = ['Granada de Fragmentação', 'Granada de Luz', 'Granada de Fumaça', 'Estrelas ninja', 'Faca'];
 
         const FAME_FACTIONS = [
             { key: 'credo', label: 'Credo' },
@@ -6076,7 +6079,7 @@
                 resistances,
                 corrupcao: 0,
                 despertar: { tipo: '' },
-                inventory: { armaPrincipal: '', armaSecundaria: '', armaReserva: '', objetoSuperno: '', talisma: '', municao: '', curativos: '', granada1: '', granada2: '' },
+                inventory: { armaPrincipal: '', armaSecundaria: '', armaReserva: '', objetoSuperno: '', talisma: '', municao: '', curativos: '', granada1: '', granada2: '', granadaQty: {} },
                 equipment: { capacete: '', peitoral: '', luvas: '', calca: '', botas: '', acessorios: '' },
                 objetosSuperno: [],
                 arsenal: { kits: 0, ervas: 0, mestre: false, orgGrant: '', cena: { n: 0, streak: 0 }, imagens: {} },
@@ -9192,11 +9195,11 @@ function renderIdentity() {
          ['B', 'Rifle de assalto', 'rifle', '3D6+2', 'Precisão', 'Médio / longo', 'Sangramento no crítico 20'],
          ['A', 'Rifle de precisão', 'sniper', '4D6+3', 'Precisão', 'Longo', 'Sangramento no crítico 20|Requer 1 ação para mirar (+2 Precisão no disparo)']
         ].forEach(([rk, nome, icon, dano, atr, alc, rg]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'armas-fogo', cls: 'Arma de fogo', dano, atr, t3: ['Alcance', alc], regras: rg.split('|'), info: [EQ_FORM, 'No crítico 20, armas de fogo aplicam 1D4 de Sangramento por turno até o alvo ser curado (máximo 2D4).'], req: 'Atributo: Precisão · Dados + Atributo + Habilidade' }));
-        // arremessáveis: rank, nome, ícone, classe, porte/raio, dano, atributo, efeitos
+        // arremessáveis: rank, nome, ícone, classe, porte/raio, dano, atributo, efeitos, unidades
         // Arremessáveis leves (Faca, Estrelas ninja) usam o mesmo formato das armas brancas.
-        [['E', 'Faca', 'knife', 'Arma branca · arremessável', 'Leve', '1D6', 'Destreza', 'Sangramento no crítico 20|Arremessável'],
-         ['E', 'Estrelas ninja', 'shuriken', 'Arma branca · arremessável', 'Leve', '1D6', 'Destreza', 'Sangramento no crítico 20|Arremesso usa Precisão']
-        ].forEach(([rk, nome, icon, cls, porte, dano, atr, rg]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'arremessaveis', cls, dano, atr, t3: ['Porte', porte], regras: rg.split('|'), info: [EQ_FORM, EQ_BLEED], req: 'Atributo: ' + atr + ' · Dados + Atributo + Habilidade' }));
+        [['E', 'Faca', 'knife', 'Arma branca · arremessável', 'Leve', '1D6', 'Destreza', 'Sangramento no crítico 20|Arremessável', 6],
+         ['E', 'Estrelas ninja', 'shuriken', 'Arma branca · arremessável', 'Leve', '1D6', 'Destreza', 'Sangramento no crítico 20|Arremesso usa Precisão', 10],
+        ].forEach(([rk, nome, icon, cls, porte, dano, atr, rg, units]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'arremessaveis', cls, dano, atr, t3: ['Porte', porte], regras: rg.split('|'), units, info: [EQ_FORM, EQ_BLEED], req: 'Atributo: ' + atr + ' · Dados + Atributo + Habilidade' }));
         // granadas: rank, nome, ícone, raio, dano, efeitos
         [['B', 'Granada de Fragmentação', 'nade', '4 m', '3D6', 'Dano a todos na área|Aliados fazem teste de Agilidade CD 14 para sofrer meio dano'],
          ['C', 'Granada de Luz', 'flash', '5 m', '—', 'Sem dano|Alvos na área fazem teste de Percepção CD 13|Falha: cegueira por 1 turno e −2 Precisão por 2 turnos'],
@@ -9235,6 +9238,7 @@ function renderIdentity() {
         const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
         function eqWhy(it) {
+            if (it.cat === 'arremessaveis') return ''; // Arremessáveis usam slots próprios (granada1/granada2)
             if (eqIsEq(it.nome)) return '';
             const slots = eqSlots();
             if (slots[0] && slots[1]) return 'Slots cheios: remova uma arma antes.';
@@ -9294,7 +9298,7 @@ function renderIdentity() {
                 if (med !== undefined && !(Number(med) > 0)) return eqSay('Requer Habilidade de Medicina (nível 0 na ficha).', true), eqRender();
                 ar.kits--; const antes = v.hpAtual || 0; v.hpAtual = Math.min(v.hpMax || antes + 20, antes + 20);
                 eqSay(`Kit Médico usado: HP ${antes} → ${v.hpAtual}.`);
-            } else {
+            } else if (it.consume === 'erva') {
                 if (ar.ervas < 1) return eqSay('Você não tem Ervas do Véu.', true), eqRender();
                 const tol = ar.cena.n >= 2 || ar.cena.streak >= 3;
                 ar.ervas--; ar.cena.n++;
@@ -9303,6 +9307,13 @@ function renderIdentity() {
                 let msg = `Erva do Véu usada: SAN ${antes} → ${v.sanAtual}${tol ? ' (tolerância ativa: +5)' : ''}.`;
                 if (tol) { const d = rollDice(1, 20, 0).rolls[0]; msg += ` D20: ${d}.` + (d === 1 ? ' Falha crítica: role na Tabela de Corrupção Leve.' : ''); }
                 eqSay(msg);
+            } else if (it.cat === 'arremessaveis') {
+                const inv = state.inventory;
+                if (!inv.granadaQty) inv.granadaQty = {};
+                const qty = inv.granadaQty[it.nome] || it.units || 0;
+                if (qty < 1) return eqSay(`Você não tem ${it.nome} disponível.`, true), eqRender();
+                inv.granadaQty[it.nome] = qty - 1;
+                eqSay(`${it.nome} usado(a). Restam ${qty - 1}.`);
             }
             updateGauges();
             eqCommit();
@@ -9369,8 +9380,18 @@ function renderIdentity() {
             const img = ar.imagens[it.nome];
             const orgs = eqOrgsOf(it.nome);
             const rkC = eqRankVar(it.rk), rkT = eqRankText(it.rk);
+            // Quantidade de itens consumíveis e arremessáveis
+            let qtyLabel = '', qtyVal = 0;
+            if (it.consume === 'kit') { qtyLabel = `Quantidade: ${ar.kits}`; qtyVal = ar.kits; }
+            else if (it.consume === 'erva') { qtyLabel = `Quantidade: ${ar.ervas}`; qtyVal = ar.ervas; }
+            else if (it.cat === 'arremessaveis') {
+                const inv = state.inventory;
+                if (!inv.granadaQty) inv.granadaQty = {};
+                qtyVal = inv.granadaQty[it.nome] !== undefined ? inv.granadaQty[it.nome] : (it.units || 0);
+                qtyLabel = `Quantidade: ${qtyVal}`;
+            }
             c.innerHTML = `<div class="hud-view" data-eq-img style="--rk:${rkC};--rkText:${rkT}" title="Clique para usar sua própria imagem"><span class="hud-view-rank">RANK ${it.rk}</span>${img ? `<img src="${img}" alt="${idEsc(it.nome)}">` : eqSvg(it.icon)}<span class="tip">${img ? 'CLIQUE PARA TROCAR · SHIFT+CLIQUE REMOVE' : 'CLIQUE PARA ADICIONAR IMAGEM'}</span></div>
-                <div class="hud-info" style="--rk:${rkC};--rkText:${rkT}"><div><span>Classificação</span><b>${idEsc(it.cls)}</b></div><div><span>Rank</span><b><span class="rk-badge">${it.rk} · ${idEsc(EQ_RANK_LABEL[it.rk] || it.rk)}</span></b></div><div><span>Organizações</span><b>${orgs.length ? idEsc(orgs.join(', ')) : 'Sem vínculo (Mestre)'}</b></div><div><span>${idEsc(it.t3[0])}</span><b>${idEsc(it.t3[1])}</b></div></div>`;
+                <div class="hud-info" style="--rk:${rkC};--rkText:${rkT}"><div><span>Classificação</span><b>${idEsc(it.cls)}</b></div><div><span>Rank</span><b><span class="rk-badge">${it.rk} · ${idEsc(EQ_RANK_LABEL[it.rk] || it.rk)}</span></b></div><div><span>Organizações</span><b>${orgs.length ? idEsc(orgs.join(', ')) : 'Sem vínculo (Mestre)'}</b></div><div><span>${idEsc(it.t3[0])}</span><b>${idEsc(it.t3[1])}</b></div>${qtyLabel ? `<div><span>Quantidade</span><b class="qty-badge">${qtyLabel.replace('Quantidade: ', '')}</b></div>` : ''}</div>`;
 
             const trows = it.rows || [['Dano', it.dano + ' + Atributo + Habilidade'], ['Atributo', it.atr], ...it.regras.map(x => ['Regra', x])];
             const avg = (() => { const m = it.dano.match(/(\d+)D6/); if (!m) return null; const f = (it.dano.match(/D6\s*\+\s*(\d+)(?!\s*D)/) || [0, 0])[1] | 0; return +m[1] * 3.5 + f; })();
@@ -9387,8 +9408,8 @@ function renderIdentity() {
                     : `<div class="hud-text">${it.info.map(x => `<p>${idEsc(x)}</p>`).join('')}</div>`}</div>
                 ${pct !== null ? `<div class="hud-bar"><div><span>Potência (dano médio ${avg % 1 ? avg.toFixed(1) : avg})</span><span>${pct}%</span></div><div class="track"><i style="width:${pct}%"></i></div></div>` : ''}
                 ${msg}
-                <div class="hud-acts">${it.consume
-                    ? `<button type="button" class="hud-btn" data-eq-act="use" ${(it.consume === 'kit' ? ar.kits : ar.ervas) < 1 ? 'disabled' : ''}>Usar ×${it.consume === 'kit' ? ar.kits : ar.ervas}</button>`
+                <div class="hud-acts">${it.consume || it.cat === 'arremessaveis'
+                    ? `<button type="button" class="hud-btn hud-btn-use" data-eq-act="use" ${qtyVal < 1 ? 'disabled' : ''}>USAR ×${qtyVal}</button>`
                     : `<button type="button" class="hud-btn ${eqIsEq(it.nome) ? 'alt' : ''}" data-eq-act="toggle" ${why ? 'disabled title="' + idEsc(why) + '"' : ''}>${eqIsEq(it.nome) ? 'Remover' : 'Equipar'}</button>`}</div>
                 ${why && !it.consume ? `<div class="hud-sub" style="color:#ff9d8a">${idEsc(why)}</div>` : ''}`;
         }
