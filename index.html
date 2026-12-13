@@ -3161,6 +3161,8 @@
         #combate .cb-btn-roll:hover{background:var(--blood-bright);color:var(--void)}
         #combate .cb-btn-use{padding:8px 12px;background:transparent;border:1px solid var(--line-strong);color:var(--bone-dim);font-family:var(--font-mono);font-size:.68rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all .15s}
         #combate .cb-btn-use:hover{border-color:var(--blood);color:var(--bone)}
+        #combate .cb-btn-attack{padding:8px 12px;background:var(--blood);border:1px solid var(--blood-bright);color:#fff;font-family:var(--font-mono);font-size:.68rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border-radius:4px;transition:all .15s}
+        #combate .cb-btn-attack:hover{background:var(--blood-bright);color:var(--void);box-shadow:0 0 14px rgba(196,31,46,.6)}
 
         #combate .cb-attr-summary .cb-attr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px}
         #combate .cb-attr-item{display:flex;flex-direction:column;gap:4px;padding:10px;background:var(--void);border:1px solid var(--line);border-radius:4px}
@@ -9408,10 +9410,8 @@ function renderIdentity() {
                     : `<div class="hud-text">${it.info.map(x => `<p>${idEsc(x)}</p>`).join('')}</div>`}</div>
                 ${pct !== null ? `<div class="hud-bar"><div><span>Potência (dano médio ${avg % 1 ? avg.toFixed(1) : avg})</span><span>${pct}%</span></div><div class="track"><i style="width:${pct}%"></i></div></div>` : ''}
                 ${msg}
-                <div class="hud-acts">${it.consume || it.cat === 'arremessaveis'
-                    ? `<button type="button" class="hud-btn hud-btn-use" data-eq-act="use" ${qtyVal < 1 ? 'disabled' : ''}>USAR ×${qtyVal}</button>`
-                    : `<button type="button" class="hud-btn ${eqIsEq(it.nome) ? 'alt' : ''}" data-eq-act="toggle" ${why ? 'disabled title="' + idEsc(why) + '"' : ''}>${eqIsEq(it.nome) ? 'Remover' : 'Equipar'}</button>`}</div>
-                ${why && !it.consume ? `<div class="hud-sub" style="color:#ff9d8a">${idEsc(why)}</div>` : ''}`;
+                <div class="hud-acts"><button type="button" class="hud-btn ${eqIsEq(it.nome) ? 'alt' : ''}" data-eq-act="toggle" ${why ? 'disabled title=' + idEsc(why) + '' : ''}>${eqIsEq(it.nome) ? 'Remover' : 'Equipar'}</button></div>
+                ${why && !it.consume ? `<div class="hud-sub" style="color:#ff9d8a">${idEsc(why)}</div>` : ''}';
         }
 
         function setupEquipamento() {
@@ -10000,7 +10000,7 @@ function renderIdentity() {
                 return;
             }
 
-            if (cbSelecionado.tipo === 'arma' || cbSelecionado.tipo === 'granada') {
+            if (cbSelecionado.tipo === 'arma') {
                 const it = EQ_ITEMS.find(i => i.nome === cbSelecionado.nome);
                 if (!it) {
                     body.innerHTML = `<div class="cb-hud-vazio">Arma não encontrada</div>`;
@@ -10033,6 +10033,35 @@ function renderIdentity() {
                         <div class="cb-hud-mods">Mod: ${attr ? idEsc(attr) + ' (+' + attrVal + ')' : '—'} · Habilidade +0${flat ? ' · +' + flat : ''}</div>
                             </div>
                     ${cbHudPotencia(12 + ['E','D','C','B','A','S'].indexOf(it.rk) * 14 + Math.min(18, Number(qtd) * 4), it.rk + ' · ' + idEsc(dano))}`;
+                    <button type="button" class="cb-btn cb-btn-attack" data-cb-act="attack">ATACAR</button>
+            } else if (cbSelecionado.tipo === 'granada') {
+                const it = EQ_ITEMS.find(i => i.nome === cbSelecionado.nome);
+                if (!it) {
+                    body.innerHTML = `<div class="cb-hud-vazio">Arremessável não encontrado</div>`;
+                    return;
+                }
+                const rkC = eqRankVar(it.rk);
+                const inv = state.inventory;
+                if (!inv.granadaQty) inv.granadaQty = {};
+                const qty = inv.granadaQty[it.nome] !== undefined ? inv.granadaQty[it.nome] : (it.units || 0);
+                const dano = it.dano || '—';
+                const dm = dano.match(/(\d+)D6/);
+                const qtd = dm ? dm[1] : '1';
+
+                body.innerHTML = `
+                    <div class="cb-hud-title">${idEsc(it.nome)} <span class="cb-hud-rank" style="--rk:${rkC}">${it.rk} · ${idEsc(EQ_RANK_LABEL[it.rk] || it.rk)}</span></div>
+                    <div class="cb-hud-sub">${idEsc(it.cls || 'Arremessável')} · ${idEsc(dano)}</div>
+                    ${cbHudTraits((it.regras || []).map(r => ({ nome: r })))}
+                    ${cbHudInfo([['Quantidade', String(qtd)], ['Rank', it.rk + ' · ' + (EQ_RANK_LABEL[it.rk] || it.rk)]], it.info)}
+                    ${it.req ? `<div class="cb-hud-req">${idEsc(it.req)}</div>` : ''}
+                    <div class="cb-hud-roll">
+                        <div class="cb-hud-dado">${idEsc(qtd)}D6</div>
+                        <div class="cb-hud-mods">${idEsc(it.atr || '—')} · ${qty} em estoque</div>
+                    </div>
+                    ${cbHudPotencia(12 + ['E','D','C','B','A','S'].indexOf(it.rk) * 14, it.rk + ' · ' + 'arremessável')}
+                    <button type="button" class="cb-btn cb-btn-use" data-cb-act="use">USAR ×${qty}</button>
+                `;
+            } else if (cbSelecionado.tipo === 'magia') {
             } else if (cbSelecionado.tipo === 'magia') {
                 const s = GR_SPELLS.find(sp => sp[0] === cbSelecionado.nome);
                 if (!s) {
@@ -10095,6 +10124,7 @@ function renderIdentity() {
                         <div class="cb-hud-mods">${idEsc(uso)} · ${qtd} em estoque</div>
                     </div>
                     ${cbHudPotencia(10 + ['E','D','C','B','A','S'].indexOf(it.rk) * 10, it.rk + ' · consumível')}`;
+                    <button type="button" class="cb-btn cb-btn-use" data-cb-act="use">USAR ×${qtd}</button>
             } else if (cbSelecionado.tipo === 'acessorio') {
                 const ac = (cbSelecionado.id && acItem(cbSelecionado.id)) || acItems().find(i => i.nome === cbSelecionado.nome);
                 if (!ac) {
@@ -10369,6 +10399,24 @@ function setupCombatSlots() {
         cbSelecionado = { tipo, nome };
         renderInfoBox();
         renderCombatSlots();
+
+    // Clique nos botoes de acao do item (ATACAR / USAR)
+    cbBindOnce(document.getElementById('cbHudBody'), 'click', (e) => {
+        const btn = e.target.closest('.cb-btn-attack, .cb-btn-use');
+        if (!btn) return;
+        const act = btn.dataset.cbAct;
+        if (act === 'attack') {
+            const it = EQ_ITEMS.find(i => i.nome === cbSelecionado.nome);
+            if (it && /(\d+)D6/.test(it.dano)) eqRollDamage(it);
+            else if (it) eqSay(`${it.nome}: sem dano direto (${it.dano}).`);
+            renderInfoBox();
+        } else if (act === 'use') {
+            const it = EQ_ITEMS.find(i => i.nome === cbSelecionado.nome);
+            if (it) eqUse(it);
+            renderInfoBox();
+            renderCombatSlots();
+        }
+    });
     });
 }
 
