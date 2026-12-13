@@ -11282,6 +11282,14 @@ function setupCombate() {
             }
             finishAppBoot();
         });
+
+        // Fallback: garante que o app carregue mesmo se Firebase falhar
+        setTimeout(() => {
+            if (document.body.classList.contains('app-booting')) {
+                console.warn('Firebase auth não respondeu a tempo — iniciando em modo offline');
+                finishAppBoot();
+            }
+        }, 3000);
     </script>
 </body>
 
