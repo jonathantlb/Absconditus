@@ -4709,55 +4709,55 @@
 
     
         /* ================= ACESSÓRIOS ================= */
-        #acessorios{--ac-bg:#0a1020;--ac-panel:#0e1730;--ac-line:#2a3a66;--ac-gold:#f2b84b;--ac-gold2:#ffe0a0;--ac-text:#e8eefc;--ac-dim:#8a98bd}
-        #acessorios .ac{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:22px;padding:22px;color:var(--ac-text);background:radial-gradient(ellipse at 30% 15%,#1b2650 0,#0b1226 60%,#070b17 100%);border:1px solid #1d2a4d;box-shadow:inset 0 0 80px rgba(0,0,0,.55),0 20px 50px -26px #000}
+        #acessorios{--ac-bg:var(--void);--ac-panel:var(--ink);--ac-line:var(--line-strong);--ac-gold:var(--blood-bright);--ac-gold2:var(--bone);--ac-text:var(--bone);--ac-dim:var(--bone-dim)}
+        #acessorios .ac{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:22px;padding:22px;color:var(--ac-text);background:radial-gradient(ellipse at 30% 15%,rgba(138,20,32,.2) 0,var(--void) 60%,var(--void) 100%);border:1px solid var(--line-strong);box-shadow:inset 0 0 80px rgba(0,0,0,.55),0 20px 50px -26px #000}
         @media (max-width:900px){#acessorios .ac{grid-template-columns:1fr}}
         #acessorios .ac-left{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
         #acessorios .ac-stage{position:relative;width:100%;max-width:560px;aspect-ratio:1/1}
         #acessorios .ac-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
         #acessorios .ac-lines .arc{fill:none;stroke:var(--ac-gold);stroke-width:.7;filter:drop-shadow(0 0 1.2px var(--ac-gold))}
-        #acessorios .ac-node{position:absolute;display:grid;place-items:center;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#10183a;border:2px solid #56648f;color:var(--ac-gold2);font-size:.8rem}
+        #acessorios .ac-node{position:absolute;display:grid;place-items:center;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);border:2px solid var(--line-strong);color:var(--ac-gold2);font-size:.8rem}
         #acessorios .ac-node.on{border-color:var(--ac-gold);box-shadow:0 0 10px var(--ac-gold)}
         #acessorios .ac-slot{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;background:none;border:0;cursor:pointer}
-        #acessorios .ac-slot .fr{position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,#171f44,#080c1c);border:3px solid #444d70;box-shadow:0 0 0 3px #080c1c,0 0 0 4px #2d3558;transition:all .15s}
+        #acessorios .ac-slot .fr{position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--ink),var(--void));border:3px solid var(--line-strong);box-shadow:0 0 0 3px var(--void),0 0 0 4px var(--line);transition:all .15s}
         #acessorios .ac-slot .gem{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font-size:clamp(1.2rem,3.4vw,1.9rem);opacity:.45}
-        #acessorios .ac-slot.full .fr{border-color:var(--ac-gold);box-shadow:0 0 0 3px #080c1c,0 0 0 5px var(--ac-gold),0 0 22px rgba(242,184,75,.7)}
+        #acessorios .ac-slot.full .fr{border-color:var(--ac-gold);box-shadow:0 0 0 3px var(--void),0 0 0 5px var(--ac-gold),0 0 22px rgba(196,31,46,.7)}
         #acessorios .ac-slot.full .gem{opacity:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}
-        #acessorios .ac-slot.sel .fr{border-color:#fff;box-shadow:0 0 0 3px #080c1c,0 0 0 5px #fff,0 0 24px rgba(255,255,255,.55)}
+        #acessorios .ac-slot.sel .fr{border-color:var(--bone);box-shadow:0 0 0 3px var(--void),0 0 0 5px var(--bone),0 0 24px rgba(255,255,255,.55)}
         #acessorios .ac-slot:hover .fr{border-color:var(--ac-gold2)}
         #acessorios .ac-slot.lock{cursor:not-allowed}
-        #acessorios .ac-slot.lock .fr{border-color:#2d3558;box-shadow:0 0 0 3px #080c1c}
+        #acessorios .ac-slot.lock .fr{border-color:var(--line);box-shadow:0 0 0 3px var(--void)}
         #acessorios .ac-slot em{position:absolute;top:100%;left:50%;transform:translate(-50%,55%);font-style:normal;font-family:var(--font-mono);font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:var(--ac-dim);white-space:nowrap}
         #acessorios .ac-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-        #acessorios .ac-btn{min-width:170px;padding:14px 26px;background:linear-gradient(180deg,#4d63a3,#2b3b72);border:2px solid #080c1c;outline:1px solid #7f95d6;color:#fff;font-family:var(--font-display);font-size:1.3rem;letter-spacing:1px;text-shadow:0 1px 2px #000;cursor:pointer;transition:filter .15s}
+        #acessorios .ac-btn{min-width:170px;padding:14px 26px;background:linear-gradient(180deg,var(--blood),var(--blood-bright));border:2px solid var(--void);outline:1px solid var(--blood-bright);color:#fff;font-family:var(--font-display);font-size:1.3rem;letter-spacing:1px;text-shadow:0 1px 2px #000;cursor:pointer;transition:filter .15s}
         #acessorios .ac-btn:hover{filter:brightness(1.2)}
-        #acessorios .ac-btn.dim{background:linear-gradient(180deg,#3a4468,#262e4d);color:#b4bdd9}
+        #acessorios .ac-btn.dim{background:linear-gradient(180deg,#4a1015,#350c10);color:var(--bone-dim)}
         #acessorios .ac-btn.small{min-width:0;width:100%;padding:10px;font-size:1rem}
         #acessorios .ac-msg{min-height:22px;font-family:var(--font-mono);font-size:.74rem;text-align:center;color:var(--ac-gold2)}
         #acessorios .ac-msg.bad{color:#ff9d8a}
         #acessorios .ac-extras{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-family:var(--font-mono);font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:var(--ac-dim)}
-        #acessorios .ac-extras button{width:30px;height:30px;background:#10183a;border:1px solid var(--ac-line);color:#fff;cursor:pointer}
-        #acessorios .ac-extras button:hover{border-color:var(--ac-gold)}
-        #acessorios .ac-extras b{color:#fff;font-weight:400}
+        #acessorios .ac-extras button{width:30px;height:30px;background:var(--ink);border:1px solid var(--ac-line);color:var(--bone);cursor:pointer}
+        #acessorios .ac-extras button:hover{border-color:var(--blood-bright)}
+        #acessorios .ac-extras b{color:var(--bone);font-weight:400}
         #acessorios .ac-bonus{width:100%;max-width:560px;display:flex;flex-direction:column;gap:6px}
-        #acessorios .ac-bonus h3,#acessorios .ac-panel h2{font-family:var(--font-display);font-weight:400;letter-spacing:2px;text-transform:uppercase;color:#fff}
+        #acessorios .ac-bonus h3,#acessorios .ac-panel h2{font-family:var(--font-display);font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--bone)}
         #acessorios .ac-bonus h3{font-size:.9rem;color:var(--ac-dim)}
-        #acessorios .ac-bonus div{padding:8px 12px;background:#0a0f20;border:1px solid var(--ac-line);border-left:3px solid var(--ac-gold);font-size:.84rem;line-height:1.45}
-        #acessorios .ac-bonus b{color:#fff}
-        #acessorios .ac-panel{padding:18px;background:#0b1224;border:1px solid #1d2a4d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);min-width:0}
+        #acessorios .ac-bonus div{padding:8px 12px;background:var(--void);border:1px solid var(--ac-line);border-left:3px solid var(--blood-bright);font-size:.84rem;line-height:1.45}
+        #acessorios .ac-bonus b{color:var(--bone)}
+        #acessorios .ac-panel{padding:18px;background:var(--ink);border:1px solid var(--line-strong);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);min-width:0}
         #acessorios .ac-panel h2{font-size:1.7rem;text-align:center;font-weight:700;margin-bottom:16px;letter-spacing:1px;text-transform:none}
         #acessorios .ac-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-        #acessorios .ac-tile{--fc:#c25a4a;position:relative;display:grid;place-items:center;aspect-ratio:1;padding:0;background:linear-gradient(180deg,#1d2250,#0a0d22);border:2px solid var(--fc);font-size:clamp(1.3rem,3vw,1.9rem);cursor:pointer;transition:transform .12s}
-        #acessorios .ac-tile.anel{--fc:#7b6fd6}
-        #acessorios .ac-tile.amuleto{--fc:#4f9bd8}
+        #acessorios .ac-tile{--fc:var(--blood-bright);position:relative;display:grid;place-items:center;aspect-ratio:1;padding:0;background:linear-gradient(180deg,var(--ink),var(--void));border:2px solid var(--fc);font-size:clamp(1.3rem,3vw,1.9rem);cursor:pointer;transition:transform .12s}
+        #acessorios .ac-tile.anel{--fc:var(--blood-bright)}
+        #acessorios .ac-tile.amuleto{--fc:var(--blood-bright)}
         #acessorios .ac-tile:hover{transform:translateY(-2px)}
-        #acessorios .ac-tile.sel{outline:3px solid #e03030;outline-offset:2px}
+        #acessorios .ac-tile.sel{outline:3px solid var(--blood-bright);outline-offset:2px}
         #acessorios .ac-tile.eq::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,8,22,.45);color:#fff;font-size:1.9rem;text-shadow:0 0 6px #000}
         #acessorios .ac-tile .cnt{position:absolute;right:3px;bottom:2px;z-index:1;padding:0 4px;background:rgba(0,0,0,.65);font-family:var(--font-mono);font-size:.55rem;color:#fff}
-        #acessorios .ac-tile .rkb{position:absolute;left:3px;top:2px;z-index:1;padding:0 4px;background:rgba(0,0,0,.65);font-family:var(--font-mono);font-size:.55rem;color:var(--ac-gold2)}
-        #acessorios .ac-tile.empty{border-color:#262e52;background:#0a0e1f;opacity:.55;pointer-events:none}
-        #acessorios .ac-info{margin-top:16px;min-height:150px;padding:16px;background:#080d1c;border:1px solid var(--ac-line);font-size:.88rem;line-height:1.55;color:#dfe6fa}
-        #acessorios .ac-info h3{font-family:var(--font-body);font-size:1.15rem;color:#fff;margin-bottom:8px}
+        #acessorios .ac-tile .rkb{position:absolute;left:3px;top:2px;z-index:1;padding:0 4px;background:rgba(0,0,0,.65);font-family:var(--font-mono);font-size:.55rem;color:var(--bone)}
+        #acessorios .ac-tile.empty{border-color:var(--line);background:var(--void);opacity:.55;pointer-events:none}
+        #acessorios .ac-info{margin-top:16px;min-height:150px;padding:16px;background:var(--ink);border:1px solid var(--line-strong);font-size:.88rem;line-height:1.55;color:var(--bone)}
+        #acessorios .ac-info h3{font-family:var(--font-body);font-size:1.15rem;color:var(--bone);margin-bottom:8px}
         #acessorios .ac-info p+p{margin-top:8px;color:var(--ac-dim)}
         #acessorios .ac-info .meta{margin-top:10px;font-family:var(--font-mono);font-size:.66rem;letter-spacing:1px;text-transform:uppercase;color:var(--ac-dim)}
         #acessorios .ac-info .del{margin-top:10px;padding:6px 10px;background:none;border:1px solid #6a2a2a;color:#ff9d8a;font-family:var(--font-mono);font-size:.64rem;cursor:pointer}
