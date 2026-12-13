@@ -4707,7 +4707,67 @@
             }
         }
 
-    </style>
+    
+        /* ================= ACESSÓRIOS ================= */
+        #acessorios{--ac-bg:#0a1020;--ac-panel:#0e1730;--ac-line:#2a3a66;--ac-gold:#f2b84b;--ac-gold2:#ffe0a0;--ac-text:#e8eefc;--ac-dim:#8a98bd}
+        #acessorios .ac{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:22px;padding:22px;color:var(--ac-text);background:radial-gradient(ellipse at 30% 15%,#1b2650 0,#0b1226 60%,#070b17 100%);border:1px solid #1d2a4d;box-shadow:inset 0 0 80px rgba(0,0,0,.55),0 20px 50px -26px #000}
+        @media (max-width:900px){#acessorios .ac{grid-template-columns:1fr}}
+        #acessorios .ac-left{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+        #acessorios .ac-stage{position:relative;width:100%;max-width:560px;aspect-ratio:1/1}
+        #acessorios .ac-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+        #acessorios .ac-lines .arc{fill:none;stroke:var(--ac-gold);stroke-width:.7;filter:drop-shadow(0 0 1.2px var(--ac-gold))}
+        #acessorios .ac-node{position:absolute;display:grid;place-items:center;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#10183a;border:2px solid #56648f;color:var(--ac-gold2);font-size:.8rem}
+        #acessorios .ac-node.on{border-color:var(--ac-gold);box-shadow:0 0 10px var(--ac-gold)}
+        #acessorios .ac-slot{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;background:none;border:0;cursor:pointer}
+        #acessorios .ac-slot .fr{position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,#171f44,#080c1c);border:3px solid #444d70;box-shadow:0 0 0 3px #080c1c,0 0 0 4px #2d3558;transition:all .15s}
+        #acessorios .ac-slot .gem{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font-size:clamp(1.2rem,3.4vw,1.9rem);opacity:.45}
+        #acessorios .ac-slot.full .fr{border-color:var(--ac-gold);box-shadow:0 0 0 3px #080c1c,0 0 0 5px var(--ac-gold),0 0 22px rgba(242,184,75,.7)}
+        #acessorios .ac-slot.full .gem{opacity:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}
+        #acessorios .ac-slot.sel .fr{border-color:#fff;box-shadow:0 0 0 3px #080c1c,0 0 0 5px #fff,0 0 24px rgba(255,255,255,.55)}
+        #acessorios .ac-slot:hover .fr{border-color:var(--ac-gold2)}
+        #acessorios .ac-slot.lock{cursor:not-allowed}
+        #acessorios .ac-slot.lock .fr{border-color:#2d3558;box-shadow:0 0 0 3px #080c1c}
+        #acessorios .ac-slot em{position:absolute;top:100%;left:50%;transform:translate(-50%,55%);font-style:normal;font-family:var(--font-mono);font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:var(--ac-dim);white-space:nowrap}
+        #acessorios .ac-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+        #acessorios .ac-btn{min-width:170px;padding:14px 26px;background:linear-gradient(180deg,#4d63a3,#2b3b72);border:2px solid #080c1c;outline:1px solid #7f95d6;color:#fff;font-family:var(--font-display);font-size:1.3rem;letter-spacing:1px;text-shadow:0 1px 2px #000;cursor:pointer;transition:filter .15s}
+        #acessorios .ac-btn:hover{filter:brightness(1.2)}
+        #acessorios .ac-btn.dim{background:linear-gradient(180deg,#3a4468,#262e4d);color:#b4bdd9}
+        #acessorios .ac-btn.small{min-width:0;width:100%;padding:10px;font-size:1rem}
+        #acessorios .ac-msg{min-height:22px;font-family:var(--font-mono);font-size:.74rem;text-align:center;color:var(--ac-gold2)}
+        #acessorios .ac-msg.bad{color:#ff9d8a}
+        #acessorios .ac-extras{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-family:var(--font-mono);font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:var(--ac-dim)}
+        #acessorios .ac-extras button{width:30px;height:30px;background:#10183a;border:1px solid var(--ac-line);color:#fff;cursor:pointer}
+        #acessorios .ac-extras button:hover{border-color:var(--ac-gold)}
+        #acessorios .ac-extras b{color:#fff;font-weight:400}
+        #acessorios .ac-bonus{width:100%;max-width:560px;display:flex;flex-direction:column;gap:6px}
+        #acessorios .ac-bonus h3,#acessorios .ac-panel h2{font-family:var(--font-display);font-weight:400;letter-spacing:2px;text-transform:uppercase;color:#fff}
+        #acessorios .ac-bonus h3{font-size:.9rem;color:var(--ac-dim)}
+        #acessorios .ac-bonus div{padding:8px 12px;background:#0a0f20;border:1px solid var(--ac-line);border-left:3px solid var(--ac-gold);font-size:.84rem;line-height:1.45}
+        #acessorios .ac-bonus b{color:#fff}
+        #acessorios .ac-panel{padding:18px;background:#0b1224;border:1px solid #1d2a4d;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);min-width:0}
+        #acessorios .ac-panel h2{font-size:1.7rem;text-align:center;font-weight:700;margin-bottom:16px;letter-spacing:1px;text-transform:none}
+        #acessorios .ac-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+        #acessorios .ac-tile{--fc:#c25a4a;position:relative;display:grid;place-items:center;aspect-ratio:1;padding:0;background:linear-gradient(180deg,#1d2250,#0a0d22);border:2px solid var(--fc);font-size:clamp(1.3rem,3vw,1.9rem);cursor:pointer;transition:transform .12s}
+        #acessorios .ac-tile.anel{--fc:#7b6fd6}
+        #acessorios .ac-tile.amuleto{--fc:#4f9bd8}
+        #acessorios .ac-tile:hover{transform:translateY(-2px)}
+        #acessorios .ac-tile.sel{outline:3px solid #e03030;outline-offset:2px}
+        #acessorios .ac-tile.eq::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,8,22,.45);color:#fff;font-size:1.9rem;text-shadow:0 0 6px #000}
+        #acessorios .ac-tile .cnt{position:absolute;right:3px;bottom:2px;z-index:1;padding:0 4px;background:rgba(0,0,0,.65);font-family:var(--font-mono);font-size:.55rem;color:#fff}
+        #acessorios .ac-tile .rkb{position:absolute;left:3px;top:2px;z-index:1;padding:0 4px;background:rgba(0,0,0,.65);font-family:var(--font-mono);font-size:.55rem;color:var(--ac-gold2)}
+        #acessorios .ac-tile.empty{border-color:#262e52;background:#0a0e1f;opacity:.55;pointer-events:none}
+        #acessorios .ac-info{margin-top:16px;min-height:150px;padding:16px;background:#080d1c;border:1px solid var(--ac-line);font-size:.88rem;line-height:1.55;color:#dfe6fa}
+        #acessorios .ac-info h3{font-family:var(--font-body);font-size:1.15rem;color:#fff;margin-bottom:8px}
+        #acessorios .ac-info p+p{margin-top:8px;color:var(--ac-dim)}
+        #acessorios .ac-info .meta{margin-top:10px;font-family:var(--font-mono);font-size:.66rem;letter-spacing:1px;text-transform:uppercase;color:var(--ac-dim)}
+        #acessorios .ac-info .del{margin-top:10px;padding:6px 10px;background:none;border:1px solid #6a2a2a;color:#ff9d8a;font-family:var(--font-mono);font-size:.64rem;cursor:pointer}
+        #acessorios .ac-new{margin-top:14px;border:1px solid var(--ac-line);background:#080d1c}
+        #acessorios .ac-new summary{padding:10px 14px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--ac-gold2);cursor:pointer}
+        #acessorios .ac-form{display:grid;gap:8px;padding:0 14px 14px}
+        #acessorios .ac-form .two{display:grid;grid-template-columns:1fr 90px;gap:8px}
+        #acessorios .ac-form input,#acessorios .ac-form select,#acessorios .ac-form textarea{width:100%;padding:9px 10px;background:#0b1226;border:1px solid var(--ac-line);color:#fff;font-family:var(--font-mono);font-size:.78rem}
+        @media (prefers-reduced-motion:reduce){#acessorios *{transition:none!important}}
+</style>
     <link
         href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Metal+Mania&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
         rel="stylesheet">
@@ -4822,6 +4882,7 @@
                 <button type="button" class="tab-btn" data-tab="atributos">ATRIBUTOS</button>
                 <button type="button" class="tab-btn" data-tab="grimoire">GRIMÓRIO</button>
                 <button type="button" class="tab-btn" data-tab="equipamento">EQUIPAMENTO</button>
+                <button type="button" class="tab-btn" data-tab="acessorios">ACESSÓRIOS</button>
             </nav>
 
             <!-- USUÁRIO (extrema direita da barra fixa) -->
@@ -5271,6 +5332,38 @@
                     </div>
                     <div class="hud-foot"><span><i>↑↓</i>Navegar</span><span><i>←→</i>Categoria</span><span><i>↵</i>Equipar / Usar</span><span><i>Esc</i>Limpar</span></div>
                     <input type="file" id="eqImgInput" accept="image/*" hidden>
+                </div>
+            </section>
+            <section id="acessorios" class="tab-panel">
+                <div class="ac" id="acRoot">
+                    <div class="ac-left">
+                        <div class="ac-stage" id="acStage"></div>
+                        <div class="ac-actions">
+                            <button type="button" class="ac-btn" data-ac-act="equip">Equipar</button>
+                            <button type="button" class="ac-btn dim" data-ac-act="remove">Remover</button>
+                        </div>
+                        <div class="ac-msg" id="acMsg" aria-live="polite"></div>
+                        <div class="ac-extras" id="acExtras"></div>
+                        <div class="ac-bonus" id="acBonus"></div>
+                    </div>
+                    <aside class="ac-panel">
+                        <h2>Acessórios</h2>
+                        <div class="ac-grid" id="acGrid"></div>
+                        <div class="ac-info" id="acInfo"></div>
+                        <details class="ac-new" id="acNew">
+                            <summary>＋ Novo acessório (campanha / Mestre)</summary>
+                            <div class="ac-form">
+                                <input type="text" id="acNome" placeholder="Nome (ex.: Anel Trevo de 3 folhas)" maxlength="60">
+                                <div class="two">
+                                    <select id="acTipo" aria-label="Tipo"><option value="anel">Anel</option><option value="amuleto">Amuleto</option><option value="outro">Outro (só slot extra)</option></select>
+                                    <select id="acIcone" aria-label="Ícone"><option>💍</option><option>📿</option><option>🧿</option><option>🔮</option><option>⚜️</option><option>🗝️</option><option>🪬</option><option>⛓️</option><option>🕯️</option><option>🦴</option></select>
+                                </div>
+                                <textarea id="acEfeito" rows="3" placeholder="Bônus / efeito (atributos, habilidades, dano, vantagens…)"></textarea>
+                                <input type="text" id="acRegra" placeholder="Regra de uso (opcional)" maxlength="160">
+                                <button type="button" class="ac-btn small" data-ac-act="create">Criar acessório</button>
+                            </div>
+                        </details>
+                    </aside>
                 </div>
             </section><!-- ============ VÍNCULOS ============ -->
 
@@ -5935,6 +6028,7 @@
                 equipment: { capacete: '', peitoral: '', luvas: '', calca: '', botas: '', acessorios: '' },
                 objetosSuperno: [],
                 arsenal: { kits: 0, ervas: 0, mestre: false, orgGrant: '', cena: { n: 0, streak: 0 }, imagens: {} },
+                acessorios: { equipados: ['', '', '', '', ''], extras: 0, lista: [] },
                 proficiencias: [],
                 reliquias: [],
                 tecnicas: [{ nome: '', efeito: '' }, { nome: '', efeito: '' }, { nome: '', efeito: '' }, { nome: '', efeito: '' }],
@@ -9061,8 +9155,6 @@ function renderIdentity() {
          ['D', 'Grimório/Tomo Marcado', 'tome2', '+2 Superno, como o Grimório/Tomo comum', 'Roubado e marcado (Kurotsuki): ao usar magia de Rank B ou superior através dele, role 1D6. Em 1, um Coletor ou entidade rastreadora sente a localização do Grimório'],
          ['B', 'Varinha', 'wand', '+1D6 no efeito de uma magia por cena', 'O D6 adicional é aplicado antes de vantagem/desvantagem elemental'],
          ['B', 'Cajado', 'staff', '+3 Superno para uma magia de cura/proteção por cena', 'Não altera o custo de SAN'],
-         ['B', 'Anel', 'ring', '1 vez por cena, permite repetir a rolagem de efeito de uma magia, mantendo o segundo resultado', 'Custo de SAN é pago apenas uma vez'],
-         ['E', 'Amuleto', 'amulet', '+5 SAN máximo', 'Não recupera SAN por si só']
         ].forEach(([rk, nome, icon, pas, uso]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'itens-superno', cls: 'Item Superno', dano: '—', atr: 'Superno', t3: ['Eixo de uso', 'Superno e SAN'], rows: [['Passivo', pas], ['Regra de uso', uso]], info: ['Itens Superno usam Superno e SAN como eixo de uso.', 'Bônus de itens não mudam o atributo Superno permanente, salvo o bônus explicitamente indicado pelo item; eles afetam a resolução da magia conforme sua descrição.'], req: 'Itens Superno · eixo: Superno e SAN' }));
         EQ_ITEMS.push(
             { nome: 'Erva do Véu', icon: 'herb', rk: 'C', cat: 'consumiveis', cls: 'Consumível · Erva de SAN', dano: '—', atr: '—', consume: 'erva', t3: ['Uso', 'Recupera +20 SAN'], rows: [['Uso', 'Recupera +20 SAN'], ['Limite', 'Máximo igual à SAN total da ficha'], ['Tolerância', 'Após 2 Ervas do Véu na mesma cena, cada erva adicional recupera apenas +5 SAN'], ['Uso contínuo', 'Em 3 cenas consecutivas com erva, a próxima recupera apenas +5 SAN. Uma cena completa sem erva restaura a tolerância'], ['Risco', 'Falha crítica (1 no D20) com tolerância ativa: role na Tabela de Corrupção Leve']], info: ['Nome temático: Erva do Véu.', 'A erva não substitui o sono como método natural de recuperação.'], req: 'Cada organização entrega 2 Ervas do Véu' },
@@ -9186,7 +9278,9 @@ function renderIdentity() {
             const org = state.personal.organizacao;
             if (!org) { eqSay('Escolha uma Organização na aba Dados Pessoais.', true); return eqRender(); }
             const g = eqOrgGear(org), ar = eqAr();
-            state.inventory.armaPrincipal = g[0] || ''; state.inventory.armaSecundaria = g[1] || '';
+            const accs = g.filter(n => typeof acIsStd === 'function' && acIsStd(n)), weps = g.filter(n => !accs.includes(n));
+            state.inventory.armaPrincipal = weps[0] || ''; state.inventory.armaSecundaria = weps[1] || '';
+            accs.forEach(n => acEquipStd(n));
             ar.kits = Math.max(ar.kits, 2); ar.ervas = Math.max(ar.ervas, 2); ar.orgGrant = org;
             eqSay(`Equipamento de ${ID_ORG[org].nome} recebido: ${g.join(' + ')}, 2 Kits Médicos e 2 Ervas do Véu.`);
             eqCommit();
@@ -9299,6 +9393,153 @@ function renderIdentity() {
             });
             document.querySelector('.tab-btn[data-tab="equipamento"]')?.addEventListener('click', () => setTimeout(eqRender, 0));
             eqRender();
+        }
+
+        // =============================================
+        // ✨ ACESSÓRIOS — 2 Anéis, 1 Amuleto e 2 slots extras (concedidos pelo Mestre)
+        // =============================================
+        const AC_STD = [
+            { id: 'Anel', nome: 'Anel', tipo: 'anel', icon: '💍', rk: 'B', units: 2, efeito: '1 vez por cena, permite repetir a rolagem de efeito de uma magia, mantendo o segundo resultado.', regra: 'Custo de SAN é pago apenas uma vez.' },
+            { id: 'Amuleto', nome: 'Amuleto', tipo: 'amuleto', icon: '📿', rk: 'E', units: 1, efeito: '+5 SAN máximo.', regra: 'Não recupera SAN por si só.' }
+        ];
+        // índice do slot: 0 Anel I · 1 Anel II · 2 Amuleto · 3 Extra I · 4 Extra II (a = ângulo no pentágono)
+        const AC_SLOTS = [{ k: 'anel', n: 'Anel I', a: 198 }, { k: 'anel', n: 'Anel II', a: 126 }, { k: 'amuleto', n: 'Amuleto', a: -90 }, { k: 'extra', n: 'Extra I', a: 54 }, { k: 'extra', n: 'Extra II', a: -18 }];
+        const AC_RING = [2, 4, 3, 1, 0];
+        const AC_NODES = ['◉', 'Ω', '☾', '△', '☀'];
+        let acSel = 'Anel', acSlot = -1, acMsg = null;
+
+        // lê/normaliza o estado SEM trocar o objeto (mutações feitas por quem chamou continuam valendo)
+        const acE = () => {
+            let a = state.acessorios;
+            if (!a || typeof a !== 'object') a = state.acessorios = {};
+            if (!Array.isArray(a.equipados) || a.equipados.length !== 5) a.equipados = [0, 1, 2, 3, 4].map(i => (Array.isArray(a.equipados) && a.equipados[i]) || '');
+            if (!Array.isArray(a.lista)) a.lista = [];
+            a.extras = Math.max(0, Math.min(2, Number(a.extras) || 0));
+            return a;
+        };
+        const acItems = () => AC_STD.concat(acE().lista);
+        const acItem = id => acItems().find(i => i.id === id);
+        const acIsStd = n => AC_STD.some(i => i.nome === n);
+        const acUsed = id => acE().equipados.filter(x => x === id).length;
+        const acOpen = i => AC_SLOTS[i].k !== 'extra' || i - 3 < acE().extras;
+        const acFits = (it, i) => acOpen(i) && (AC_SLOTS[i].k === 'extra' || AC_SLOTS[i].k === it.tipo);
+        const acPt = (deg, r) => [50 + r * Math.cos(deg * Math.PI / 180), 50 + r * Math.sin(deg * Math.PI / 180)];
+        const acSay = (msg, bad) => { acMsg = { msg, bad: !!bad }; };
+        const acCommit = () => { try { saveState(); } catch (e) { /* armazenamento cheio */ } acRender(); };
+
+        function acPlace(it, prefer) {
+            const e = acE();
+            if (acUsed(it.id) >= it.units) return -1;
+            for (const i of [prefer, 0, 1, 2, 3, 4]) if (i >= 0 && !e.equipados[i] && acFits(it, i)) { e.equipados[i] = it.id; return i; }
+            return -1;
+        }
+        function acEquipStd(nome) { const it = AC_STD.find(i => i.nome === nome); return it ? acPlace(it, -1) >= 0 : false; }
+
+        function acEquip() {
+            const it = acItem(acSel);
+            if (!it) return acSay('Selecione um acessório na lista.', true), acRender();
+            if (acUsed(it.id) >= it.units) return acSay(`Todas as unidades de ${it.nome} já estão equipadas (${it.units}).`, true), acRender();
+            const i = acPlace(it, acSlot);
+            if (i < 0) return acSay(it.tipo === 'outro' ? 'Este acessório só cabe em slot extra, e nenhum está livre ou liberado.' : 'Sem slot livre compatível. Remova um acessório ou use um slot extra liberado pelo Mestre.', true), acRender();
+            acSlot = i; acSay(`${it.nome} equipado em ${AC_SLOTS[i].n}.`); acCommit();
+        }
+        function acRemove() {
+            const e = acE(); let i = -1;
+            if (acSlot >= 0 && e.equipados[acSlot]) i = acSlot;
+            else { const it = acItem(acSel); if (it) i = e.equipados.lastIndexOf(it.id); }
+            if (i < 0) return acSay('Nada para remover: selecione um slot equipado.', true), acRender();
+            const it = acItem(e.equipados[i]); e.equipados[i] = '';
+            acSay(`${it ? it.nome : 'Acessório'} removido de ${AC_SLOTS[i].n}.`); acCommit();
+        }
+        function acExtras(d) {
+            const e = acE(); e.extras = Math.max(0, Math.min(2, e.extras + d));
+            [3, 4].forEach(i => { if (i - 3 >= e.extras) e.equipados[i] = ''; });
+            acSay(`Slots extras liberados: ${e.extras}/2.`); acCommit();
+        }
+        function acCreate() {
+            const v = id => document.getElementById(id).value.trim();
+            const nome = v('acNome');
+            if (!nome) return acSay('Dê um nome ao acessório.', true), acRender();
+            const it = { id: 'c' + Date.now().toString(36), nome, tipo: v('acTipo'), icon: document.getElementById('acIcone').value, rk: '', units: 1, efeito: v('acEfeito') || 'Sem efeito descrito.', regra: v('acRegra'), custom: true };
+            acE().lista.push(it); acSel = it.id;
+            ['acNome', 'acEfeito', 'acRegra'].forEach(id => { document.getElementById(id).value = ''; });
+            acSay(`${nome} criado. Equipe em ${it.tipo === 'outro' ? 'um slot extra' : 'um slot compatível'}.`); acCommit();
+        }
+        function acDelete(id) {
+            const e = acE(); e.lista = e.lista.filter(i => i.id !== id); e.equipados = e.equipados.map(x => (x === id ? '' : x));
+            acSel = 'Anel'; acSlot = -1; acSay('Acessório excluído.'); acCommit();
+        }
+
+        function acMedal() {
+            const rays = Array.from({ length: 24 }, (_, i) => { const a = i * 15, p1 = acPt(a - 3.5, 20, 0), p2 = acPt(a + 3.5, 20, 0), tip = acPt(a, 27); const q = acPt(a - 3.5, 20), r = acPt(a + 3.5, 20); return `<polygon points="${q[0]},${q[1]} ${tip[0]},${tip[1]} ${r[0]},${r[1]}" fill="#6b5a38" opacity=".75"/>`; }).join('');
+            const star = [0, 2, 4, 1, 3].map(k => acPt(-90 + 72 * k, 11).join(',')).join(' ');
+            return `<circle cx="50" cy="50" r="34" fill="#0d1430" stroke="#56648f" stroke-width=".5"/><circle cx="50" cy="50" r="32" fill="none" stroke="#3a4672" stroke-width=".4" stroke-dasharray="1 1.2"/>
+                ${rays}<circle cx="50" cy="50" r="20" fill="#121a3d" stroke="#c9a14a" stroke-width=".8"/><circle cx="50" cy="50" r="17" fill="none" stroke="#8a7440" stroke-width=".4"/>
+                <polygon points="${star}" fill="none" stroke="#b8bfd8" stroke-width=".9" stroke-linejoin="round"/>`;
+        }
+
+        function acRender() {
+            const stage = document.getElementById('acStage');
+            if (!stage) return;
+            const e = acE(), R = 37;
+            if (!acItem(acSel)) acSel = 'Anel';
+            // arcos dourados entre slots vizinhos equipados
+            const arcs = AC_RING.map((si, k) => {
+                const sj = AC_RING[(k + 1) % 5];
+                if (!e.equipados[si] || !e.equipados[sj]) return '';
+                const a = acPt(AC_SLOTS[si].a, R), b = acPt(AC_SLOTS[sj].a, R);
+                return `<path class="arc" d="M${a[0]} ${a[1]} A${R} ${R} 0 0 1 ${b[0]} ${b[1]}"/>`;
+            }).join('');
+            const nodes = AC_RING.map((si, k) => {
+                const sj = AC_RING[(k + 1) % 5], a1 = AC_SLOTS[si].a, a2 = k === 4 ? 270 : AC_SLOTS[sj].a, p = acPt((a1 + a2) / 2, R);
+                return `<span class="ac-node ${e.equipados[si] && e.equipados[sj] ? 'on' : ''}" style="left:${p[0]}%;top:${p[1]}%">${AC_NODES[k]}</span>`;
+            }).join('');
+            const slots = AC_SLOTS.map((s, i) => {
+                const p = acPt(s.a, R), it = e.equipados[i] ? acItem(e.equipados[i]) : null, open = acOpen(i);
+                return `<button type="button" class="ac-slot ${it ? 'full' : ''} ${open ? '' : 'lock'} ${acSlot === i ? 'sel' : ''}" data-ac-slot="${i}" style="left:${p[0]}%;top:${p[1]}%" title="${s.n}${open ? '' : ' (bloqueado: concedido pelo Mestre)'}"><span class="fr"><span class="gem">${it ? it.icon : (open ? '◇' : '🔒')}</span></span><em>${s.n}</em></button>`;
+            }).join('');
+            stage.innerHTML = `<svg class="ac-lines" viewBox="0 0 100 100" aria-hidden="true">${acMedal()}${arcs}</svg>${nodes}${slots}`;
+
+            // grade de acessórios
+            const items = acItems(), total = Math.max(10, Math.ceil(items.length / 5) * 5);
+            document.getElementById('acGrid').innerHTML = items.map(it => {
+                const used = acUsed(it.id), rkv = (it.rk && typeof eqRankVar === 'function') ? '' : '';
+                return `<button type="button" class="ac-tile ${it.tipo} ${used ? 'eq' : ''} ${it.id === acSel ? 'sel' : ''}" data-ac-item="${idEsc(it.id)}" title="${idEsc(it.nome)}">${it.icon}${it.rk ? `<span class="rkb">${it.rk}</span>` : ''}${it.units > 1 ? `<span class="cnt">${used}/${it.units}</span>` : ''}</button>`;
+            }).join('') + Array.from({ length: total - items.length }, () => '<div class="ac-tile empty" aria-hidden="true"></div>').join('');
+
+            const it = acItem(acSel), used = it ? acUsed(it.id) : 0;
+            document.getElementById('acInfo').innerHTML = it ? `<h3>${it.icon} ${idEsc(it.nome)}</h3><p>${idEsc(it.efeito)}</p>${it.regra ? `<p>${idEsc(it.regra)}</p>` : ''}
+                <div class="meta">${it.tipo === 'outro' ? 'Slot extra' : it.tipo === 'anel' ? 'Slot de anel' : 'Slot de amuleto'} · equipado ${used}/${it.units}${it.custom ? ' · acessório da campanha' : ' · item Superno'}</div>
+                ${it.custom ? `<button type="button" class="del" data-ac-del="${idEsc(it.id)}">Excluir acessório</button>` : ''}` : '<p>Selecione um acessório.</p>';
+
+            const msg = document.getElementById('acMsg');
+            msg.textContent = acMsg ? acMsg.msg : '';
+            msg.classList.toggle('bad', !!(acMsg && acMsg.bad));
+            document.getElementById('acExtras').innerHTML = `<span>Slots extras liberados <b>${e.extras}/2</b></span><button type="button" data-ac-extra="-1" aria-label="Bloquear um slot extra">−</button><button type="button" data-ac-extra="1" aria-label="Liberar um slot extra (concedido pelo Mestre)">+</button>`;
+            const act = e.equipados.map((id, i) => ({ it: id && acItem(id), i })).filter(x => x.it);
+            document.getElementById('acBonus').innerHTML = act.length ? `<h3>Bônus ativos</h3>${act.map(x => `<div><b>${x.it.icon} ${idEsc(x.it.nome)}</b> (${AC_SLOTS[x.i].n}): ${idEsc(x.it.efeito)}</div>`).join('')}` : '';
+        }
+
+        function setupAcessorios() {
+            const root = document.getElementById('acessorios');
+            if (!root) return;
+            acE();
+            // migração: Anel/Amuleto que estavam nos slots de arma passam para Acessórios
+            ['armaPrincipal', 'armaSecundaria'].forEach(k => { const n = state.inventory[k]; if (acIsStd(n)) { acEquipStd(n); state.inventory[k] = ''; } });
+            root.addEventListener('click', ev => {
+                const q = s => ev.target.closest(s);
+                const slot = q('[data-ac-slot]'), item = q('[data-ac-item]'), act = q('[data-ac-act]'), ext = q('[data-ac-extra]'), del = q('[data-ac-del]');
+                if (slot) { const i = +slot.dataset.acSlot; if (!acOpen(i)) { acSay('Slot extra bloqueado: concedido pela campanha ou pelo Mestre (use o + abaixo).', true); } else { acSlot = i; const id = acE().equipados[i]; if (id) acSel = id; acMsg = null; } }
+                else if (item) { acSel = item.dataset.acItem; acSlot = -1; acMsg = null; }
+                else if (ext) return acExtras(+ext.dataset.acExtra);
+                else if (del) return acDelete(del.dataset.acDel);
+                else if (act) { const a = act.dataset.acAct; if (a === 'equip') return acEquip(); if (a === 'remove') return acRemove(); if (a === 'create') return acCreate(); }
+                else return;
+                acRender();
+            });
+            root.addEventListener('dblclick', ev => { const item = ev.target.closest('[data-ac-item]'); if (item) { acSel = item.dataset.acItem; acEquip(); } });
+            document.querySelector('.tab-btn[data-tab="acessorios"]')?.addEventListener('click', () => setTimeout(acRender, 0));
+            acCommit();
         }
 
         // =============================================
@@ -9493,6 +9734,7 @@ function renderIdentity() {
             setupAtributosSubtabs();
             setupGrimorioUI();
             setupEquipamento();
+            setupAcessorios();
             setupCombate();
             renderCombate();
             setupCardFlip();
