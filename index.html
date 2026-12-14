@@ -311,6 +311,193 @@
             box-shadow: 0 0 8px rgba(196, 31, 46, 0.8);
         }
 
+        /* =============================================
+         * SUBABAS DE EQUIPAMENTOS (ARSENAL | ACESSÓRIOS | INVENTÁRIO)
+         * ============================================= */
+        .eq-subcats {
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            padding: 6px 0;
+            background: var(--ink-raised);
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 10px;
+        }
+        .eq-subcat {
+            background: transparent;
+            color: var(--bone-dim);
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 6px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.68em;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+        .eq-subcat:hover {
+            color: var(--bone);
+            border-bottom-color: var(--line-strong);
+        }
+        .eq-subcat.active {
+            color: var(--bone);
+            border-bottom-color: var(--blood-bright);
+            background: rgba(138, 20, 32, 0.08);
+        }
+
+        /* =============================================
+         * INVENTÁRIO (grade de itens)
+         * ============================================= */
+        .inv-wrap {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+        }
+        .inv-subcats {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px 0;
+            background: var(--ink-raised);
+            border-right: 1px solid var(--line);
+            min-width: 140px;
+        }
+        .inv-subcat {
+            background: transparent;
+            color: var(--bone-dim);
+            border: none;
+            border-right: 3px solid transparent;
+            padding: 8px 12px;
+            font-family: var(--font-mono);
+            font-size: 0.7em;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.2s, border-color 0.2s, background 0.2s;
+            text-align: left;
+            width: 100%;
+        }
+        .inv-subcat:hover {
+            color: var(--bone);
+            background: rgba(242, 239, 232, 0.05);
+            border-right-color: var(--line-strong);
+        }
+        .inv-subcat.active {
+            color: var(--bone);
+            border-right-color: var(--blood-bright);
+            background: rgba(138, 20, 32, 0.1);
+        }
+        .inv-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            padding: 0 10px;
+            overflow-y: auto;
+            max-height: calc(100vh - 160px);
+        }
+        .inv-item {
+            position: relative;
+            background: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .inv-item:hover {
+            border-color: var(--bone-dim);
+            transform: translateY(-2px);
+        }
+        .inv-item.selected {
+            border-color: var(--blood-bright);
+            box-shadow: 0 0 12px rgba(196, 31, 46, 0.4);
+        }
+        .inv-item-icon {
+            font-size: 2rem;
+        }
+        .inv-item-nome {
+            font-family: var(--font-mono);
+            font-size: 0.62em;
+            color: var(--bone-dim);
+            text-align: center;
+            line-height: 1.2;
+        }
+        .inv-item-rank {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            font-size: 0.55em;
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 3px;
+            background: rgba(0,0,0,0.6);
+        }
+        .inv-detail {
+            flex-shrink: 0;
+            width: 320px;
+            background: var(--ink-raised);
+            border-left: 1px solid var(--line);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+        .inv-detail-empty {
+            color: var(--bone-dim);
+            font-family: var(--font-mono);
+            font-size: 0.75em;
+            padding-top: 40px;
+            text-align: center;
+        }
+        .inv-detail-content {
+            color: var(--bone);
+        }
+        .inv-item-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+        .inv-item-icon-detail {
+            font-size: 3rem;
+        }
+        .inv-item-text h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin: 0 0 4px 0;
+            color: var(--bone);
+        }
+        .inv-item-rank-detail {
+            font-family: var(--font-mono);
+            font-size: 0.7em;
+            padding: 2px 6px;
+            border-radius: 3px;
+            background: rgba(0,0,0,0.5);
+        }
+        .inv-item-efeito {
+            font-family: var(--font-body);
+            font-size: 0.8em;
+            color: var(--bone-dim);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .inv-item-meta {
+            font-family: var(--font-mono);
+            font-size: 0.7em;
+            color: var(--bone-dim);
+        }
+        .inv-item-meta div {
+            margin-bottom: 4px;
+        }
+
         .tab-panel {
             display: none;
         }
@@ -4947,11 +5134,11 @@
 
             <!-- CENTRO: Abas principais (visível APENAS quando está em Dados Pessoais) -->
             <nav class="tabs header-tabs hidden-tabs" role="tablist" aria-label="Navegação central da ficha">
-                <button type="button" class="tab-btn active" data-tab="identidade">DADOS PESSOAIS</button>
+                <button type="button" class="tab-btn active" data-tab="ficha-completa">RESUMO DA FICHA</button>
+                <button type="button" class="tab-btn" data-tab="identidade">DADOS PESSOAIS</button>
                 <button type="button" class="tab-btn" data-tab="atributos">ATRIBUTOS</button>
                 <button type="button" class="tab-btn" data-tab="grimoire">GRIMÓRIO</button>
-                <button type="button" class="tab-btn" data-tab="equipamento">EQUIPAMENTO</button>
-                <button type="button" class="tab-btn" data-tab="acessorios">ACESSÓRIOS</button>
+                <button type="button" class="tab-btn" data-tab="equipamento">EQUIPAMENTOS</button>
             </nav>
 
             <!-- USUÁRIO (extrema direita da barra fixa) -->
@@ -5389,8 +5576,14 @@
 
                                                             <!-- ============ COMBATE ============ -->
 
-            <!-- ============ EQUIPAMENTO ============ -->
+            <!-- ============ EQUIPAMENTOS ============ -->
             <section id="equipamento" class="tab-panel">
+                <!-- Subnavegação: ARSENAL | ACESSÓRIOS | INVENTÁRIO -->
+                <nav class="eq-subcats" role="tablist" aria-label="Subcategorias de Equipamentos">
+                    <button type="button" class="eq-subcat active" data-eq-subcat="arsenal">ARSENAL</button>
+                    <button type="button" class="eq-subcat" data-eq-subcat="acessorios">ACESSÓRIOS</button>
+                    <button type="button" class="eq-subcat" data-eq-subcat="inventario">INVENTÁRIO</button>
+                </nav>
                 <div class="hud" id="eqHud">
                     <div class="hud-top" id="eqTop"></div>
                     <div class="hud-main">
@@ -5403,35 +5596,30 @@
                     <input type="file" id="eqImgInput" accept="image/*" hidden>
                 </div>
             </section>
-            <section id="acessorios" class="tab-panel">
-                <div class="ac" id="acRoot">
-                    <div class="ac-left">
-                        <div class="ac-stage" id="acStage"></div>
-                        <div class="ac-actions">
-                            <button type="button" class="ac-btn" data-ac-act="equip">Equipar</button>
-                            <button type="button" class="ac-btn dim" data-ac-act="remove">Remover</button>
-                        </div>
-                        <div class="ac-msg" id="acMsg" aria-live="polite"></div>
-                        <div class="ac-extras" id="acExtras"></div>
-                        <div class="ac-bonus" id="acBonus"></div>
-                    </div>
-                    <aside class="ac-panel">
-                        <h2>Acessórios</h2>
-                        <div class="ac-grid" id="acGrid"></div>
-                        <div class="ac-info" id="acInfo"></div>
-                        <details class="ac-new" id="acNew">
-                            <summary>＋ Novo acessório (campanha / Mestre)</summary>
-                            <div class="ac-form">
-                                <input type="text" id="acNome" placeholder="Nome (ex.: Anel Trevo de 3 folhas)" maxlength="60">
-                                <div class="two">
-                                    <select id="acTipo" aria-label="Tipo"><option value="colar">Colar</option><option value="anel">Anel</option><option value="amuleto">Amuleto</option><option value="tomo">Tomo</option><option value="outro">Outro (só slot extra)</option></select>
-                                    <select id="acIcone" aria-label="Ícone"><option>💍</option><option>📿</option><option>🧿</option><option>🔮</option><option>⚜️</option><option>🗝️</option><option>🪬</option><option>⛓️</option><option>🕯️</option><option>🦴</option></select>
+            <section id="inventario" class="tab-panel">
+                <div class="inv-wrap">
+                    <nav class="inv-subcats" role="tablist" aria-label="Categorias do inventário">
+                        <button type="button" class="inv-subcat active" data-inv-cat="todos">GERAL</button>
+                        <button type="button" class="inv-subcat" data-inv-cat="armas">ARMAS</button>
+                        <button type="button" class="inv-subcat" data-inv-cat="consumiveis">CONSUMÍVEIS</button>
+                        <button type="button" class="inv-subcat" data-inv-cat="arremessaveis">ARREMESSÁVEIS</button>
+                        <button type="button" class="inv-subcat" data-inv-cat="acessorios">ACESSÓRIOS</button>
+                        <button type="button" class="inv-subcat" data-inv-cat="magias">MAGIAS</button>
+                    </nav>
+                    <div class="inv-grid" id="invGrid"></div>
+                    <aside class="inv-detail" id="invDetail">
+                        <div class="inv-detail-empty">Selecione um item para ver detalhes</div>
+                        <div class="inv-detail-content" id="invDetailContent" style="display:none;">
+                            <div class="inv-item-header">
+                                <span class="inv-item-icon" id="invItemIcon"></span>
+                                <div class="inv-item-text">
+                                    <h3 id="invItemNome"></h3>
+                                    <span class="inv-item-rank" id="invItemRank"></span>
                                 </div>
-                                <textarea id="acEfeito" rows="3" placeholder="Bônus / efeito (atributos, habilidades, dano, vantagens…)"></textarea>
-                                <input type="text" id="acRegra" placeholder="Regra de uso (opcional)" maxlength="160">
-                                <button type="button" class="ac-btn small" data-ac-act="create">Criar acessório</button>
                             </div>
-                        </details>
+                            <p id="invItemEfeito"></p>
+                            <div class="inv-item-meta" id="invItemMeta"></div>
+                        </div>
                     </aside>
                 </div>
             </section><!-- ============ VÍNCULOS ============ -->
@@ -9368,7 +9556,7 @@ function renderIdentity() {
 
             document.getElementById('eqTop').innerHTML = `<button type="button" class="hud-l1" data-eq-step="-1" aria-label="Categoria anterior">L1</button>
                 <div class="hud-nav"><span class="on">Arsenal</span><span>Armas <b>${slots.filter(Boolean).length}/2</b></span><span>Kits <b>${ar.kits}</b></span><span class="${tol ? 'warn' : ''}">Ervas <b>${ar.ervas}${tol ? ' ⚠' : ''}</b></span><span>${org ? idEsc(ID_ORG[org].nome) : 'Sem organização'}</span></div>
-                <div class="hud-ops"><button type="button" data-eq-act="grant" title="Preenche as 2 armas, 2 Kits e 2 Ervas da sua Organização">⇩ Receber da Org.</button><button type="button" data-eq-act="scene" title="Controla a tolerância da Erva do Véu">Encerrar cena</button><button type="button" data-eq-act="mode" class="${ar.mestre ? 'on' : ''}" title="Libera itens fora da regra de criação">Modo ${ar.mestre ? 'Mestre' : 'Criação'}</button></div>
+                <div class="hud-ops"><button type="button" data-eq-act="grant" title="Preenche as 2 armas, 2 Kits e 2 Ervas da sua Organização">⇩ Receber da Org.</button><button type="button" data-eq-act="mode" class="${ar.mestre ? 'on' : ''}" title="Libera itens fora da regra de criação">Modo ${ar.mestre ? 'Mestre' : 'Criação'}</button></div>
                 <button type="button" class="hud-r1" data-eq-step="1" aria-label="Próxima categoria">R1</button>`;
 
             document.getElementById('eqCats').innerHTML = EQ_CATS.map(([k, label], i) => {
@@ -9623,6 +9811,120 @@ function renderIdentity() {
         }
 
         // =============================================
+        // ✨ SUBABAS DE EQUIPAMENTOS (ARSENAL | ACESSÓRIOS | INVENTÁRIO)
+        // =============================================
+        function setupEqSubcats() {
+            const root = document.getElementById('equipamento');
+            if (!root) return;
+            
+            const subcats = root.querySelectorAll('.eq-subcat');
+            const eqHud = document.getElementById('eqHud');
+            
+            subcats.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    subcats.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const sub = btn.dataset.eqSubcat;
+                    
+                    if (sub === 'arsenal') {
+                        if (eqHud) eqHud.style.display = 'flex';
+                        const invPanel = document.querySelector('.inv-wrap');
+                        if (invPanel) invPanel.style.display = 'none';
+                        eqRender();
+                    } else if (sub === 'acessorios') {
+                        if (eqHud) eqHud.style.display = 'flex';
+                        const invPanel = document.querySelector('.inv-wrap');
+                        if (invPanel) invPanel.style.display = 'none';
+                        eqRender();
+                    } else if (sub === 'inventario') {
+                        if (eqHud) eqHud.style.display = 'none';
+                        const invPanel = document.querySelector('.inv-wrap');
+                        if (invPanel) invPanel.style.display = 'flex';
+                        renderInventario();
+                    }
+                });
+            });
+        }
+
+        function renderInventario() {
+            const grid = document.getElementById('invGrid');
+            if (!grid) return;
+            
+            const inv = state.inventory || {};
+            const ar = state.arsenal || {};
+            const acc = state.acessorios || { equipados: [], lista: [] };
+            
+            const items = [];
+            
+            if (inv.armaPrincipal) items.push({ nome: inv.armaPrincipal, tipo: 'arma', icone: '⚔️' });
+            if (inv.armaSecundaria) items.push({ nome: inv.armaSecundaria, tipo: 'arma', icone: '⚔️' });
+            if (inv.granada1) items.push({ nome: inv.granada1, tipo: 'arremessavel', icone: '💣' });
+            if (inv.granada2) items.push({ nome: inv.granada2, tipo: 'arremessavel', icone: '💣' });
+            if (ar.kits > 0) items.push({ nome: 'Kit Médico', tipo: 'consumivel', icone: '🏥', qtd: ar.kits });
+            if (ar.ervas > 0) items.push({ nome: 'Erva do Véu', tipo: 'consumivel', icone: '🌿', qtd: ar.ervas });
+            if (acc.equipados) {
+                acc.equipados.forEach(id => {
+                    if (id) {
+                        const it = acc.lista.find(i => i.id === id);
+                        if (it) items.push({ nome: it.nome, tipo: 'acessorio', icone: it.icon || '💍', tipoItem: it.tipo });
+                    }
+                });
+            }
+            
+            grid.innerHTML = '';
+            
+            if (items.length === 0) {
+                grid.innerHTML = '<div class="inv-empty">Nenhum item equipado</div>';
+                return;
+            }
+            
+            items.forEach((item, idx) => {
+                const el = document.createElement('div');
+                el.className = 'inv-item';
+                el.innerHTML = '<span class="inv-item-icon">' + item.icone + '</span><span class="inv-item-nome">' + item.nome + '</span>' + (item.qtd ? '<span class="inv-item-qtd">×' + item.qtd + '</span>' : '');
+                el.dataset.idx = idx;
+                
+                el.addEventListener('click', () => {
+                    grid.querySelectorAll('.inv-item').forEach(i => i.classList.remove('selected'));
+                    el.classList.add('selected');
+                    
+                    const content = document.getElementById('invDetailContent');
+                    const empty = document.querySelector('.inv-detail-empty');
+                    if (content && empty) {
+                        empty.style.display = 'none';
+                        content.style.display = 'block';
+                        document.getElementById('invItemIcon').textContent = item.icone;
+                        document.getElementById('invItemNome').textContent = item.nome;
+                        document.getElementById('invItemRank').textContent = item.tipo.toUpperCase();
+                        document.getElementById('invItemEfeito').textContent = item.tipoItem ? 'Tipo: ' + item.tipoItem : 'Categoria: ' + item.tipo;
+                        document.getElementById('invItemMeta').innerHTML = item.qtd ? '<div>Quantidade: ' + item.qtd + '</div>' : '';
+                    }
+                });
+                
+                grid.appendChild(el);
+            });
+            
+            if (items.length > 0) {
+                const first = grid.querySelector('.inv-item');
+                if (first) {
+                    first.classList.add('selected');
+                    const content = document.getElementById('invDetailContent');
+                    const empty = document.querySelector('.inv-detail-empty');
+                    if (content && empty) {
+                        empty.style.display = 'none';
+                        content.style.display = 'block';
+                        document.getElementById('invItemIcon').textContent = items[0].icone;
+                        document.getElementById('invItemNome').textContent = items[0].nome;
+                        document.getElementById('invItemRank').textContent = items[0].tipo.toUpperCase();
+                        document.getElementById('invItemEfeito').textContent = items[0].tipoItem ? 'Tipo: ' + items[0].tipoItem : 'Categoria: ' + items[0].tipo;
+                        document.getElementById('invItemMeta').innerHTML = items[0].qtd ? '<div>Quantidade: ' + items[0].qtd + '</div>' : '';
+                    }
+                }
+            }
+        }
+
+        // =============================================
         // ✨ CARTÃO E FOTO
         // =============================================
         function setupCardFlip() {
@@ -9815,6 +10117,7 @@ function renderIdentity() {
             setupGrimorioUI();
             setupEquipamento();
             setupAcessorios();
+            setupEqSubcats();
             setupCombate();
             renderCombate();
             setupCardFlip();
