@@ -497,6 +497,17 @@
         .inv-item-meta div {
             margin-bottom: 4px;
         }
+        .inv-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--bone-dim);
+            font-family: var(--font-mono);
+            font-size: 0.8em;
+            background: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+        }
 
         .tab-panel {
             display: none;
@@ -4793,7 +4804,7 @@
         @media (prefers-reduced-motion:reduce){#grimoire *{transition:none!important}}
         /* ================= EQUIPAMENTO — HUD ================= */
         #equipamento{--h-bg:#050505;--h-panel:rgba(13,13,13,.85);--h-line:#423f3a;--h-dim:#a29c8e;--h-text:#f2efe8;--h-glow:#c41f2e;--h-amber:#8a1420}
-        #equipamento .hud{position:relative;padding:16px;color:var(--h-text);background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 0,#0d0d0d 0,#0a0a0a 55%,#050505 100%);border:2px solid var(--blood);box-shadow:inset 0 0 80px rgba(0,0,0,.65),0 0 0 1px #000,0 0 40px -10px rgba(138,20,32,.25);font-family:var(--font-mono)}
+        #equipamento .hud{position:relative;padding:16px;color:var(--h-text);background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 0,#0d0d0d 0,#0a0a0a 55%,#050505 100%);border:2px solid var(--blood);box-shadow:inset 0 0 80px rgba(0,0,0,.65),0 0 0 1px #000,0 0 40px -10px rgba(138,20,32,.25);font-family:var(--font-mono);display:flex;flex-direction:column;min-height:0}
         #equipamento .hud button{font-family:inherit;cursor:pointer}
         #equipamento .hud-top{display:flex;align-items:stretch;gap:10px;margin-bottom:16px;border-bottom:1px solid var(--h-line);flex-wrap:wrap}
         #equipamento .hud-l1,#equipamento .hud-r1{align-self:center;min-width:34px;height:26px;padding:0 8px;background:rgba(196,31,46,.9);color:var(--void);border:0;font-size:.7rem;font-weight:700;letter-spacing:1px}
@@ -5594,6 +5605,38 @@
                     </div>
                     <div class="hud-foot"><span><i>↑↓</i>Navegar</span><span><i>←→</i>Categoria</span><span><i>↵</i>Equipar / Usar</span><span><i>Esc</i>Limpar</span></div>
                     <input type="file" id="eqImgInput" accept="image/*" hidden>
+                </div>
+                
+                <!-- Subpainel de Acessórios dentro de Equipamentos -->
+                <div class="ac" id="acessorios" style="display:none;">
+                    <div class="ac-left">
+                        <div class="ac-stage" id="acStage"></div>
+                        <div class="ac-actions">
+                            <button type="button" class="ac-btn" data-ac-act="equip">Equipar</button>
+                            <button type="button" class="ac-btn dim" data-ac-act="remove">Remover</button>
+                        </div>
+                        <div class="ac-msg" id="acMsg" aria-live="polite"></div>
+                        <div class="ac-extras" id="acExtras"></div>
+                        <div class="ac-bonus" id="acBonus"></div>
+                    </div>
+                    <aside class="ac-panel">
+                        <h2>Acessórios</h2>
+                        <div class="ac-grid" id="acGrid"></div>
+                        <div class="ac-info" id="acInfo"></div>
+                        <details class="ac-new" id="acNew">
+                            <summary>＋ Novo acessório (campanha / Mestre)</summary>
+                            <div class="ac-form">
+                                <input type="text" id="acNome" placeholder="Nome (ex.: Anel Trevo de 3 folhas)" maxlength="60">
+                                <div class="two">
+                                    <select id="acTipo" aria-label="Tipo"><option value="colar">Colar</option><option value="anel">Anel</option><option value="amuleto">Amuleto</option><option value="tomo">Tomo</option><option value="outro">Outro (só slot extra)</option></select>
+                                    <select id="acIcone" aria-label="Ícone"><option>💍</option><option>📿</option><option>🧿</option><option>🔮</option><option>⚜️</option><option>🗝️</option><option>🪬</option><option>⛓️</option><option>🕯️</option><option>🦴</option></select>
+                                </div>
+                                <textarea id="acEfeito" rows="3" placeholder="Bônus / efeito (atributos, habilidades, dano, vantagens…)"></textarea>
+                                <input type="text" id="acRegra" placeholder="Regra de uso (opcional)" maxlength="160">
+                                <button type="button" class="ac-btn small" data-ac-act="create">Criar acessório</button>
+                            </div>
+                        </details>
+                    </aside>
                 </div>
             </section>
             <section id="inventario" class="tab-panel">
@@ -9813,12 +9856,17 @@ function renderIdentity() {
         // =============================================
         // ✨ SUBABAS DE EQUIPAMENTOS (ARSENAL | ACESSÓRIOS | INVENTÁRIO)
         // =============================================
+        let eqSubcatsInitialized = false;
         function setupEqSubcats() {
+            if (eqSubcatsInitialized) return;
+            eqSubcatsInitialized = true;
             const root = document.getElementById('equipamento');
             if (!root) return;
             
             const subcats = root.querySelectorAll('.eq-subcat');
             const eqHud = document.getElementById('eqHud');
+            const acPanel = document.getElementById('acessorios');
+            const invPanel = document.querySelector('.inv-wrap');
             
             subcats.forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -9829,17 +9877,17 @@ function renderIdentity() {
                     
                     if (sub === 'arsenal') {
                         if (eqHud) eqHud.style.display = 'flex';
-                        const invPanel = document.querySelector('.inv-wrap');
+                        if (acPanel) acPanel.style.display = 'none';
                         if (invPanel) invPanel.style.display = 'none';
                         eqRender();
                     } else if (sub === 'acessorios') {
-                        if (eqHud) eqHud.style.display = 'flex';
-                        const invPanel = document.querySelector('.inv-wrap');
+                        if (eqHud) eqHud.style.display = 'none';
+                        if (acPanel) acPanel.style.display = 'grid';
                         if (invPanel) invPanel.style.display = 'none';
-                        eqRender();
+                        if (typeof acRender === 'function') acRender();
                     } else if (sub === 'inventario') {
                         if (eqHud) eqHud.style.display = 'none';
-                        const invPanel = document.querySelector('.inv-wrap');
+                        if (acPanel) acPanel.style.display = 'none';
                         if (invPanel) invPanel.style.display = 'flex';
                         renderInventario();
                     }
