@@ -9112,6 +9112,101 @@ function renderIdentity() {
         function eqSay(msg, bad) { eqMsg = { msg, bad: !!bad }; }
         function eqCommit() { try { saveState(); } catch (e) { /* armazenamento cheio */ } if (typeof refreshMirrors === 'function') refreshMirrors(); eqRender(); }
 
+        // =============================================
+        // ✨ CARREGAMENTO AUTOMÁTICO DE IMAGENS DOS ASSETS
+        // =============================================
+        async function loadAssetImages() {
+            const ar = eqAr();
+            const items = EQ_ITEMS || [];
+            
+            // Mapeia nome do item para o nome do arquivo (remove caracteres especiais para comparação)
+            const normalizeName = s => String(s).toLowerCase()
+                .replace(/[^a-z0-9áéíóúâêîôûãõç]/g, '')
+                .replace(/ç/g, 'c')
+                .replace(/ã/g, 'a')
+                .replace(/õ/g, 'o')
+                .replace(/á/g, 'a')
+                .replace(/é/g, 'e')
+                .replace(/í/g, 'i')
+                .replace(/ó/g, 'o')
+                .replace(/ú/g, 'u');
+            
+            const base64FromFile = async (file) => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result.split(',')[1]);
+                    reader.onerror = () => reject(reader.error);
+                    reader.readAsDataURL(file);
+                });
+            };
+            
+            // Lista de arquivos conhecidos (nome do arquivo no assets/)
+            const assetFiles = [
+                // Armas Brancas
+                ['Katana · D Verde.webp', 'Katana'],
+                ['Espada reta · D Verde.webp', 'Espada reta'],
+                ['Rapieira · C Azul.webp', 'Rapieira'],
+                ['Machado 1 mão · C Azul.webp', 'Machado 1 mão'],
+                ['Machado 2 mãos · B Roxo.webp', 'Machado 2 mãos'],
+                ['Adaga · D Verde.webp', 'Adaga'],
+                ['Arco & Flecha · D Verde.webp', 'Arco & Flecha'],
+                ['Bastão curto · E Branco.webp', 'Bastão curto'],
+                ['Bastão longo · D Verde.webp', 'Bastão longo'],
+                ['Corrente - Chicote · D Verde.webp', 'Corrente/Chicote'],
+                // Armas de Fogo
+                ['Pistola · E Branco.webp', 'Pistola'],
+                ['SMG · C Azul.webp', 'SMG'],
+                ['Rifle de Assalto · B Roxo.webp', 'Rifle de assalto'],
+                ['Rifle de Precisão · A Laranja.webp', 'Rifle de precisão'],
+                // Arremessáveis
+                ['Estrelas Ninja · E Branco.webp', 'Estrelas ninja'],
+                ['Faca · E Branco.webp', 'Faca'],
+                ['Granada de Fragmentação · B Roxo.webp', 'Granada de Fragmentação'],
+                ['Granada de Luz · C Azul.webp', 'Granada de Luz'],
+                ['Granada de Fumaça · C Azul.webp', 'Granada de Fumaça'],
+                // Itens Superno
+                ['Grimório · D Verde.webp', 'Grimório'],
+                ['Grimório/Tomo Marcado · D Verde.webp', 'Grimório/Tomo Marcado'],
+                ['Varinha · B Roxo.webp', 'Varinha'],
+                ['Cajado · B Roxo.webp', 'Cajado'],
+                // Consumíveis
+                ['Erva do Véu · C Azul.webp', 'Erva do Véu'],
+                ['Kit Médico · D Verde.webp', 'Kit Médico'],
+                // Acessórios
+                ['Colar · E Branco.webp', 'Colar'],
+                ['Anel · B Roxo.webp', 'Anel'],
+                ['Amuleto · E Branco.webp', 'Amuleto'],
+                ['Tomo · E Branco.webp', 'Tomo'],
+                ['Anel Trevo de 3 Folhas · B Roxo.webp', 'Anel Trevo de Três Folhas'],
+                ['Anel da Ambição · C Azul.webp', 'Anel da Ambição'],
+                ['Notas de Seo · D Verde.webp', 'Notas de Seo'],
+                ['Amuleto de Quartzo · E Branco.webp', 'Amuleto de Quartzo'],
+                ['Anel de Fogo · S Vermelho.webp', 'Anel de Fogo'],
+            ];
+            
+            let carregados = 0;
+            let falharam = 0;
+            
+            for (const [arquivo, nomeItem] of assetFiles) {
+                try {
+                    const caminho = `assets/${arquivo}`;
+                    const resposta = await fetch(caminho);
+                    if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+                    
+                    const blob = await resposta.blob();
+                    const base64 = await base64FromFile(blob);
+                    
+                    ar.imagens[nomeItem] = `data:image/webp;base64,${base64}`;
+                    carregados++;
+                } catch (e) {
+                    falharam++;
+                }
+            }
+            
+            console.log(`[Assets] Carregadas ${carregados} imagens, ${falharam} falharam`);
+            eqCommit();
+        }
+
         function eqToggle(it) {
             const inv = state.inventory;
             if (GRENADES.includes(it.nome)) {
@@ -9648,6 +9743,7 @@ function renderIdentity() {
             setupEquipamento();
             setupAcessorios();
             setupCombate();
+            loadAssetImages();
             renderCombate();
             setupCardFlip();
             setupFileActions();
