@@ -9403,14 +9403,25 @@ function renderIdentity() {
         }
 
         // =============================================
-        // ✨ ACESSÓRIOS — 2 Anéis, 1 Amuleto e 2 slots extras (concedidos pelo Mestre)
+        // ✨ ACESSÓRIOS — 1 Colar, 2 Anéis, 1 Amuleto, 1 Tomo (5 slots totais)
         // =============================================
         const AC_STD = [
+            // Itens padrão do sistema (para criação manual)
+            { id: 'Colar', nome: 'Colar', tipo: 'colar', icon: '📿', rk: 'E', units: 1, efeito: 'Colar de acesso.', regra: 'Slot de colar.' },
             { id: 'Anel', nome: 'Anel', tipo: 'anel', icon: '💍', rk: 'B', units: 2, efeito: '1 vez por cena, permite repetir a rolagem de efeito de uma magia, mantendo o segundo resultado.', regra: 'Custo de SAN é pago apenas uma vez.' },
-            { id: 'Amuleto', nome: 'Amuleto', tipo: 'amuleto', icon: '📿', rk: 'E', units: 1, efeito: '+5 SAN máximo.', regra: 'Não recupera SAN por si só.' }
+            { id: 'Amuleto', nome: 'Amuleto', tipo: 'amuleto', icon: '🔮', rk: 'E', units: 1, efeito: '+5 SAN máximo.', regra: 'Não recupera SAN por si só.' },
+            { id: 'Tomo', nome: 'Tomo', tipo: 'tomo', icon: '📖', rk: 'D', units: 1, efeito: '+1 Superno em testes de conjuração realizados com o tomo. Concede +1 slot de magia.', regra: 'Não reduz custo de SAN. Concede +1 slot de magia enquanto equipado.' },
+
+            // Acessórios catalogados (regra 7.2)
+            { id: 'anel-trevo', nome: 'Anel Trevo de Três Folhas', tipo: 'anel', icon: '🍀', rk: 'B', units: 2, efeito: '3 vezes por cena, permite repetir a rolagem de efeito de uma magia, mantendo o segundo resultado.', regra: 'O custo de SAN da magia é pago apenas uma vez.' },
+            { id: 'anel-ambicao', nome: 'Anel da Ambição', tipo: 'anel', icon: '💍', rk: 'C', units: 1, efeito: 'Ao causar dano a um inimigo, no próximo turno recebe +2 Superno e +1D4 de dano.', regra: 'Custa 15 SAN por utilização; 2 vezes por cena.' },
+            { id: 'tomo-notas-seo', nome: 'Notas de Seo', tipo: 'tomo', icon: '📖', rk: 'D', units: 1, efeito: '+1 Superno em testes de conjuração realizados com o tomo. Se a magia for de cura, cura +2D6.', regra: 'Não reduz custo de SAN. Concede +1 slot de magia enquanto equipado.' },
+            { id: 'amuleto-quartzo', nome: 'Amuleto de Quartzo', tipo: 'amuleto', icon: '🔮', rk: 'E', units: 1, efeito: '+20 SAN máximo.', regra: 'Não recupera SAN por si só.' },
+            { id: 'anel-fogo', nome: 'Anel de Fogo', tipo: 'anel', icon: '🔥', rk: 'S', units: 1, efeito: 'Amplifica magia de fogo: +4D6 em dano e multiplica por 2 o alcance, o tamanho e o raio da técnica. Também permite criar teletransportes através de símbolos.', regra: 'Para ativar o teletransporte, precisa de fonte externa de calor: fogo mágico, isqueiro, fósforo, fogueira ou tocha.' },
         ];
-        // índice do slot: 0 Anel I · 1 Anel II · 2 Amuleto · 3 Extra I · 4 Extra II (a = ângulo no pentágono)
-        const AC_SLOTS = [{ k: 'anel', n: 'Anel I', a: 198 }, { k: 'anel', n: 'Anel II', a: 126 }, { k: 'amuleto', n: 'Amuleto', a: -90 }, { k: 'extra', n: 'Extra I', a: 54 }, { k: 'extra', n: 'Extra II', a: -18 }];
+
+        // índice do slot: 0 Colar · 1 Anel I · 2 Anel II · 3 Amuleto · 4 Tomo (a = ângulo no pentágono)
+        const AC_SLOTS = [{ k: 'colar', n: 'Colar', a: 198 }, { k: 'anel', n: 'Anel I', a: 126 }, { k: 'anel', n: 'Anel II', a: 54 }, { k: 'amuleto', n: 'Amuleto', a: -90 }, { k: 'tomo', n: 'Tomo', a: -18 }];
         const AC_RING = [2, 4, 3, 1, 0];
         const AC_NODES = ['◉', 'Ω', '☾', '△', '☀'];
         let acSel = 'Anel', acSlot = -1, acMsg = null;
@@ -9516,7 +9527,7 @@ function renderIdentity() {
 
             const it = acItem(acSel), used = it ? acUsed(it.id) : 0;
             document.getElementById('acInfo').innerHTML = it ? `<h3>${it.icon} ${idEsc(it.nome)}</h3><p>${idEsc(it.efeito)}</p>${it.regra ? `<p>${idEsc(it.regra)}</p>` : ''}
-                <div class="meta">${it.tipo === 'outro' ? 'Slot extra' : it.tipo === 'anel' ? 'Slot de anel' : 'Slot de amuleto'} · equipado ${used}/${it.units}${it.custom ? ' · acessório da campanha' : ' · item Superno'}</div>
+                <div class="meta">${it.tipo === 'outro' ? 'Slot extra' : it.tipo === 'anel' ? 'Slot de anel' : it.tipo === 'colar' ? 'Slot de colar' : it.tipo === 'amuleto' ? 'Slot de amuleto' : 'Slot de tomo'} · equipado ${used}/${it.units}${it.custom ? ' · acessório da campanha' : ' · item Superno'}</div>
                 ${it.custom ? `<button type="button" class="del" data-ac-del="${idEsc(it.id)}">Excluir acessório</button>` : ''}` : '<p>Selecione um acessório.</p>';
 
             const msg = document.getElementById('acMsg');
