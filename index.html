@@ -8978,9 +8978,13 @@ function renderIdentity() {
         // Itens que concedem +1 slot de magia quando equipados
         const ITENS_BONUS_SLOTS = ['Grimório', 'Grimório Marcado', 'Varinha', 'Cajado', 'Tomo', 'Notas de Seo'];
 
+        // Categorias Superno que concedem +1 slot de magia quando escolhidas
+        const CATEGORIAS_SUPERNO_BONUS_SLOTS = ['Testemunha', 'Absconditus'];
+
         function getBonusSlotsMagia() {
             let bonus = 0;
             const inv = state.inventory || {};
+            const p = state.personal || {};
 
             // Verifica armas equipadas (armaPrincipal e armaSecundaria)
             [inv.armaPrincipal, inv.armaSecundaria].forEach(nome => {
@@ -8995,6 +8999,10 @@ function renderIdentity() {
                     if (it && ITENS_BONUS_SLOTS.includes(it.nome)) bonus++;
                 }
             });
+
+            // Verifica categoria Superno do personagem
+            const categoriaSuperno = p.categoriaSuperno || '';
+            if (CATEGORIAS_SUPERNO_BONUS_SLOTS.includes(categoriaSuperno)) bonus++;
 
             return bonus;
         }
