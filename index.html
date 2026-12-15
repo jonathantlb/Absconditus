@@ -311,204 +311,6 @@
             box-shadow: 0 0 8px rgba(196, 31, 46, 0.8);
         }
 
-        /* =============================================
-         * SUBABAS DE EQUIPAMENTOS (ARSENAL | ACESSÓRIOS | INVENTÁRIO)
-         * ============================================= */
-        .eq-subcats {
-            display: flex;
-            justify-content: center;
-            gap: 2px;
-            padding: 6px 0;
-            background: var(--ink-raised);
-            border-bottom: 1px solid var(--line);
-            margin-bottom: 10px;
-        }
-        .eq-subcat {
-            background: transparent;
-            color: var(--bone-dim);
-            border: none;
-            border-bottom: 2px solid transparent;
-            padding: 6px 14px;
-            font-family: var(--font-mono);
-            font-size: 0.68em;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: color 0.2s, border-color 0.2s;
-            white-space: nowrap;
-        }
-        .eq-subcat:hover {
-            color: var(--bone);
-            border-bottom-color: var(--line-strong);
-        }
-        .eq-subcat.active {
-            color: var(--bone);
-            border-bottom-color: var(--blood-bright);
-            background: rgba(138, 20, 32, 0.08);
-        }
-
-        /* =============================================
-         * INVENTÁRIO (grade de itens)
-         * ============================================= */
-        .inv-wrap {
-            display: flex;
-            gap: 16px;
-            padding: 20px;
-        }
-        .inv-subcats {
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            padding: 12px 0;
-            background: var(--ink-raised);
-            border-right: 1px solid var(--line);
-            min-width: 140px;
-        }
-        .inv-subcat {
-            background: transparent;
-            color: var(--bone-dim);
-            border: none;
-            border-right: 3px solid transparent;
-            padding: 8px 12px;
-            font-family: var(--font-mono);
-            font-size: 0.7em;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: color 0.2s, border-color 0.2s, background 0.2s;
-            text-align: left;
-            width: 100%;
-        }
-        .inv-subcat:hover {
-            color: var(--bone);
-            background: rgba(242, 239, 232, 0.05);
-            border-right-color: var(--line-strong);
-        }
-        .inv-subcat.active {
-            color: var(--bone);
-            border-right-color: var(--blood-bright);
-            background: rgba(138, 20, 32, 0.1);
-        }
-        .inv-grid {
-            flex: 1;
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 10px;
-            padding: 0 10px;
-            overflow-y: auto;
-            max-height: calc(100vh - 160px);
-        }
-        .inv-item {
-            position: relative;
-            background: var(--ink);
-            border: 1px solid var(--line);
-            border-radius: 4px;
-            padding: 8px;
-            cursor: pointer;
-            transition: border-color 0.2s, transform 0.2s;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-        .inv-item:hover {
-            border-color: var(--bone-dim);
-            transform: translateY(-2px);
-        }
-        .inv-item.selected {
-            border-color: var(--blood-bright);
-            box-shadow: 0 0 12px rgba(196, 31, 46, 0.4);
-        }
-        .inv-item-icon {
-            font-size: 2rem;
-        }
-        .inv-item-nome {
-            font-family: var(--font-mono);
-            font-size: 0.62em;
-            color: var(--bone-dim);
-            text-align: center;
-            line-height: 1.2;
-        }
-        .inv-item-rank {
-            position: absolute;
-            top: 4px;
-            right: 4px;
-            font-size: 0.55em;
-            font-weight: bold;
-            padding: 2px 4px;
-            border-radius: 3px;
-            background: rgba(0,0,0,0.6);
-        }
-        .inv-detail {
-            flex-shrink: 0;
-            width: 320px;
-            background: var(--ink-raised);
-            border-left: 1px solid var(--line);
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-        }
-        .inv-detail-empty {
-            color: var(--bone-dim);
-            font-family: var(--font-mono);
-            font-size: 0.75em;
-            padding-top: 40px;
-            text-align: center;
-        }
-        .inv-detail-content {
-            color: var(--bone);
-        }
-        .inv-item-header {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 12px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--line);
-        }
-        .inv-item-icon-detail {
-            font-size: 3rem;
-        }
-        .inv-item-text h3 {
-            font-family: var(--font-display);
-            font-size: 1.2rem;
-            margin: 0 0 4px 0;
-            color: var(--bone);
-        }
-        .inv-item-rank-detail {
-            font-family: var(--font-mono);
-            font-size: 0.7em;
-            padding: 2px 6px;
-            border-radius: 3px;
-            background: rgba(0,0,0,0.5);
-        }
-        .inv-item-efeito {
-            font-family: var(--font-body);
-            font-size: 0.8em;
-            color: var(--bone-dim);
-            line-height: 1.5;
-            margin-bottom: 12px;
-        }
-        .inv-item-meta {
-            font-family: var(--font-mono);
-            font-size: 0.7em;
-            color: var(--bone-dim);
-        }
-        .inv-item-meta div {
-            margin-bottom: 4px;
-        }
-        .inv-empty {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 40px 20px;
-            color: var(--bone-dim);
-            font-family: var(--font-mono);
-            font-size: 0.8em;
-            background: var(--ink);
-            border: 1px solid var(--line);
-            border-radius: 4px;
-        }
-
         .tab-panel {
             display: none;
         }
@@ -3428,10 +3230,10 @@
         /* ================= COMBATE — LAYOUT 3 COLUNAS + RODAPE ================= */
         #combate .cb-layout3{
             display:grid;
-            grid-template-columns:200px minmax(250px,0.40fr) minmax(620px,1.55fr);
+            grid-template-columns:200px minmax(370px,1.06fr) minmax(400px,1.15fr);
             gap:16px;align-items:start;
         }
-        @media (max-width:1560px){#combate .cb-layout3{grid-template-columns:190px minmax(240px,0.40fr) minmax(0,1fr)}}
+        @media (max-width:1420px){#combate .cb-layout3{grid-template-columns:190px minmax(330px,1fr) minmax(330px,1fr)}}
         @media (max-width:1180px){#combate .cb-layout3{grid-template-columns:190px minmax(0,1fr)}}
         @media (max-width:780px){#combate .cb-layout3{grid-template-columns:1fr}}
 
@@ -3618,75 +3420,6 @@
         #combate .cb-slots-tab.on{background:var(--blood);border-color:var(--blood-bright);color:var(--bone)}
 
         #combate .cb-panel.cb-highlight{border-color:var(--blood-bright);box-shadow:0 0 18px rgba(196,31,46,.25)}
-
-        /* ================= COMBATE — ARSENAL: RODA MAGIAS/ACESSÓRIOS + BARRA FIXA ================= */
-        #combate .cb-arsenal-split{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(290px,.94fr);gap:12px;align-items:start}
-        @media (max-width:1560px){#combate .cb-arsenal-split{grid-template-columns:1fr}}
-        #combate .cb-arsenal-panel{padding:12px;gap:10px}
-        #combate .cb-arsenal-panel.cb-collapsed .cb-wheel-zone,
-        #combate .cb-arsenal-panel.cb-collapsed .cb-ar-bar{display:none}
-
-        /* --- Zona da roda (magias <-> acessórios) --- */
-        #combate .cb-wheel-zone{position:relative;width:100%;max-width:470px;aspect-ratio:1/1;margin:0 auto}
-        #combate .cb-wheel{position:absolute;inset:0;opacity:0;transform:scale(.9);pointer-events:none;transition:opacity .34s ease,transform .34s ease}
-        #combate .cb-wheel.is-on{opacity:1;transform:scale(1);pointer-events:auto}
-        #combate .cb-wheel-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-        #combate .cb-wheel-svg .ring{fill:none;stroke:var(--line-strong);stroke-width:.5}
-        #combate .cb-wheel-svg .ring-in{fill:none;stroke:rgba(196,31,46,.42);stroke-width:.5}
-        #combate .cb-wheel-svg .arc{fill:none;stroke:var(--blood-bright);stroke-width:.7;filter:drop-shadow(0 0 1.2px rgba(196,31,46,.75))}
-        #combate .cb-wheel-svg .ray{fill:none;stroke:rgba(242,239,232,.26);stroke-width:.35}
-        #combate .cb-wheel-svg .star{fill:none;stroke:var(--bone-dim);stroke-width:.55;stroke-linejoin:round}
-        #combate .cb-wheel-svg .star-red{fill:none;stroke:var(--blood-bright);stroke-width:.9;stroke-linejoin:round}
-        #combate .cb-wheel-nodes{position:absolute;inset:0;pointer-events:none}
-        #combate .cb-wheel-node{position:absolute;display:grid;place-items:center;width:7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);border:1px solid var(--line-strong);font-size:.72rem;color:var(--bone-dim);line-height:1}
-        #combate .cb-wheel-node.on{border-color:var(--blood-bright);color:var(--bone);box-shadow:0 0 10px rgba(196,31,46,.6)}
-        #combate .cb-wheel-slots{position:absolute;inset:0}
-
-        /* Slots hexagonais da roda (mesmo design da aba Acessórios) */
-        #combate .cb-ar-slot{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;background:none;border:0;cursor:pointer}
-        #combate .cb-ar-slot .fr{position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,var(--ink),var(--void));border:3px solid var(--line-strong);box-shadow:0 0 0 3px var(--void),0 0 0 4px var(--line);transition:all .15s;display:grid;place-items:center}
-        #combate .cb-ar-slot .gem{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font-size:clamp(.95rem,2.2vw,1.45rem);opacity:.38;line-height:1}
-        #combate .cb-ar-slot.full .fr{border-color:var(--blood-bright);box-shadow:0 0 0 3px var(--void),0 0 0 5px var(--blood-bright),0 0 20px rgba(196,31,46,.6)}
-        #combate .cb-ar-slot.full .gem{opacity:1}
-        #combate .cb-ar-slot.sel .fr{border-color:var(--bone);box-shadow:0 0 0 3px var(--void),0 0 0 5px var(--bone),0 0 22px rgba(255,255,255,.5)}
-        #combate .cb-ar-slot:hover .fr{border-color:var(--bone-dim)}
-        #combate .cb-ar-slot.lock{cursor:not-allowed}
-        #combate .cb-ar-slot.lock .fr{border-color:var(--line);box-shadow:0 0 0 3px var(--void)}
-        #combate .cb-ar-slot em{position:absolute;top:100%;left:50%;transform:translate(-50%,35%);font-style:normal;font-family:var(--font-mono);font-size:.53rem;letter-spacing:.8px;text-transform:uppercase;color:var(--bone-dim);white-space:nowrap;background:rgba(5,5,5,.85);padding:1px 4px}
-
-        /* Botao central: pentagrama (magias -> acessórios / acessórios -> magias) */
-        #combate .cb-wheel-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:25%;aspect-ratio:1;padding:0;background:radial-gradient(circle,rgba(138,20,32,.20),transparent 72%);border:1px solid rgba(196,31,46,.38);border-radius:50%;cursor:pointer;display:grid;place-items:center;transition:border-color .18s,box-shadow .18s,transform .18s}
-        #combate .cb-wheel-core:hover{border-color:var(--blood-bright);box-shadow:0 0 24px rgba(196,31,46,.55);transform:translate(-50%,-50%) scale(1.05)}
-        #combate .cb-wheel-core img{width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 0 7px rgba(196,31,46,.45))}
-
-        /* --- Barra fixa: consumiveis / armas / arremessaveis --- */
-        #combate .cb-ar-bar{display:flex;align-items:flex-end;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-strong)}
-        #combate .cb-ar-group{display:flex;flex-direction:column;align-items:center;gap:4px}
-        #combate .cb-ar-group-label{display:none}
-        #combate .cb-ar-group-items{display:flex;gap:8px}
-        #combate .cb-ar-slot-wrap{display:flex;align-items:center;gap:0}
-        #combate .cb-ar-cap{display:none}
-        #combate .cb-ar-tile{position:relative;width:78px;height:78px;display:grid;place-items:center;background:linear-gradient(180deg,var(--ink-raised),var(--void));border:1px solid var(--line-strong);border-bottom:3px solid var(--line-strong);border-radius:4px;cursor:pointer;color:var(--bone);transition:all .15s;padding:0}
-        #combate .cb-ar-tile:hover{border-color:var(--blood-bright);transform:translateY(-2px)}
-        #combate .cb-ar-tile.sel{border-color:var(--blood-bright);box-shadow:0 0 16px rgba(196,31,46,.5)}
-        #combate .cb-ar-tile .eq-svg{width:34px;height:22px}
-        #combate .cb-ar-tile .ic{font-size:1.45rem;line-height:1}
-        #combate .cb-ar-tile .cnt{position:absolute;right:3px;top:2px;font-family:var(--font-mono);font-size:.55rem;color:var(--bone)}
-        #combate .cb-ar-tile.empty{opacity:.42;cursor:default;border-style:dashed}
-        #combate .cb-ar-tile.empty:hover{transform:none;border-color:var(--line-strong)}
-
-        /* --- Painel de detalhe do item selecionado --- */
-        #combate .cb-hud--item .cb-hud-art-big{position:relative;display:grid;place-items:center;min-height:200px;margin:10px;background:radial-gradient(circle at 50% 42%,rgba(138,20,32,.12),var(--void) 72%);border:1px solid var(--line-strong);overflow:hidden}
-        #combate .cb-hud--item .cb-hud-art-ph{font-family:var(--font-mono);font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--bone-dim);text-align:center;padding:12px;line-height:1.7}
-        #combate .cb-hud--item .cb-hud-art-big .eq-svg{width:220px;height:132px;color:var(--bone)}
-        #combate .cb-hud--item .cb-hud-art-big .glyph{font-size:4.6rem;line-height:1;filter:drop-shadow(0 0 14px rgba(196,31,46,.6))}
-        #combate .cb-hud--item .cb-hud-name-big{font-family:var(--font-display);font-size:1.05rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--bone);padding:0 12px 4px}
-        #combate .cb-hud--item .cb-hud-rank-big{margin-left:6px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:1px;text-transform:uppercase;color:var(--rk,var(--bone-dim))}
-        #combate .cb-hud--item .cb-hud-sub-big{font-family:var(--font-mono);font-size:.64rem;letter-spacing:1px;text-transform:uppercase;color:var(--bone-dim);padding:0 12px 8px;border-bottom:1px solid var(--line-strong);margin-bottom:8px}
-        #combate .cb-hud--item .cb-hud-power{margin:10px 12px 0;padding-top:8px;border-top:1px solid var(--line-strong)}
-        #combate .cb-hud--item .cb-hud-power-lab{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.6rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--bone-dim);margin-bottom:5px}
-        #combate .cb-hud--item .cb-hud-power-bar{height:8px;background:var(--void);border:1px solid var(--line-strong)}
-        #combate .cb-hud--item .cb-hud-power-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blood),var(--blood-bright))}
 
         /* --- BARRAS DE VITALS (TOPO) — estilo simples da referencia --- */
         #combate .cb-vitals-top{
@@ -4804,7 +4537,7 @@
         @media (prefers-reduced-motion:reduce){#grimoire *{transition:none!important}}
         /* ================= EQUIPAMENTO — HUD ================= */
         #equipamento{--h-bg:#050505;--h-panel:rgba(13,13,13,.85);--h-line:#423f3a;--h-dim:#a29c8e;--h-text:#f2efe8;--h-glow:#c41f2e;--h-amber:#8a1420}
-        #equipamento .hud{position:relative;padding:16px;color:var(--h-text);background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 0,#0d0d0d 0,#0a0a0a 55%,#050505 100%);border:2px solid var(--blood);box-shadow:inset 0 0 80px rgba(0,0,0,.65),0 0 0 1px #000,0 0 40px -10px rgba(138,20,32,.25);font-family:var(--font-mono);display:flex;flex-direction:column;min-height:0}
+        #equipamento .hud{position:relative;padding:16px;color:var(--h-text);background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 0,#0d0d0d 0,#0a0a0a 55%,#050505 100%);border:2px solid var(--blood);box-shadow:inset 0 0 80px rgba(0,0,0,.65),0 0 0 1px #000,0 0 40px -10px rgba(138,20,32,.25);font-family:var(--font-mono)}
         #equipamento .hud button{font-family:inherit;cursor:pointer}
         #equipamento .hud-top{display:flex;align-items:stretch;gap:10px;margin-bottom:16px;border-bottom:1px solid var(--h-line);flex-wrap:wrap}
         #equipamento .hud-l1,#equipamento .hud-r1{align-self:center;min-width:34px;height:26px;padding:0 8px;background:rgba(196,31,46,.9);color:var(--void);border:0;font-size:.7rem;font-weight:700;letter-spacing:1px}
@@ -4977,11 +4710,10 @@
     
         /* ================= ACESSÓRIOS ================= */
         #acessorios{--ac-bg:var(--void);--ac-panel:var(--ink);--ac-line:var(--line-strong);--ac-gold:var(--blood-bright);--ac-gold2:var(--bone);--ac-text:var(--bone);--ac-dim:var(--bone-dim)}
-        #acessorios .ac{display:flex;flex-direction:row;gap:24px;padding:30px;color:var(--ac-text);background:radial-gradient(ellipse at 30% 15%,rgba(138,20,32,.2) 0,var(--void) 60%,var(--void) 100%);border:1px solid var(--line-strong);box-shadow:inset 0 0 80px rgba(0,0,0,.55),0 20px 50px -26px #000;min-height:700px;flex-wrap:nowrap}
-        @media (max-width:900px){#acessorios .ac{flex-direction:column;gap:16px}}
-        #acessorios .ac-left{display:flex;flex-direction:column;align-items:center;gap:14px;width:560px;max-width:560px;flex-shrink:0}
-        #acessorios .ac-stage{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;margin:0 auto;flex-shrink:0}
-        #acessorios .ac-panel{padding:18px;background:var(--ink);border:1px solid var(--line-strong);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);min-width:0;width:560px;flex-shrink:0}
+        #acessorios .ac{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:22px;padding:22px;color:var(--ac-text);background:radial-gradient(ellipse at 30% 15%,rgba(138,20,32,.2) 0,var(--void) 60%,var(--void) 100%);border:1px solid var(--line-strong);box-shadow:inset 0 0 80px rgba(0,0,0,.55),0 20px 50px -26px #000}
+        @media (max-width:900px){#acessorios .ac{grid-template-columns:1fr}}
+        #acessorios .ac-left{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+        #acessorios .ac-stage{position:relative;width:100%;max-width:560px;aspect-ratio:1/1}
         #acessorios .ac-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
         #acessorios .ac-lines .arc{fill:none;stroke:var(--ac-gold);stroke-width:.7;filter:drop-shadow(0 0 1.2px var(--ac-gold))}
         #acessorios .ac-node{position:absolute;display:grid;place-items:center;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);border:2px solid var(--line-strong);color:var(--ac-gold2);font-size:.8rem}
@@ -5012,10 +4744,10 @@
         #acessorios .ac-bonus h3{font-size:.9rem;color:var(--ac-dim)}
         #acessorios .ac-bonus div{padding:8px 12px;background:var(--void);border:1px solid var(--ac-line);border-left:3px solid var(--blood-bright);font-size:.84rem;line-height:1.45}
         #acessorios .ac-bonus b{color:var(--bone)}
-        #acessorios .ac-panel{padding:18px;background:var(--ink);border:1px solid var(--line-strong);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);min-width:0;width:560px}
+        #acessorios .ac-panel{padding:18px;background:var(--ink);border:1px solid var(--line-strong);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);min-width:0}
         #acessorios .ac-panel h2{font-size:1.7rem;text-align:center;font-weight:700;margin-bottom:16px;letter-spacing:1px;text-transform:none}
-        #acessorios .ac-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-        #acessorios .ac-tile{--fc:var(--blood-bright);position:relative;display:grid;place-items:center;aspect-ratio:1;padding:0;background:linear-gradient(180deg,var(--ink),var(--void));border:2px solid var(--fc);font-size:1rem;cursor:pointer;transition:transform .12s;max-width:120px;max-height:120px;width:100%}
+        #acessorios .ac-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+        #acessorios .ac-tile{--fc:var(--blood-bright);position:relative;display:grid;place-items:center;aspect-ratio:1;padding:0;background:linear-gradient(180deg,var(--ink),var(--void));border:2px solid var(--fc);font-size:clamp(1.3rem,3vw,1.9rem);cursor:pointer;transition:transform .12s}
         #acessorios .ac-tile.anel{--fc:var(--blood-bright)}
         #acessorios .ac-tile.amuleto{--fc:var(--blood-bright)}
         #acessorios .ac-tile:hover{transform:translateY(-2px)}
@@ -5035,6 +4767,169 @@
         #acessorios .ac-form .two{display:grid;grid-template-columns:1fr 90px;gap:8px}
         #acessorios .ac-form input,#acessorios .ac-form select,#acessorios .ac-form textarea{width:100%;padding:9px 10px;background:#0b1226;border:1px solid var(--ac-line);color:#fff;font-family:var(--font-mono);font-size:.78rem}
         @media (prefers-reduced-motion:reduce){#acessorios *{transition:none!important}}
+
+        /* ================= COMBATE — NOVO LAYOUT (cx-) ================= */
+        #combate .cx-layout{display:grid;grid-template-columns:260px 340px minmax(0,1fr);gap:16px;align-items:start}
+        @media (max-width:1560px){#combate .cx-layout{grid-template-columns:260px minmax(0,1fr)}#combate .cx-arsenal{grid-column:1/-1}}
+        @media (max-width:780px){#combate .cx-layout{grid-template-columns:1fr}#combate .cx-left{position:static!important;max-height:none!important}}
+        #combate .cx-left{position:sticky;top:calc(var(--header-height,0px) + var(--tabs-height,0px) + 12px);max-height:calc(100vh - var(--header-height,0px) - var(--tabs-height,0px) - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:var(--blood) transparent}
+        #combate .cx-res{display:grid;gap:5px}
+        #combate .cx-res-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 8px;background:rgba(0,0,0,.38);border:1px solid var(--line);border-left:2px solid var(--tint,var(--blood-bright));border-radius:0 3px 3px 0;font-family:var(--font-mono);font-size:.7rem;color:var(--bone)}
+        #combate .cx-res-row .nm{letter-spacing:.5px;text-transform:uppercase}
+        #combate .cx-res-row .ctl{display:flex;align-items:center;gap:4px}
+        #combate .cx-res-row button{width:22px;height:22px;background:var(--void);border:1px solid var(--line-strong);color:var(--bone);cursor:pointer;line-height:1}
+        #combate .cx-res-row button:hover:not(:disabled){border-color:var(--tint,var(--blood-bright))}
+        #combate .cx-res-row button:disabled{opacity:.3;cursor:not-allowed}
+        #combate .cx-res-row output{min-width:20px;text-align:center;font-family:var(--font-display);font-size:1rem;color:var(--tint,var(--bone))}
+        #combate .cx-round{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+        #combate .cx-round button,#combate .cx-clear{padding:7px 8px;background:transparent;border:1px solid var(--line-strong);color:var(--bone-dim);font-family:var(--font-mono);font-size:.62rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+        #combate .cx-round button:hover,#combate .cx-clear:hover{border-color:var(--blood-bright);color:#fff}
+
+        /* ----- caixa de dados (estreita) ----- */
+        #combate .cx-dice{display:flex;flex-direction:column;gap:12px;min-width:0;padding:12px;background:linear-gradient(180deg,#0f0c0d,#060505);border:1px solid var(--line-strong);border-radius:6px}
+        #combate .cx-result{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px 14px;background:radial-gradient(ellipse at 50% 55%,rgba(138,20,32,.22),transparent 70%),#080606;border:1px solid #5a4630;box-shadow:inset 0 0 0 4px #0b0808,inset 0 0 0 5px rgba(180,140,90,.35)}
+        #combate .cx-result::before,#combate .cx-result::after{content:"❖";position:absolute;top:2px;font-size:.8rem;color:#a98456}
+        #combate .cx-result::before{left:8px}#combate .cx-result::after{right:8px}
+        #combate .cx-kind{min-height:1.5em;font-family:var(--font-display);font-size:1.3rem;letter-spacing:1px;color:var(--bone-dim);text-transform:none}
+        #combate .cx-total{font-family:var(--font-display);font-size:3.6rem;line-height:1;color:#fff;min-height:1em}
+        #combate .cx-total.pop{animation:cx-pop .4s ease-out}
+        @keyframes cx-pop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+        #combate .cx-formula{margin-top:2px;font-family:var(--font-mono);font-size:.78rem;color:var(--bone);min-height:1.2em}
+        #combate .cx-break{margin:6px 0 4px;font-family:var(--font-mono);font-size:.7rem;line-height:1.5;color:var(--bone);overflow-wrap:anywhere}
+        #combate .cx-result[data-state="crit"] .cx-kind,#combate .cx-result[data-state="crit"] .cx-total{color:#2fbf5b;text-shadow:0 0 14px rgba(47,191,91,.55)}
+        #combate .cx-result[data-state="ok"] .cx-kind{color:#8fd4a0}
+        #combate .cx-result[data-state="fumble"] .cx-kind,#combate .cx-result[data-state="fumble"] .cx-total{color:var(--blood-bright);text-shadow:0 0 14px rgba(196,31,46,.5)}
+        #combate .cx-result[data-state="rolling"] .cx-total{color:var(--bone-dim)}
+        #combate .cx-frame{width:100%;margin-top:6px;padding:6px;border-top:2px solid #5a4630;border-bottom:2px solid #5a4630;background:repeating-linear-gradient(90deg,rgba(180,140,90,.18) 0 6px,transparent 6px 12px)}
+        #combate .cx-stage{display:grid;place-items:center;height:190px;perspective:700px;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.05),transparent 62%),#07060a;border:1px solid #2a1c1c;overflow:hidden}
+        #combate .cx-die{position:relative;width:132px;height:132px;transform-style:preserve-3d;--rx:360deg;--ry:360deg;--rz:360deg}
+        #combate .cx-die-art,#combate .cx-die-art .cx-svg{width:100%;height:100%}
+        #combate .cx-die-num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:2.3rem;color:#fff;text-shadow:0 2px 6px #000}
+        #combate .cx-die[data-sides="6"] .cx-die-num{font-size:2.6rem;color:#1b1608;text-shadow:none}
+        #combate .cx-die[data-sides="4"] .cx-die-num{padding-top:26px}
+        #combate .cx-die.rolling{animation:cx-tumble .85s cubic-bezier(.3,.6,.4,1) both}
+        #combate .cx-die.landed{animation:cx-land .35s ease-out both}
+        @keyframes cx-tumble{
+            0%{transform:translateY(-90px) rotateX(0) rotateY(0) rotateZ(0) scale(.55);opacity:.2}
+            22%{transform:translateY(10px) rotateX(calc(var(--rx)*.35)) rotateY(calc(var(--ry)*.35)) rotateZ(calc(var(--rz)*.35)) scale(1.06);opacity:1}
+            42%{transform:translateY(-38px) rotateX(calc(var(--rx)*.6)) rotateY(calc(var(--ry)*.6)) rotateZ(calc(var(--rz)*.6)) scale(1)}
+            64%{transform:translateY(8px) rotateX(calc(var(--rx)*.82)) rotateY(calc(var(--ry)*.82)) rotateZ(calc(var(--rz)*.82)) scale(1.02)}
+            82%{transform:translateY(-12px) rotateX(calc(var(--rx)*.95)) rotateY(calc(var(--ry)*.95)) rotateZ(calc(var(--rz)*.95)) scale(1)}
+            100%{transform:translateY(0) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz)) scale(1)}}
+        @keyframes cx-land{0%{transform:scale(1.14)}55%{transform:scale(.96)}100%{transform:scale(1)}}
+        #combate .cx-result[data-state="crit"] .cx-die{filter:drop-shadow(0 0 14px rgba(47,191,91,.6))}
+        #combate .cx-result[data-state="fumble"] .cx-die{filter:drop-shadow(0 0 14px rgba(196,31,46,.55)) grayscale(.4)}
+        #combate .cx-tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+        #combate .cx-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 4px 6px;background:linear-gradient(180deg,#1b1217,#0a0708);border:1px solid #6b5238;border-radius:12px 12px 4px 4px;cursor:pointer;transition:transform .12s,border-color .12s,box-shadow .12s}
+        #combate .cx-tile:hover{transform:translateY(-2px);border-color:#c79a62;box-shadow:0 0 14px -4px #c79a62}
+        #combate .cx-tile.on{border-color:var(--blood-bright);box-shadow:0 0 14px -3px var(--blood-bright)}
+        #combate .cx-tile .qty{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:.78rem;color:#fff}
+        #combate .cx-tile .cx-svg{width:68px;height:68px;pointer-events:none}
+        #combate .cx-tile .stp{display:flex;gap:6px}
+        #combate .cx-tile .stp button{width:22px;height:20px;background:rgba(0,0,0,.5);border:1px solid #4a3a2a;color:var(--bone);font-size:.8rem;cursor:pointer;line-height:1}
+        #combate .cx-tile .stp button:hover{border-color:#c79a62}
+        #combate .cx-sec{display:flex;flex-direction:column;gap:6px}
+        #combate .cx-lab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--bone-dim);border-bottom:1px solid var(--line);padding-bottom:4px}
+        #combate .cx-lab .cx-clear{padding:2px 8px;font-size:.55rem}
+        #combate .cx-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+        #combate .cx-dice select,#combate .cx-dice .cx-row button,#combate .cx-mods button{height:34px;padding:0 10px;background:#050404;border:1px solid var(--line-strong);color:var(--bone);font-family:var(--font-mono);font-size:.74rem}
+        #combate .cx-dice .cx-row button,#combate .cx-mods button{cursor:pointer}
+        #combate .cx-dice .cx-row button:hover,#combate .cx-mods button:hover{border-color:var(--blood-bright);color:#fff}
+        #combate .cx-pool{display:flex;flex-wrap:wrap;gap:5px;min-height:24px}
+        #combate .cx-pool-empty{font-family:var(--font-mono);font-size:.62rem;color:var(--bone-dim)}
+        #combate .cx-pool-item{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 9px;background:#14100f;border:1px solid var(--blood);font-family:var(--font-mono);font-size:.68rem;color:#fff}
+        #combate .cx-pool-item.applied{opacity:.6}
+        #combate .cx-pool-item button{width:18px;height:18px;background:none;border:0;color:var(--bone-dim);cursor:pointer}
+        #combate .cx-mods{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+        #combate .cx-mods button{padding:0;height:30px}
+        #combate .cx-hist{border:1px solid var(--line)}
+        #combate .cx-hist summary{padding:8px 10px;font-family:var(--font-mono);font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--bone-dim);cursor:pointer}
+        #combate .cx-hist .cb-history{max-height:180px;overflow-y:auto;padding:0 10px}
+        #combate .cx-hist .cx-clear{margin:8px 10px 10px}
+
+        /* ----- arsenal ----- */
+        #combate .cx-arsenal{padding:16px;background:linear-gradient(180deg,#0c0a0a,#050404);border:1px solid var(--line-strong);border-radius:6px;min-width:0}
+        #combate .cx-ars-main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(300px,.95fr);gap:20px;align-items:start}
+        @media (max-width:760px){#combate .cx-ars-main{grid-template-columns:1fr}}
+        #combate .cx-ars-left{display:flex;flex-direction:column;gap:14px;min-width:0}
+        #combate .cx-ring{position:relative;width:100%;max-width:440px;aspect-ratio:1/1;margin:0 auto;transition:opacity .3s ease}
+        #combate .cx-ring.out{opacity:0}
+        #combate .cx-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+        #combate .cx-lines .arc{fill:none;stroke:#d8892b;stroke-width:1.1;filter:drop-shadow(0 0 1.3px #d8892b)}
+        #combate .cx-lines .base{fill:none;stroke:#1c1a1a;stroke-width:3.2}
+        #combate .cx-hex{position:absolute;width:21%;aspect-ratio:.9;transform:translate(-50%,-50%);padding:0;border:0;background:#4a4a4a;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);cursor:pointer}
+        #combate .cx-hex .in{position:absolute;inset:2px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle,#1b1616,#050404);font-size:clamp(1.5rem,4vw,2.3rem)}
+        #combate .cx-hex .in i{font-style:normal;filter:drop-shadow(0 0 8px rgba(255,255,255,.25))}
+        #combate .cx-hex.empty{background:#2a2626;cursor:default}
+        #combate .cx-hex.empty .in{opacity:.7;font-size:1rem;color:#555}
+        #combate .cx-hex.lock{background:#222;cursor:not-allowed}
+        #combate .cx-hex.lock .in{font-family:var(--font-mono);font-size:.6rem;color:#666;flex-direction:column}
+        #combate .cx-hex.sel{background:#fff}
+        #combate .cx-hex:hover:not(.empty):not(.lock){background:#bbb}
+        #combate .cx-core{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;background:none;border:0;border-radius:50%;cursor:pointer}
+        #combate .cx-core:hover{filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+        #combate .cx-core svg{width:100%;height:100%;overflow:visible}
+        #combate .cx-dia{position:absolute;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;background:none;border:0;cursor:pointer}
+        #combate .cx-dia .fr{position:absolute;inset:0;transform:rotate(45deg);background:linear-gradient(135deg,#171f44,#080c1c);border:3px solid #444d70;box-shadow:0 0 0 3px #080c1c,0 0 0 4px #2d3558}
+        #combate .cx-dia .gem{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font-size:clamp(1.1rem,3vw,1.7rem);opacity:.45}
+        #combate .cx-dia.full .fr{border-color:#f2b84b;box-shadow:0 0 0 3px #080c1c,0 0 0 5px #f2b84b,0 0 20px rgba(242,184,75,.65)}
+        #combate .cx-dia.full .gem{opacity:1}
+        #combate .cx-dia.sel .fr{border-color:#fff;box-shadow:0 0 0 3px #080c1c,0 0 0 5px #fff,0 0 22px rgba(255,255,255,.5)}
+        #combate .cx-dia.lock{cursor:not-allowed}
+        #combate .cx-dia.lock .fr{border-color:#2d3558;box-shadow:0 0 0 3px #080c1c}
+        #combate .cx-node{position:absolute;display:grid;place-items:center;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#10183a;border:2px solid #56648f;color:#ffe0a0;font-size:.7rem}
+        #combate .cx-node.on{border-color:#f2b84b;box-shadow:0 0 8px #f2b84b}
+        #combate .cx-bar{display:grid;grid-template-columns:auto auto auto auto;justify-content:center;gap:6px;padding:14px 8px 20px;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:6px}
+        #combate .cx-grp{position:relative;display:flex;gap:6px;padding-top:16px}
+        #combate .cx-grp>em{position:absolute;top:0;left:0;right:0;text-align:center;font-style:normal;font-family:var(--font-mono);font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:#e8c46a}
+        #combate .cx-slot{position:relative;width:64px;height:64px;display:grid;place-items:center;padding:0;background:#16110f;border:1px solid #3a2e2a;border-radius:4px;color:#e9e4da;cursor:pointer;transition:border-color .12s,background .12s}
+        #combate .cx-slot:hover{border-color:#c79a62}
+        #combate .cx-slot.sel{background:rgba(196,31,46,.35);border-color:var(--blood-bright);box-shadow:0 0 16px -2px var(--blood-bright)}
+        #combate .cx-slot.empty{opacity:.45;cursor:default}
+        #combate .cx-slot svg{width:46px;height:30px;pointer-events:none}
+        #combate .cx-slot .cnt{position:absolute;top:2px;right:5px;font-family:var(--font-mono);font-size:.7rem;color:#fff}
+        #combate .cx-slot .cap{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font-family:var(--font-mono);font-size:.5rem;letter-spacing:1.5px;text-transform:uppercase;color:#e8c46a}
+        #combate .cx-slot img{max-width:80%;max-height:80%;object-fit:contain}
+
+        /* ----- painel de detalhe ----- */
+        #combate .cx-detail{--rkc:var(--bone-dim);display:flex;flex-direction:column;gap:10px;min-width:0}
+        #combate .cx-d-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+        #combate .cx-d-title{font-family:var(--font-display);font-size:1.6rem;line-height:1.05;letter-spacing:1px;text-transform:uppercase;color:#fff}
+        #combate .cx-d-sub{margin-top:2px;font-family:var(--font-mono);font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--bone-dim)}
+        #combate .cx-d-rk{flex:none;min-width:26px;padding:3px 8px;background:var(--rkc);color:#050505;font-family:var(--font-mono);font-size:.8rem;font-weight:700;text-align:center}
+        #combate .cx-img{position:relative;display:grid;place-items:center;aspect-ratio:1.55;background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/24px 24px,#04070c;border:2px solid var(--rkc);box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 0 18px -6px var(--rkc);color:var(--rkc)}
+        #combate .cx-img::before,#combate .cx-img::after{content:"";position:absolute;width:20px;height:20px;border:3px solid var(--rkc)}
+        #combate .cx-img::before{top:6px;left:6px;border-right:0;border-bottom:0}
+        #combate .cx-img::after{bottom:6px;right:6px;border-left:0;border-top:0}
+        #combate .cx-img .eq-svg{width:62%;filter:drop-shadow(0 0 10px var(--rkc))}
+        #combate .cx-img .big{font-size:clamp(3rem,8vw,4.6rem);filter:drop-shadow(0 0 14px var(--el,var(--rkc)))}
+        #combate .cx-img img{max-width:88%;max-height:88%;object-fit:contain}
+        #combate .cx-img .rkb{position:absolute;top:10px;right:12px;padding:3px 9px;background:var(--rkc);color:#050505;font-family:var(--font-mono);font-size:.64rem;font-weight:700;letter-spacing:1px}
+        #combate .cx-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-strong)}
+        #combate .cx-tabs button{padding:9px;background:transparent;border:0;color:var(--bone-dim);font-family:var(--font-mono);font-size:.68rem;letter-spacing:2px;cursor:pointer}
+        #combate .cx-tabs button.on{background:rgba(138,20,32,.4);color:#fff}
+        #combate .cx-rows{border:1px solid var(--line-strong);background:rgba(0,0,0,.3)}
+        #combate .cx-rows div{display:grid;grid-template-columns:24px 78px minmax(0,1fr);gap:8px;padding:8px 10px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:.7rem;line-height:1.4}
+        #combate .cx-rows div:first-child{border-top:0}
+        #combate .cx-rows i{font-style:normal;color:var(--blood-bright)}
+        #combate .cx-rows b{font-weight:400;color:var(--bone-dim);text-transform:uppercase;font-size:.58rem;letter-spacing:1px}
+        #combate .cx-rows span{color:#fff;overflow-wrap:anywhere}
+        #combate .cx-req{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line-strong);background:rgba(0,0,0,.3);font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;line-height:1.4}
+        #combate .cx-req::before{content:"★";font-size:1.4rem;color:var(--blood-bright)}
+        #combate .cx-text{padding:12px;border:1px solid var(--line-strong);background:rgba(0,0,0,.3);font-size:.86rem;line-height:1.55;color:var(--bone)}
+        #combate .cx-text p+p{margin-top:8px}
+        #combate .cx-pot{padding:10px 12px;border:1px solid var(--line-strong);background:rgba(0,0,0,.3);font-family:var(--font-mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--bone)}
+        #combate .cx-pot>div{display:flex;justify-content:space-between}
+        #combate .cx-pot .tr{height:8px;margin-top:6px;background:rgba(196,31,46,.15);border:1px solid var(--line-strong)}
+        #combate .cx-pot .tr i{display:block;height:100%;background:linear-gradient(90deg,#8a1420,#c41f2e)}
+        #combate .cx-acts{display:flex;gap:8px;flex-wrap:wrap}
+        #combate .cx-acts button{flex:1;min-width:120px;padding:11px;background:var(--blood);border:1px solid var(--blood-bright);color:#fff;font-family:var(--font-mono);font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+        #combate .cx-acts button:hover:not(:disabled){background:#a81420}
+        #combate .cx-acts button:disabled{opacity:.4;cursor:not-allowed}
+        #combate .cx-note{min-height:18px;font-family:var(--font-mono);font-size:.66rem;line-height:1.5;color:#e8c46a}
+        #combate .cx-note.bad{color:#ff9d8a}
+        #combate .cx-empty{padding:40px 12px;text-align:center;border:1px dashed var(--line-strong);font-family:var(--font-mono);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--bone-dim);line-height:1.6}
+        @media (prefers-reduced-motion:reduce){#combate .cx-die.rolling,#combate .cx-die.landed,#combate .cx-total.pop{animation:none!important}#combate .cx-ring{transition:none}}
 </style>
     <link
         href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Metal+Mania&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
@@ -5146,11 +5041,11 @@
 
             <!-- CENTRO: Abas principais (visível APENAS quando está em Dados Pessoais) -->
             <nav class="tabs header-tabs hidden-tabs" role="tablist" aria-label="Navegação central da ficha">
-                <button type="button" class="tab-btn active" data-tab="ficha-completa">RESUMO DA FICHA</button>
-                <button type="button" class="tab-btn" data-tab="identidade">DADOS PESSOAIS</button>
+                <button type="button" class="tab-btn active" data-tab="identidade">DADOS PESSOAIS</button>
                 <button type="button" class="tab-btn" data-tab="atributos">ATRIBUTOS</button>
                 <button type="button" class="tab-btn" data-tab="grimoire">GRIMÓRIO</button>
-                <button type="button" class="tab-btn" data-tab="equipamento">EQUIPAMENTOS</button>
+                <button type="button" class="tab-btn" data-tab="equipamento">EQUIPAMENTO</button>
+                <button type="button" class="tab-btn" data-tab="acessorios">ACESSÓRIOS</button>
             </nav>
 
             <!-- USUÁRIO (extrema direita da barra fixa) -->
@@ -5588,14 +5483,8 @@
 
                                                             <!-- ============ COMBATE ============ -->
 
-            <!-- ============ EQUIPAMENTOS ============ -->
+            <!-- ============ EQUIPAMENTO ============ -->
             <section id="equipamento" class="tab-panel">
-                <!-- Subnavegação: ARSENAL | ACESSÓRIOS | INVENTÁRIO -->
-                <nav class="eq-subcats" role="tablist" aria-label="Subcategorias de Equipamentos">
-                    <button type="button" class="eq-subcat active" data-eq-subcat="arsenal">ARSENAL</button>
-                    <button type="button" class="eq-subcat" data-eq-subcat="acessorios">ACESSÓRIOS</button>
-                    <button type="button" class="eq-subcat" data-eq-subcat="inventario">INVENTÁRIO</button>
-                </nav>
                 <div class="hud" id="eqHud">
                     <div class="hud-top" id="eqTop"></div>
                     <div class="hud-main">
@@ -5607,9 +5496,9 @@
                     <div class="hud-foot"><span><i>↑↓</i>Navegar</span><span><i>←→</i>Categoria</span><span><i>↵</i>Equipar / Usar</span><span><i>Esc</i>Limpar</span></div>
                     <input type="file" id="eqImgInput" accept="image/*" hidden>
                 </div>
-                
-                <!-- Subpainel de Acessórios dentro de Equipamentos -->
-                <div class="ac" id="acessorios" style="display:none;">
+            </section>
+            <section id="acessorios" class="tab-panel">
+                <div class="ac" id="acRoot">
                     <div class="ac-left">
                         <div class="ac-stage" id="acStage"></div>
                         <div class="ac-actions">
@@ -5629,7 +5518,7 @@
                             <div class="ac-form">
                                 <input type="text" id="acNome" placeholder="Nome (ex.: Anel Trevo de 3 folhas)" maxlength="60">
                                 <div class="two">
-                                    <select id="acTipo" aria-label="Tipo"><option value="colar">Colar</option><option value="anel">Anel</option><option value="amuleto">Amuleto</option><option value="tomo">Tomo</option><option value="outro">Outro (só slot extra)</option></select>
+                                    <select id="acTipo" aria-label="Tipo"><option value="anel">Anel</option><option value="amuleto">Amuleto</option><option value="outro">Outro (só slot extra)</option></select>
                                     <select id="acIcone" aria-label="Ícone"><option>💍</option><option>📿</option><option>🧿</option><option>🔮</option><option>⚜️</option><option>🗝️</option><option>🪬</option><option>⛓️</option><option>🕯️</option><option>🦴</option></select>
                                 </div>
                                 <textarea id="acEfeito" rows="3" placeholder="Bônus / efeito (atributos, habilidades, dano, vantagens…)"></textarea>
@@ -5637,33 +5526,6 @@
                                 <button type="button" class="ac-btn small" data-ac-act="create">Criar acessório</button>
                             </div>
                         </details>
-                    </aside>
-                </div>
-            </section>
-            <section id="inventario" class="tab-panel">
-                <div class="inv-wrap">
-                    <nav class="inv-subcats" role="tablist" aria-label="Categorias do inventário">
-                        <button type="button" class="inv-subcat active" data-inv-cat="todos">GERAL</button>
-                        <button type="button" class="inv-subcat" data-inv-cat="armas">ARMAS</button>
-                        <button type="button" class="inv-subcat" data-inv-cat="consumiveis">CONSUMÍVEIS</button>
-                        <button type="button" class="inv-subcat" data-inv-cat="arremessaveis">ARREMESSÁVEIS</button>
-                        <button type="button" class="inv-subcat" data-inv-cat="acessorios">ACESSÓRIOS</button>
-                        <button type="button" class="inv-subcat" data-inv-cat="magias">MAGIAS</button>
-                    </nav>
-                    <div class="inv-grid" id="invGrid"></div>
-                    <aside class="inv-detail" id="invDetail">
-                        <div class="inv-detail-empty">Selecione um item para ver detalhes</div>
-                        <div class="inv-detail-content" id="invDetailContent" style="display:none;">
-                            <div class="inv-item-header">
-                                <span class="inv-item-icon" id="invItemIcon"></span>
-                                <div class="inv-item-text">
-                                    <h3 id="invItemNome"></h3>
-                                    <span class="inv-item-rank" id="invItemRank"></span>
-                                </div>
-                            </div>
-                            <p id="invItemEfeito"></p>
-                            <div class="inv-item-meta" id="invItemMeta"></div>
-                        </div>
                     </aside>
                 </div>
             </section><!-- ============ VÍNCULOS ============ -->
@@ -5725,7 +5587,7 @@
             <!-- ============ COMBATE ============ -->
             <section id="combate" class="tab-panel">
                 <div class="cb">
-                                        <!-- ===== BARRAS DE VITALS (TOPO) ===== -->
+                    <!-- ===== BARRAS DE VITALS (TOPO) ===== -->
                     <div class="cb-vitals-top">
 
                         <!-- ESQUERDA: HP + PROTECAO -->
@@ -5784,186 +5646,53 @@
                         </div>
                     </div>
 
-                    <!-- ===== LAYOUT 3 COLUNAS + RODAPE ===== -->
-                    <div class="cb-layout3">
-
-                        <!-- ===== COLUNA 1: ATRIBUTOS + ARVORE DE HABILIDADES ===== -->
-                        <div class="cb-col cb-col-left">
-                            <section class="cb-panel">
-                                <h3 class="cb-box-title">ATRIBUTOS</h3>
-                                <div class="cb-attr-list" id="cbAttrList">
-                                    <!-- Injetado via JS -->
-                                </div>
-                            </section>
-
-                            <section class="cb-panel">
-                                <h3 class="cb-box-title">ÁRVORE DE HABILIDADES</h3>
-                                <div class="cb-skill-list" id="cbSkillList">
-                                    <!-- Injetado via JS -->
-                                </div>
-                            </section>
+                    <div class="cx-layout">
+                        <!-- COLUNA FIXA: atributos, habilidades e resistências -->
+                        <div class="cx-left">
+                            <section class="cb-panel"><h3 class="cb-box-title">ATRIBUTOS</h3><div class="cb-attr-list" id="cbAttrList"></div></section>
+                            <section class="cb-panel"><h3 class="cb-box-title">HABILIDADES</h3><div class="cb-skill-list" id="cbSkillList"></div></section>
+                            <section class="cb-panel"><h3 class="cb-box-title">RESISTÊNCIAS</h3><div class="cx-res" id="cbResList"></div></section>
+                            <div class="cx-round"><button type="button" id="cbBtnNovaRodada">Nova rodada</button><button type="button" id="cbBtnResetVitais">Resetar vitais</button></div>
                         </div>
 
-                        <!-- ===== COLUNA 2: DIFICULDADE + ARMAS + HUD + CONSOLE ===== -->
-                        <div class="cb-col cb-col-mid">
-
-                            <section class="cb-panel cb-panel-flush cb-console-panel" id="cbConsolePanel">
-                            <div class="cb-console">
-                                <div class="cb-console-head">
-                                    <span class="cb-console-title">Rolagem de Dados</span>
-                                    <span class="cb-console-rule"></span>
-                                    <div class="cb-console-head-actions">
-                                        <button type="button" class="cb-btn-combat" id="cbBtnNovaRodada">Nova Rodada</button>
-                                        <button type="button" class="cb-btn-combat cb-btn-danger" id="cbBtnResetVitais">Resetar Vitais</button>
-                                    </div>
-                                </div>
-
-                                <!-- TIPO DE DADO -->
-                                <div class="cb-console-sec">
-                                    <div class="cb-console-label">Tipo de dado</div>
-                                    <div class="cb-chips" id="cbDiceChips">
-                                        <button type="button" class="cb-chip" data-dice="d4">D4<span class="cb-chip-count"></span></button>
-                                        <button type="button" class="cb-chip" data-dice="d20">D20<span class="cb-chip-count"></span></button>
-                                        <button type="button" class="cb-chip" data-dice="d6">D6<span class="cb-chip-count"></span></button>
-                                    </div>
-                                </div>
-
-                                <!-- PALCO: termos em espera + resultado + desenho do dado -->
-                                <div class="cb-stage cb-stage-dice">
-                                    <div class="cb-dice-pool-head">
-                                        <div class="cb-console-label">Modificadores em espera</div>
-                                        <button type="button" class="dice-clear" id="cbDicePoolClear">Limpar</button>
-                                    </div>
-                                    <div class="cb-dice-pool" id="cbDicePool"></div>
-
-                                    <div class="dice-stage" id="diceResult" data-state="idle" aria-live="polite">
-                                        <div class="stage-kind" id="diceKind">Escolha um dado</div>
-                                        <div class="dice-total" id="diceTotal">—</div>
-                                        <div class="dice-chips" id="diceChips"></div>
-                                        <div class="dice-details" id="diceDetails"></div>
-                                    </div>
-
-                                    <button type="button" class="cb-die" id="cbDieFace" data-sides="20" data-state="" aria-label="Rolar o dado selecionado">
-                                        <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-                                            <!-- Símbolo tradicional do D20 (icosaedro) - vazio, apenas contorno -->
-                                            <polygon id="cbDiePoly" points="50,8 88,29 88,71 50,92 12,71 12,29" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-                                            <polyline id="cbDieInner" points="" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
-                                        </svg>
-                                        <span class="cb-die-inner">
-                                            <span class="cb-die-face" id="cbDieNum">D20</span>
-                                            <span class="cb-die-tag" id="cbDieTag">d20</span>
-                                        </span>
-                                    </button>
-                                </div>
-
-                                <!-- TESTE DE ATRIBUTO -->
-                                <div class="cb-console-sec">
-                                    <div class="cb-console-label">Teste de atributo</div>
-                                    <div class="cb-attr-test">
-                                        <div class="cb-attr-row">
-                                            <select id="diceAttrSelect"><option value="">-- escolher atributo --</option></select>
-                                            <button type="button" class="cb-mini-btn" id="diceAttrAdd">+ Atributo</button>
-                                        </div>
-                                        <select id="diceModeSelect" class="cb-mode-select" aria-label="Modo do teste">
-                                            <option value="normal">Normal</option>
-                                            <option value="vantagem">Vantagem</option>
-                                            <option value="desvantagem">Desvantagem</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <!-- PONTOS DE HABILIDADE (so aparece se o personagem tiver) -->
-                                <div class="cb-console-sec" id="cbSkillSec" hidden>
-                                    <div class="cb-console-label">Pontos de habilidade</div>
-                                    <div class="cb-attr-row">
-                                        <select id="diceSkillSelect"><option value="">-- escolher habilidade --</option></select>
-                                        <button type="button" class="cb-mini-btn" id="diceSkillAdd">+ Habilidade</button>
-                                    </div>
-                                </div>
-
-                                <!-- MODIFICADORES E DADOS EXTRAS -->
-                                <div class="cb-console-sec">
-                                    <div class="cb-console-label">Modificadores e dados extras</div>
-                                    <div class="cb-extra-row">
-                                        <button type="button" class="cb-mini-btn" data-mod="1">+1</button>
-                                        <button type="button" class="cb-mini-btn" data-mod="2">+2</button>
-                                        <button type="button" class="cb-mini-btn" data-mod="3">+3</button>
-                                        <button type="button" class="cb-mini-btn" data-mod="5">+5</button>
-                                        <button type="button" class="cb-mini-btn" data-mod="-1">−1</button>
-                                        <button type="button" class="cb-mini-btn" data-mod="-2">−2</button>
-                                    </div>
-                                                                    </div>
-
-                                <!-- HISTORICO -->
-                                <div class="cb-console-sec">
-                                    <div class="cb-history-head"><div class="cb-console-label">Histórico</div><button type="button" class="dice-clear" id="clearHistoryBtn">Limpar</button></div>
-                                    <div class="cb-history" id="diceHistory"><p class="hint">Nenhuma rolagem ainda.</p></div>
-                                </div>
+                        <!-- ROLAGEM DE DADOS -->
+                        <section class="cx-dice" id="cxDice" aria-label="Rolagem de dados">
+                            <div class="cx-result" id="diceResult" data-state="idle" aria-live="polite">
+                                <div class="cx-kind" id="diceKind">Escolha um dado</div>
+                                <div class="cx-total" id="diceTotal">—</div>
+                                <div class="cx-formula" id="diceChips"></div>
+                                <div class="cx-break" id="diceDetails">Clique em um dado para rolar</div>
+                                <div class="cx-frame"><div class="cx-stage"><div class="cx-die" id="cxDie" data-sides="20"><div class="cx-die-art"></div><span class="cx-die-num" id="cxDieNum">20</span></div></div></div>
                             </div>
-                            </section>
-                        </div>
-
-                        <!-- ===== COLUNA 3: ARSENAL (RODA MAGIAS/ACESSÓRIOS) + DETALHE DO ITEM ===== -->
-                        <div class="cb-col cb-col-right">
-                            <div class="cb-arsenal-split">
-
-                                <!-- ===== RODA + BARRA FIXA ===== -->
-                                <section class="cb-panel cb-arsenal-panel">
-                                    <div class="cb-slots-head">
-                                        <span class="cb-slots-title">Arsenal de Combate</span>
-                                        <button type="button" class="cb-slots-close" id="cbSlotsToggle" aria-label="Alternar arsenal">✕</button>
-                                    </div>
-
-                                    <div class="cb-wheel-zone" id="cbWheelZone" data-view="magias">
-                                        <!-- RODA DE MAGIAS -->
-                                        <div class="cb-wheel cb-wheel--magic is-on" id="cbWheelMagic">
-                                            <svg class="cb-wheel-svg" id="cbWheelSvgMagic" viewBox="0 0 100 100" aria-hidden="true"></svg>
-                                            <div class="cb-wheel-nodes" id="cbWheelNodesMagic"></div>
-                                            <div class="cb-wheel-slots" id="cbWheelSlotsMagic"></div>
-                                            <button type="button" class="cb-wheel-core" id="cbWheelCoreMagic" aria-label="Mostrar acessórios" title="Acessórios">
-                                                <img src="assets/logos/heptagrama.png" alt="Acessórios">
-                                            </button>
-                                        </div>
-                                        <!-- RODA DE ACESSÓRIOS -->
-                                        <div class="cb-wheel cb-wheel--acc" id="cbWheelAcc">
-                                            <svg class="cb-wheel-svg" id="cbWheelSvgAcc" viewBox="0 0 100 100" aria-hidden="true"></svg>
-                                            <div class="cb-wheel-nodes" id="cbWheelNodesAcc"></div>
-                                            <div class="cb-wheel-slots" id="cbWheelSlotsAcc"></div>
-                                            <button type="button" class="cb-wheel-core" id="cbWheelCoreAcc" aria-label="Voltar para magias" title="Magias">
-                                                <img src="assets/logos/heptagrama.png" alt="Magias">
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    <!-- BARRA FIXA: consumiveis / armas / arremessaveis -->
-                                    <div class="cb-ar-bar" id="cbArBar"></div>
-                                </section>
-
-                                <!-- ===== DETALHE DO ITEM SELECIONADO ===== -->
-                                <section class="cb-panel cb-panel-flush">
-                                    <div class="cb-hud cb-hud--item">
-                                        <div class="cb-hud-head">
-                                            <span class="cb-hud-label" id="cbHudName">SELECIONE UM ITEM</span>
-                                            <div class="cb-hud-tabs">
-                                                <button type="button" class="cb-hud-tab active" data-hud-tab="traits">ATRIBUTOS</button>
-                                                <button type="button" class="cb-hud-tab" data-hud-tab="info">INFO</button>
-                                            </div>
-                                        </div>
-
-                                        <div class="cb-hud-art-big" id="cbHudArtBig">
-                                            <span class="cb-hud-art-ph">IMAGEM DO ITEM<br>SELECIONADO</span>
-                                        </div>
-
-                                        <div id="cbHudBody">
-                                            <!-- Injetado via JS por renderInfoBox() -->
-                                        </div>
-                                    </div>
-                                </section>
-
+                            <div class="cx-tray" id="cxTray"></div>
+                            <div class="cx-sec">
+                                <div class="cx-lab">Teste de atributo</div>
+                                <div class="cx-row"><select id="diceAttrSelect"><option value="">-- escolher atributo --</option></select><button type="button" id="diceAttrAdd">+ Atributo</button></div>
+                                <select id="diceModeSelect" aria-label="Modo do teste"><option value="normal">Normal</option><option value="vantagem">Vantagem</option><option value="desvantagem">Desvantagem</option></select>
                             </div>
-                        </div>
+                            <div class="cx-sec" id="cbSkillSec" hidden>
+                                <div class="cx-lab">Pontos de habilidade</div>
+                                <div class="cx-row"><select id="diceSkillSelect"><option value="">-- escolher habilidade --</option></select><button type="button" id="diceSkillAdd">+ Habilidade</button></div>
+                            </div>
+                            <div class="cx-sec">
+                                <div class="cx-lab">Modificadores e dados extras <button type="button" class="cx-clear" id="cbDicePoolClear">Limpar</button></div>
+                                <div class="cx-pool" id="cbDicePool"></div>
+                                <div class="cx-mods"><button type="button" data-mod="1">+1</button><button type="button" data-mod="2">+2</button><button type="button" data-mod="3">+3</button><button type="button" data-mod="5">+5</button><button type="button" data-mod="-1">−1</button><button type="button" data-mod="-2">−2</button></div>
+                            </div>
+                            <details class="cx-hist"><summary>Histórico</summary><div id="diceHistory" class="cb-history"><p class="hint">Nenhuma rolagem ainda.</p></div><button type="button" class="cx-clear" id="clearHistoryBtn">Limpar histórico</button></details>
+                        </section>
+
+                        <!-- ARSENAL -->
+                        <section class="cx-arsenal" id="cxArsenal" aria-label="Arsenal de combate">
+                            <div class="cx-ars-main">
+                                <div class="cx-ars-left">
+                                    <div class="cx-ring" id="cxRing"></div>
+                                    <div class="cx-bar" id="cxBar"></div>
+                                </div>
+                                <aside class="cx-detail" id="cxDetail"></aside>
+                            </div>
+                        </section>
                     </div>
-
                 </div>
             </section>
 
@@ -7011,7 +6740,7 @@ function updateOrganizationDetails(organization) {
             // Armas do Arsenal que usam os atributos da classe
             const grupos = attrs.map(attr => {
                 const lista = Object.keys(ID_ITEMS)
-                    .filter(n => ID_ITEMS[n][2] === attr && n !== 'Grimório Marcado')
+                    .filter(n => ID_ITEMS[n][2] === attr && n !== 'Grimório/Tomo Marcado')
                     .map(n => `<span class="cs-witem">${idEsc(n)} <b>· ${idEsc(ID_ITEMS[n][1])}</b></span>`);
                 return `<div class="cs-wgroup"><span class="cs-wattr">${idEsc(attr)}</span>${lista.length ? `<div class="cs-wlist">${lista.join('')}</div>` : '<span class="cs-wempty">Nenhuma arma do Arsenal usa este atributo.</span>'}</div>`;
             }).join('');
@@ -8232,35 +7961,54 @@ function updateOrganizationDetails(organization) {
             while (history.children.length > 40) history.lastElementChild.remove();
         }
 
-        // dice: [{ value, dropped }]; flag: 'crit' | 'fumble' | ''
+        // ----- Dados: desenhos (SVG) e animação de rolagem (estilo Roll20) -----
+        function cxDieSvg(sides, v, n) {
+            const P = { r: ['#ff6a6a', '#8a0f1a', '#ffc1c1'], p: ['#ff80cc', '#9b1d78', '#ffd0ec'], i: ['#fbf3dc', '#cdbf94', '#8a7c50'], big: ['#9a92c4', '#2a2547', '#dcd7f2'] }[v] || ['#999', '#333', '#ddd'];
+            const gid = 'cxg' + sides + v, defs = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient></defs>`;
+            const txt = (x, y, s, fs) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" fill="#fff" font-family="serif" font-weight="700">${s}</text>`;
+            let body = '';
+            if (sides === 20) body = `<polygon points="50,5 91,28 91,72 50,95 9,72 9,28" fill="url(#${gid})" stroke="${P[2]}" stroke-width="2" stroke-linejoin="round"/><polygon points="50,24 78,70 22,70" fill="rgba(255,255,255,.12)" stroke="${P[2]}" stroke-width="1.4" stroke-linejoin="round"/><path d="M50 24L50 5M50 24L9 28M50 24L91 28M78 70L91 28M78 70L91 72M78 70L50 95M22 70L9 28M22 70L9 72M22 70L50 95" stroke="${P[2]}" stroke-width="1.1" fill="none" opacity=".8"/>${n ? txt(50, 61, '20', 18) : ''}`;
+            else if (sides === 6) body = `<polygon points="50,10 90,31 50,52 10,31" fill="${P[0]}" stroke="${P[2]}" stroke-width="2" stroke-linejoin="round"/><polygon points="10,31 50,52 50,92 10,71" fill="${P[1]}" stroke="${P[2]}" stroke-width="2" stroke-linejoin="round"/><polygon points="50,52 90,31 90,71 50,92" fill="${P[1]}" fill-opacity=".72" stroke="${P[2]}" stroke-width="2" stroke-linejoin="round"/>${v === 'i' ? '<g fill="#222"><circle cx="50" cy="31" r="4.5"/><circle cx="24" cy="48" r="3.6"/><circle cx="36" cy="69" r="3.6"/><circle cx="62" cy="64" r="3.6"/><circle cx="70" cy="56" r="3.6"/><circle cx="78" cy="48" r="3.6"/></g>' : ''}`;
+            else body = `<polygon points="50,8 92,84 8,84" fill="url(#${gid})" stroke="${P[2]}" stroke-width="2" stroke-linejoin="round"/><path d="M50 8L50 66M8 84L50 66M92 84L50 66" stroke="${P[2]}" stroke-width="1.3" fill="none" opacity=".8"/>${n ? txt(50, 52, '4', 17) + txt(27, 80, '1', 11) + txt(73, 80, '2', 11) : ''}`;
+            return `<svg class="cx-svg" viewBox="0 0 100 100" aria-hidden="true">${defs}${body}</svg>`;
+        }
+        let cxTick = null, cxTimer = null;
+        function cxAnimate(sides, face, done) {
+            const die = document.getElementById('cxDie'), num = document.getElementById('cxDieNum');
+            clearInterval(cxTick); clearTimeout(cxTimer);
+            if (!die || !num) { done(); return; }
+            die.dataset.sides = sides;
+            die.querySelector('.cx-die-art').innerHTML = cxDieSvg(sides, sides === 6 ? 'i' : 'big', false);
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { num.textContent = face; done(); return; }
+            const pick = () => [-720, -360, 360, 720][Math.floor(Math.random() * 4)] + 'deg';
+            die.style.setProperty('--rx', pick()); die.style.setProperty('--ry', pick()); die.style.setProperty('--rz', pick());
+            die.classList.remove('landed', 'rolling'); void die.offsetWidth; die.classList.add('rolling');
+            cxTick = setInterval(() => { num.textContent = 1 + Math.floor(Math.random() * sides); }, 70);
+            cxTimer = setTimeout(() => {
+                clearInterval(cxTick);
+                die.classList.remove('rolling'); void die.offsetWidth; die.classList.add('landed');
+                num.textContent = face; done();
+            }, 850);
+        }
+
+        // dice: [{ value, dropped }]; flag: 'crit' | 'fumble' | 'ok' | ''; sides: lados do dado exibido
         function showDiceResult(total, details, opts = {}) {
             const stage = document.getElementById('diceResult');
-            const totEl = document.getElementById('diceTotal');
-            const detEl = document.getElementById('diceDetails');
+            const totEl = document.getElementById('diceTotal'), detEl = document.getElementById('diceDetails'), kindEl = document.getElementById('diceKind'), fEl = document.getElementById('diceChips');
             if (!stage || !totEl || !detEl) return;
-            const flag = opts.flag || '';
-            stage.dataset.state = flag || 'rolled';
-            document.getElementById('diceKind').textContent =
-                flag === 'crit' ? 'Sucesso crítico' : flag === 'fumble' ? 'Falha crítica' : flag === 'ok' ? 'Sucesso' : (opts.title || 'Resultado');
-            totEl.textContent = total;
-            totEl.classList.remove('pop');
-            void totEl.offsetWidth;
-            totEl.classList.add('pop');
-            detEl.textContent = details;
-            const chips = document.getElementById('diceChips');
-            chips.replaceChildren();
-            (opts.dice || []).forEach(d => {
-                const c = document.createElement('span');
-                c.className = 'chip' + (d.dropped ? ' dropped' : '');
-                c.textContent = d.value;
-                chips.appendChild(c);
+            const flag = opts.flag || '', sides = [4, 6, 20].includes(opts.sides) ? opts.sides : 20;
+            const dice = opts.dice || [], kept = dice.filter(d => !d.dropped), dropped = dice.filter(d => d.dropped);
+            const face = opts.face != null ? opts.face : (kept[0] ? kept[0].value : total);
+            const kind = flag === 'crit' ? 'Sucesso Crítico' : flag === 'fumble' ? 'Falha Crítica' : flag === 'ok' ? 'Sucesso' : (opts.title || 'Resultado');
+            let formula = kept.map(d => d.value).join(' + ');
+            if (opts.mod) formula += (formula ? ' ' : '') + (opts.mod > 0 ? '+ ' : '− ') + Math.abs(opts.mod);
+            if (dropped.length) formula += `  (descartado: ${dropped.map(d => d.value).join(', ')})`;
+            stage.dataset.state = 'rolling'; kindEl.textContent = 'Rolando…'; totEl.textContent = '…'; fEl.textContent = ''; detEl.textContent = '';
+            cxAnimate(sides, face, () => {
+                stage.dataset.state = flag || 'rolled';
+                kindEl.textContent = kind; totEl.textContent = total; fEl.textContent = formula; detEl.textContent = details;
+                totEl.classList.remove('pop'); void totEl.offsetWidth; totEl.classList.add('pop');
             });
-            if (opts.mod) {
-                const c = document.createElement('span');
-                c.className = 'chip mod';
-                c.textContent = (opts.mod > 0 ? '+' : '') + opts.mod;
-                chips.appendChild(c);
-            }
         }
 
         // Poliedros de cada dado (viewBox 0 0 100 100)
@@ -8310,201 +8058,81 @@ function updateOrganizationDetails(organization) {
             if (current) sel.value = current;
         }
 
+        const cxQty = { 4: 1, 6: 1, 20: 1 };
         function setupDice() {
-            const fmtMod = m => (m > 0 ? '+' + m : m < 0 ? String(m) : '');
-
-            // Desenha o poliedro do dado em foco
-            const renderDie = () => {
-                const btn = document.getElementById('cbDieFace');
-                const poly = document.getElementById('cbDiePoly');
-                const inner = document.getElementById('cbDieInner');
-                const num = document.getElementById('cbDieNum');
-                const tag = document.getElementById('cbDieTag');
-                if (!btn || !poly || !num) return;
-                btn.dataset.sides = cbDiceFocus;
-                poly.setAttribute('points', CB_DICE_POLY[cbDiceFocus] || CB_DICE_POLY[20]);
-                if (inner) inner.setAttribute('points', CB_DICE_INNER[cbDiceFocus] || '');
-                num.textContent = 'D' + cbDiceFocus;
-                if (tag) tag.textContent = 'd' + cbDiceFocus;
-                btn.setAttribute('aria-label', `Rolar d${cbDiceFocus}`);
+            const fmt = m => (m < 0 ? '−' : '+') + Math.abs(m);
+            const tray = document.getElementById('cxTray');
+            if (!tray) return;
+            const TILE = { 4: ['p', 'D4'], 20: ['r', 'D20'], 6: ['i', 'D6'] };
+            const renderTray = () => {
+                tray.innerHTML = [4, 20, 6].map(s => `<div class="cx-tile ${s === cbDiceFocus ? 'on' : ''}" role="button" tabindex="0" data-sides="${s}" aria-label="Rolar ${TILE[s][1]}"><span class="qty">${cxQty[s]}</span>${cxDieSvg(s, TILE[s][0], true)}<span class="stp"><button type="button" data-q="-1" aria-label="Menos um ${TILE[s][1]}">−</button><button type="button" data-q="1" aria-label="Mais um ${TILE[s][1]}">+</button></span></div>`).join('');
             };
-
-            // Chips: marca o foco e mostra quantas copias estao na soma
-            const renderChips = () => {
-                document.querySelectorAll('#combate .cb-chip[data-dice]').forEach(c => {
-                    const s = parseInt(c.dataset.dice.replace('d', ''), 10);
-                    const n = cbDiceStack.filter(x => x === s).length;
-                    c.classList.toggle('on', s === cbDiceFocus);
-                    c.classList.toggle('has-count', n > 0);
-                    const cnt = c.querySelector('.cb-chip-count');
-                    if (cnt) cnt.textContent = n > 0 ? '\u00d7' + n : '';
-                });
-            };
-
-            // Lista de modificadores/atributos/habilidades aguardando a rolagem
             const renderPool = () => {
                 const pool = document.getElementById('cbDicePool');
-                if (!pool) return;
                 pool.replaceChildren();
-                if (!cbDicePool.length) {
-                    const h = document.createElement('div');
-                    h.className = 'cb-pool-empty';
-                    h.textContent = 'Sem modificadores \u2014 clique no dado para rolar';
-                    pool.appendChild(h);
-                    return;
-                }
-                cbDicePool.forEach((t, i) => {
-                    const el = document.createElement('div');
-                    el.className = 'cb-pool-item' + (t.applied ? ' applied' : '');
-                    const txt = document.createElement('span');
-                    txt.textContent = t.label;
-                    const x = document.createElement('button');
-                    x.type = 'button';
-                    x.className = 'cb-pool-x';
-                    x.textContent = '\u00d7';
-                    x.setAttribute('aria-label', 'Remover ' + t.label);
+                if (!cbDicePool.length) { const h = document.createElement('span'); h.className = 'cx-pool-empty'; h.textContent = 'Nenhum modificador'; pool.appendChild(h); return; }
+                cbDicePool.forEach((m, i) => {
+                    const el = document.createElement('span'); el.className = 'cx-pool-item' + (m.applied ? ' applied' : '');
+                    const txt = document.createElement('span'); txt.textContent = `${m.label} ${fmt(m.value)}`;
+                    const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Remover ' + m.label);
                     x.addEventListener('click', () => { cbDicePool.splice(i, 1); renderPool(); });
-                    el.append(txt, x);
-                    pool.appendChild(el);
+                    el.append(txt, x); pool.appendChild(el);
                 });
             };
-
-            // Rola o dado em foco + todos os adicionados + modificadores
-            const rollAll = () => {
-                const focus = cbDiceFocus;
-                const mode = cbDiceMode;
-                let rolls = [], total = 0, modSum = 0, primary = 0;
-                const parts = [];
-
-                if (focus === 20 && mode !== 'normal') {
-                    const r1 = rollDice(1, 20, 0).rolls[0];
-                    const r2 = rollDice(1, 20, 0).rolls[0];
-                    primary = mode === 'vantagem' ? Math.max(r1, r2) : Math.min(r1, r2);
-                    rolls = [{ value: r1, dropped: r1 !== primary }, { value: r2, dropped: r1 === primary }];
-                    if (r1 === r2) rolls[1].dropped = true;
-                    total += primary;
-                    parts.push(`d20 ${mode} = ${primary}`);
+            const rollSides = sides => {
+                cbDiceFocus = sides;
+                const qty = cxQty[sides], mode = cbDiceMode, dice = [], parts = [];
+                let total = 0, flag = '';
+                if (sides === 20 && qty === 1 && mode !== 'normal') {
+                    const r1 = rollDice(1, 20, 0).rolls[0], r2 = rollDice(1, 20, 0).rolls[0];
+                    const keep = mode === 'vantagem' ? Math.max(r1, r2) : Math.min(r1, r2);
+                    dice.push({ value: r1, dropped: r1 !== keep }, { value: r2, dropped: r1 === keep });
+                    if (r1 === r2) dice[1].dropped = true;
+                    total += keep; parts.push(`D20 ${mode} = ${keep} (${r1}, ${r2})`);
                 } else {
-                    primary = rollDice(1, focus, 0).rolls[0];
-                    rolls = [{ value: primary }];
-                    total += primary;
-                    parts.push(`d${focus} = ${primary}`);
+                    const r = rollDice(qty, sides, 0).rolls;
+                    r.forEach(v => dice.push({ value: v }));
+                    total += r.reduce((a, b) => a + b, 0);
+                    parts.push(`${qty > 1 ? qty : ''}D${sides} = ${r.join(' + ')}`);
                 }
-
-                cbDiceStack.forEach(sides => {
-                    const r = rollDice(1, sides, 0).rolls[0];
-                    rolls.push({ value: r });
-                    total += r;
-                    parts.push(`d${sides} = ${r}`);
-                });
-
-                cbDicePool.forEach(t => {
-                    t.applied = true;
-                    total += t.value;
-                    modSum += t.value;
-                    parts.push(`${t.label} ${fmtMod(t.value)}`);
-                });
-
-                const flag = (focus === 20 && cbDiceStack.length === 0 && mode === 'normal')
-                    ? (primary === 20 ? 'crit' : primary === 1 ? 'fumble' : primary >= 10 ? 'ok' : '')
-                    : '';
-                const details = parts.join(' + ');
-
-                // Animacao de rolagem
-                const die = document.getElementById('cbDieFace');
-                if (die) { die.classList.remove('rolling'); void die.offsetWidth; die.classList.add('rolling'); }
-
-                setTimeout(() => {
-                    showDiceResult(total, details, { dice: rolls, mod: modSum, flag, title: 'Resultado' });
-                    addDiceHistory('ROLAGEM', total, details, flag);
-                    const face = document.getElementById('cbDieNum');
-                    if (face) face.textContent = primary;
-                    if (die) die.dataset.state = flag || 'rolled';
-                    renderPool();
-                    renderChips();
-                }, 240);
-                setTimeout(() => { if (die) die.classList.remove('rolling'); }, 480);
+                let modSum = 0;
+                cbDicePool.forEach(m => { m.applied = true; modSum += m.value; parts.push(`+ ${m.label} ${fmt(m.value)}`); });
+                total += modSum;
+                const natural = dice.filter(d => !d.dropped)[0].value;
+                if (sides === 20 && qty === 1 && mode === 'normal') flag = natural === 20 ? 'crit' : natural === 1 ? 'fumble' : natural >= 10 ? 'ok' : '';
+                else if (sides === 20 && qty === 1) flag = natural === 20 ? 'crit' : natural === 1 ? 'fumble' : '';
+                const details = '| ' + parts.join(' | ') + ' |';
+                showDiceResult(total, details, { dice, mod: modSum, flag, sides, face: natural });
+                addDiceHistory(`D${sides}${qty > 1 ? ' ×' + qty : ''}`, total, parts.join(' '), flag);
+                renderTray(); renderPool();
             };
-
-            // 1o clique: seleciona o dado | 2o+ clique: adiciona a soma
-            document.querySelectorAll('#combate .cb-chip[data-dice]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const sides = parseInt(btn.dataset.dice.replace('d', ''), 10) || 20;
-                    if (sides === cbDiceFocus) {
-                        cbDiceStack.push(sides);
-                    } else {
-                        cbDiceFocus = sides;
-                        const die = document.getElementById('cbDieFace');
-                        if (die) die.dataset.state = '';
-                        const face = document.getElementById('cbDieNum');
-                        if (face) face.textContent = 'D' + sides;
-                        renderDie();
-                    }
-                    renderChips();
-                });
+            tray.addEventListener('click', e => {
+                const q = e.target.closest('[data-q]'), tile = e.target.closest('.cx-tile');
+                if (!tile) return;
+                const sides = +tile.dataset.sides;
+                if (q) { cxQty[sides] = Math.max(1, Math.min(10, cxQty[sides] + (+q.dataset.q))); renderTray(); return; }
+                rollSides(sides);
             });
-
-            // Modo (normal / vantagem / desvantagem)
-            document.getElementById('diceModeSelect')?.addEventListener('change', e => {
-                cbDiceMode = e.target.value;
+            tray.addEventListener('keydown', e => { const tile = e.target.closest('.cx-tile'); if (tile && (e.key === 'Enter' || e.key === ' ') && e.target === tile) { e.preventDefault(); rollSides(+tile.dataset.sides); } });
+            document.getElementById('diceModeSelect').addEventListener('change', e => { cbDiceMode = e.target.value; });
+            document.getElementById('diceAttrAdd').addEventListener('click', async () => {
+                const sel = document.getElementById('diceAttrSelect');
+                if (!sel.value) { await window.absconditusNotice('Selecione um atributo antes de adicionar.', 'Dados incompletos'); return; }
+                const val = state.attributes[sel.value] !== undefined ? state.attributes[sel.value] : 1;
+                cbDicePool.push({ kind: 'attr', label: sel.options[sel.selectedIndex].text.split(' (')[0], value: val }); renderPool();
             });
-
-            // Teste de atributo -> vira termo em espera
-            document.getElementById('diceAttrAdd')?.addEventListener('click', async () => {
-                const select = document.getElementById('diceAttrSelect');
-                if (!select || !select.value) {
-                    await window.absconditusNotice('Selecione um atributo antes de adicionar.', 'Dados incompletos');
-                    return;
-                }
-                const attrVal = state.attributes[select.value] !== undefined ? state.attributes[select.value] : 1;
-                const attrName = select.options[select.selectedIndex].text.split(' (')[0];
-                cbDicePool.push({ kind: 'attr', label: attrName, value: attrVal });
-                renderPool();
+            document.getElementById('diceSkillAdd').addEventListener('click', async () => {
+                const sel = document.getElementById('diceSkillSelect');
+                if (!sel.value) { await window.absconditusNotice('Selecione uma habilidade antes de adicionar.', 'Dados incompletos'); return; }
+                cbDicePool.push({ kind: 'skill', label: sel.options[sel.selectedIndex].text.split(' (')[0], value: Number(state.specializations[sel.value]) || 1 }); renderPool();
             });
-
-            // Pontos de habilidade -> viram termo em espera
-            document.getElementById('diceSkillAdd')?.addEventListener('click', async () => {
-                const select = document.getElementById('diceSkillSelect');
-                if (!select || !select.value) {
-                    await window.absconditusNotice('Selecione uma habilidade antes de adicionar.', 'Dados incompletos');
-                    return;
-                }
-                const val = Number(state.specializations[select.value]) || 1;
-                const name = select.options[select.selectedIndex].text.split(' (')[0];
-                cbDicePool.push({ kind: 'skill', label: name, value: val });
-                renderPool();
-            });
-
-            // Modificadores numericos
-            document.querySelectorAll('#combate [data-mod]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const v = Number(btn.dataset.mod) || 0;
-                    cbDicePool.push({ kind: 'mod', label: 'Modificador', value: v });
-                    renderPool();
-                });
-            });
-
-            // Clica na animacao do dado para rolar
-            document.getElementById('cbDieFace')?.addEventListener('click', rollAll);
-
-            // Limpar: zera os dados adicionados e os modificadores em espera
-            document.getElementById('cbDicePoolClear')?.addEventListener('click', () => {
-                cbDiceStack = [];
-                cbDicePool = [];
-                renderPool();
-                renderChips();
-            });
-
-            document.getElementById('clearHistoryBtn')?.addEventListener('click', () => {
-                const h = document.getElementById('diceHistory');
-                if (h) h.innerHTML = '<p class="hint">Nenhuma rolagem ainda.</p>';
-            });
-
-            renderDie();
-            renderChips();
-            renderPool();
-            updateDiceAttrSelect();
-            updateDiceSkillSelect();
+            document.querySelectorAll('#combate [data-mod]').forEach(b => b.addEventListener('click', () => { cbDicePool.push({ kind: 'mod', label: 'Modificador', value: Number(b.dataset.mod) || 0 }); renderPool(); }));
+            document.getElementById('cbDicePoolClear').addEventListener('click', () => { cbDicePool = []; renderPool(); });
+            document.getElementById('clearHistoryBtn').addEventListener('click', () => { document.getElementById('diceHistory').innerHTML = '<p class="hint">Nenhuma rolagem ainda.</p>'; });
+            const art = document.querySelector('#cxDie .cx-die-art');
+            if (art) art.innerHTML = cxDieSvg(20, 'big', false);
+            renderTray(); renderPool(); updateDiceAttrSelect(); updateDiceSkillSelect();
+            window.cxClearPool = () => { cbDicePool = []; renderPool(); };
         }
 
         // =============================================
@@ -8523,9 +8151,9 @@ function updateOrganizationDetails(organization) {
             'Rapieira': ['Arma branca', '2D6', 'Destreza', 'Sangramento no crítico 20; crítico 19-20 se o alvo estiver desprevenido'],
             'Machado 1 mão': ['Arma branca', '2D6+1', 'Força', 'Sangramento no crítico 20'],
             'Machado 2 mãos': ['Arma branca', '3D6', 'Força', 'Duas mãos; −2 Agilidade na iniciativa'],
-            'Faca': ['Arremessável', '1D6', 'Destreza', 'Sangramento no crítico 20'],
+            'Faca': ['Arma branca', '1D6', 'Destreza', 'Sangramento no crítico 20'],
             'Adaga': ['Arma branca', '1D6+1', 'Destreza', 'Sangramento no crítico 20'],
-            'Estrelas ninja': ['Arremessável', '1D6', 'Destreza', 'Arremesso usa Precisão'],
+            'Estrelas ninja': ['Arma branca', '1D6', 'Destreza', 'Arremesso usa Precisão'],
             'Arco & Flecha': ['Arma branca', '2D6', 'Precisão', 'Longo alcance'],
             'Bastão curto': ['Arma branca', '1D6+1', 'Força', 'Contundente; Atordoamento se dano > Força do alvo'],
             'Bastão longo': ['Arma branca', '2D6', 'Força', 'Contundente; Atordoamento'],
@@ -8534,22 +8162,22 @@ function updateOrganizationDetails(organization) {
             'SMG': ['Arma de fogo', '2D6+1', 'Precisão', '3 balas para rolar com Vantagem 1x/turno'],
             'Rifle de assalto': ['Arma de fogo', '3D6+2', 'Precisão', 'Médio/longo alcance'],
             'Rifle de precisão': ['Arma de fogo', '4D6+3', 'Precisão', 'Mirar (1 ação) dá +2 Precisão no disparo'],
-            'Grimório': ['Item Superno', '+2 Superno em conjuração/ocultismo | +1 slot de magia', 'Superno', 'Não reduz custo de SAN. Concede +1 slot de magia enquanto equipado.'],
-            'Grimório Marcado': ['Item Superno', '+2 Superno | +1 slot de magia', 'Superno', 'Roubado: em magia Rank B+, role 1D6 — em 1, um Coletor/entidade rastreadora sente a localização'],
-            'Varinha': ['Item Superno', '+1D6 em efeito de magia (3x/cena) | +1 slot de magia', 'Superno', 'Aplicado antes de vantagem/desvantagem elemental'],
-            'Cajado': ['Item Superno', '+3 Superno ao conjurar (4x/cena) | +1 slot de magia', 'Superno', 'Não altera o custo de SAN'],
-            'Amuleto de Quartzo': ['Item Superno', '+5 SAN máximo', 'Superno', 'Não recupera SAN por si só'],
+            'Grimório/Tomo': ['Item Superno', '+2 Superno', 'Superno', 'Em conjuração/ocultismo feitos através dele; não reduz custo de SAN'],
+            'Grimório/Tomo Marcado': ['Item Superno', '+2 Superno', 'Superno', 'Roubado: em magia Rank B+, role 1D6 — em 1, um Coletor/entidade rastreadora sente a localização'],
+            'Varinha': ['Item Superno', '+1D6 em uma magia/cena', 'Superno', 'Aplicado antes de vantagem/desvantagem elemental'],
+            'Cajado': ['Item Superno', '+3 Superno em cura/proteção (1 magia/cena)', 'Superno', 'Não altera o custo de SAN'],
+            'Amuleto': ['Item Superno', '+5 SAN máximo', 'Superno', 'Não recupera SAN por si só']
         };
         const ID_ORG = {
             'Credo do Caçador': { nome: 'Credo do Caçador', gear: ['Machado 1 mão', 'Pistola'] },
-            'Centro de Observação': { nome: 'Centro de Observação', gear: ['Pistola', 'Adaga'] },
-            'Pax Vobiscum': { nome: 'Pax Vobiscum', gear: ['Grimório', 'Amuleto de Quartzo'] },
+            'Centro de Observação': { nome: 'Centro de Observação', gear: ['Pistola', 'Faca'] },
+            'Pax Vobiscum': { nome: 'Pax Vobiscum', gear: ['Grimório/Tomo', 'Amuleto'] },
             'Filhos da Terra': { nome: 'Filhos da Terra', gear: ['Varinha', 'Cajado'] },
-            'Ordem do Abismo': { nome: 'Ordem do Abismo', gear: ['Grimório', 'Adaga'] },
+            'Ordem do Abismo': { nome: 'Ordem do Abismo', gear: ['Grimório/Tomo', 'Adaga'] },
             'A Divisão': { nome: 'A Divisão', gear: ['Rifle de assalto', 'Pistola'] },
             'Clã Akamatsu': { nome: 'Clã Akamatsu 赤松氏', gear: ['Katana', 'Arco & Flecha'] },
             'Kurotsuki': {
-                nome: 'Kurotsuki 黒月', alias: 'Lua Negra', gear: ['Katana', 'Grimório Marcado'],
+                nome: 'Kurotsuki 黒月', alias: 'Lua Negra', gear: ['Katana', 'Grimório/Tomo Marcado'], gear: ['Katana', 'Grimório/Tomo Marcado'],
                 desc: 'Pequena organização japonesa especializada em roubo, contrabando e comércio ilegal de objetos Superno. Atua no mercado clandestino de antiguidades, armas históricas e relíquias mágicas.',
                 regra: 'O Grimório inicial é roubado e marcado: concede +2 Superno, mas em magia Rank B ou superior através dele role 1D6 — em 1, um Coletor da Kurotsuki ou entidade rastreadora sente a localização do Grimório (gancho investigativo).'
             }
@@ -9247,35 +8875,14 @@ function renderIdentity() {
         }
 
         function grRenderSlots() {
-            const rk = grRankIdx(), baseLimit = Math.max(0, rk + 1), known = grKnown().map(grSpell).filter(Boolean), R = ID_RANK_INFO[state.personal.ranking], v = state.vitals || {};
-            // Bônus de +1 slot de magia por acessório/item superno equipado (acumulativo)
-                const bonusSlots = (() => {
-                    const e = acE ? acE() : { equipados: [] };
-                    // Nomes dos itens que concedem +1 slot de magia
-                    const slotBonusNames = ['Grimório', 'Grimório Marcado', 'Varinha', 'Cajado', 'Tomo', 'Notas de Seo'];
-                    let count = 0;
-                    // Acessórios equipados nos 5 slots (verifica por nome do item)
-                    e.equipados.forEach(id => {
-                        if (id) {
-                            const it = acItem ? acItem(id) : null;
-                            if (it && slotBonusNames.includes(it.nome)) count++;
-                        }
-                    });
-                    // Itens Superno equipados nas armas (armaPrincipal/armaSecundaria via organização)
-                    const inv = state.inventory || {};
-                    if (inv.armaPrincipal && slotBonusNames.includes(inv.armaPrincipal)) count++;
-                    if (inv.armaSecundaria && slotBonusNames.includes(inv.armaSecundaria)) count++;
-                    return count;
-                })();
-            const limit = baseLimit + bonusSlots;
+            const rk = grRankIdx(), limit = Math.max(0, rk + 1), known = grKnown().map(grSpell).filter(Boolean), R = ID_RANK_INFO[state.personal.ranking], v = state.vitals || {};
             let slots = '';
             for (let i = 0; i < 6; i++) {
                 if (known[i]) { const s = known[i], m = GR_EL[s[2]], rkC = rankVar(s[1]), rkT = rankText(s[1]); slots += `<button type="button" class="slot full ${s[0] === grSel ? 'on' : ''}" data-gr-sp="${idEsc(s[0])}" data-gr-pin style="--el:${m[1]};--rk:${rkC};--rkText:${rkT}" title="${idEsc(s[0])}"><i>${m[0]}</i><b>${s[1]}</b><span>${idEsc(s[0])}</span></button>`; }
                 else if (i < limit) slots += `<div class="slot empty"><i>＋</i><span>Livre</span></div>`;
                 else slots += `<div class="slot lock" style="--rk:${rankVar(GR_ORDER[i])}"><i>🔒</i><span>Rank ${GR_ORDER[i]}</span></div>`;
             }
-            const limitTxt = bonusSlots > 0 ? `${limit} (+${bonusSlots})` : limit;
-            document.getElementById('grSlots').innerHTML = `<div class="slots-h"><strong>Magias equipadas</strong><span>Slots <b>${known.length}/${limitTxt}</b></span><span>Rank <b>${state.personal.ranking || '—'}</b></span><span>Custo <b>${R ? R.custo + ' SAN' : '—'}</b></span><span>SAN <b>${v.sanAtual || 0}/${v.sanMax || 0}</b></span></div><div class="slots">${slots}</div>`;
+            document.getElementById('grSlots').innerHTML = `<div class="slots-h"><strong>Magias equipadas</strong><span>Slots <b>${known.length}/${limit}</b></span><span>Rank <b>${state.personal.ranking || '—'}</b></span><span>Custo <b>${R ? R.custo + ' SAN' : '—'}</b></span><span>SAN <b>${v.sanAtual || 0}/${v.sanMax || 0}</b></span></div><div class="slots">${slots}</div>`;
         }
 
         function renderGrimoire() {
@@ -9446,20 +9053,21 @@ function renderIdentity() {
          ['A', 'Rifle de precisão', 'sniper', '4D6+3', 'Precisão', 'Longo', 'Sangramento no crítico 20|Requer 1 ação para mirar (+2 Precisão no disparo)']
         ].forEach(([rk, nome, icon, dano, atr, alc, rg]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'armas-fogo', cls: 'Arma de fogo', dano, atr, t3: ['Alcance', alc], regras: rg.split('|'), info: [EQ_FORM, 'No crítico 20, armas de fogo aplicam 1D4 de Sangramento por turno até o alvo ser curado (máximo 2D4).'], req: 'Atributo: Precisão · Dados + Atributo + Habilidade' }));
         // arremessáveis: rank, nome, ícone, classe, porte/raio, dano, atributo, efeitos
-        // Faca e Estrelas ninja são exclusivamente Arremessáveis (não são mais armas brancas).
-        [['E', 'Faca', 'knife', 'Arremessável', '20 m', '1D6', 'Destreza', 'Sangramento no crítico 20'],
-         ['E', 'Estrelas ninja', 'shuriken', 'Arremessável', '15 m', '1D6', 'Destreza', 'Arremesso usa Precisão']].forEach(([rk, nome, icon, cls, porte, dano, atr, rg]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'arremessaveis', cls, dano, atr, t3: ['Alcance', porte], regras: rg.split('|'), info: [EQ_FORM, EQ_BLEED], req: 'Atributo: ' + atr + ' · Dados + Atributo + Habilidade' }));
+        // Arremessáveis leves (Faca, Estrelas ninja) usam o mesmo formato das armas brancas.
+        [['E', 'Faca', 'knife', 'Arma branca · arremessável', 'Leve', '1D6', 'Destreza', 'Sangramento no crítico 20|Arremessável'],
+         ['E', 'Estrelas ninja', 'shuriken', 'Arma branca · arremessável', 'Leve', '1D6', 'Destreza', 'Sangramento no crítico 20|Arremesso usa Precisão']
+        ].forEach(([rk, nome, icon, cls, porte, dano, atr, rg]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'arremessaveis', cls, dano, atr, t3: ['Porte', porte], regras: rg.split('|'), info: [EQ_FORM, EQ_BLEED], req: 'Atributo: ' + atr + ' · Dados + Atributo + Habilidade' }));
         // granadas: rank, nome, ícone, raio, dano, efeitos
         [['B', 'Granada de Fragmentação', 'nade', '4 m', '3D6', 'Dano a todos na área|Aliados fazem teste de Agilidade CD 14 para sofrer meio dano'],
          ['C', 'Granada de Luz', 'flash', '5 m', '—', 'Sem dano|Alvos na área fazem teste de Percepção CD 13|Falha: cegueira por 1 turno e −2 Precisão por 2 turnos'],
          ['C', 'Granada de Fumaça', 'smoke', '6 m', '—', 'Sem dano|Cobertura pesada por 3 turnos|Quem atacar através da área tem Desvantagem|Quem entrar faz teste de Percepção CD 12']
         ].forEach(([rk, nome, icon, raio, dano, ef]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'arremessaveis', cls: 'Granada · equipamento de área', dano, atr: '—', t3: ['Raio', raio], rows: [['Raio', raio], ...(dano !== '—' ? [['Dano', dano]] : []), ...ef.split('|').map(x => ['Efeito', x])], info: ['Estas granadas são equipamentos de área e não usam o custo de SAN.'], req: 'Não usa custo de SAN' }));
         // itens superno: rank, nome, ícone, efeito passivo, regra de uso
-        [['D', 'Grimório', 'tome', '+2 Superno em testes de conjuração/ocultismo realizados através dele | +1 Superno geral | +1 slot de magia', 'Não reduz custo de SAN. Concede +1 slot de magia enquanto equipado.'],
-         ['D', 'Grimório Marcado', 'tome2', '+2 Superno, como o Grimório comum | +1 Superno geral | +1 slot de magia', 'Roubado e marcado (Kurotsuki): ao usar magia de Rank B ou superior através dele, role 1D6. Em 1, um Coletor ou entidade rastreadora sente a localização do Grimório'],
-         ['B', 'Varinha', 'wand', '+1D6 no efeito de uma magia (3x por cena) | +1 Superno geral | +1 slot de magia', 'O D6 adicional é aplicado antes de vantagem/desvantagem elemental. Concede +1 slot de magia enquanto equipado.'],
-         ['B', 'Cajado', 'staff', '+3 Superno ao conjurar uma magia (4x por cena) | +1 Superno geral | +1 slot de magia', 'Não altera o custo de SAN. Concede +1 slot de magia enquanto equipado.'] ,
-        ].forEach(([rk, nome, icon, pas, uso]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'itens-superno', cls: 'Item Superno', dano: '—', atr: 'Superno', t3: ['Eixo de uso', 'Superno e SAN'], rows: [['Passivo', pas], ['Regra de uso', uso]], info: ['Itens Superno usam Superno e SAN como eixo de uso.', 'Bônus de itens não mudam o atributo Superno permanente, salvo o bônus explicitamente indicado pelo item; eles afetam a resolução da magia conforme sua descrição.', 'Concede +1 slot de magia enquanto equipado.'], req: 'Itens Superno · eixo: Superno e SAN' }));
+        [['D', 'Grimório/Tomo', 'tome', '+2 Superno em testes de conjuração/ocultismo feitos através dele', 'Não reduz custo de SAN'],
+         ['D', 'Grimório/Tomo Marcado', 'tome2', '+2 Superno, como o Grimório/Tomo comum', 'Roubado e marcado (Kurotsuki): ao usar magia de Rank B ou superior através dele, role 1D6. Em 1, um Coletor ou entidade rastreadora sente a localização do Grimório'],
+         ['B', 'Varinha', 'wand', '+1D6 no efeito de uma magia por cena', 'O D6 adicional é aplicado antes de vantagem/desvantagem elemental'],
+         ['B', 'Cajado', 'staff', '+3 Superno para uma magia de cura/proteção por cena', 'Não altera o custo de SAN'],
+        ].forEach(([rk, nome, icon, pas, uso]) => EQ_ITEMS.push({ nome, icon, rk, cat: 'itens-superno', cls: 'Item Superno', dano: '—', atr: 'Superno', t3: ['Eixo de uso', 'Superno e SAN'], rows: [['Passivo', pas], ['Regra de uso', uso]], info: ['Itens Superno usam Superno e SAN como eixo de uso.', 'Bônus de itens não mudam o atributo Superno permanente, salvo o bônus explicitamente indicado pelo item; eles afetam a resolução da magia conforme sua descrição.'], req: 'Itens Superno · eixo: Superno e SAN' }));
         EQ_ITEMS.push(
             { nome: 'Erva do Véu', icon: 'herb', rk: 'C', cat: 'consumiveis', cls: 'Consumível · Erva de SAN', dano: '—', atr: '—', consume: 'erva', t3: ['Uso', 'Recupera +20 SAN'], rows: [['Uso', 'Recupera +20 SAN'], ['Limite', 'Máximo igual à SAN total da ficha'], ['Tolerância', 'Após 2 Ervas do Véu na mesma cena, cada erva adicional recupera apenas +5 SAN'], ['Uso contínuo', 'Em 3 cenas consecutivas com erva, a próxima recupera apenas +5 SAN. Uma cena completa sem erva restaura a tolerância'], ['Risco', 'Falha crítica (1 no D20) com tolerância ativa: role na Tabela de Corrupção Leve']], info: ['Nome temático: Erva do Véu.', 'A erva não substitui o sono como método natural de recuperação.'], req: 'Cada organização entrega 2 Ervas do Véu' },
             { nome: 'Kit Médico', icon: 'medkit', rk: 'D', cat: 'consumiveis', cls: 'Consumível · Cura', dano: '—', atr: '—', consume: 'kit', t3: ['Uso', 'Recupera +20 HP'], rows: [['Uso', 'Recupera +20 HP'], ['Requisito', 'Exige Habilidade de Medicina para uso'], ['Sangramento', 'Kit Médico + Medicina CD 10 encerra o sangramento']], info: ['Cada organização entrega 2 Kits Médicos ao personagem.'], req: 'Exige Habilidade Medicina' });
@@ -9502,7 +9110,7 @@ function renderIdentity() {
         }
 
         function eqSay(msg, bad) { eqMsg = { msg, bad: !!bad }; }
-        function eqCommit() { try { saveState(); } catch (e) { /* armazenamento cheio */ } if (typeof refreshMirrors === 'function') refreshMirrors(); eqRender(); if (typeof renderGrimoire === 'function') renderGrimoire(); }
+        function eqCommit() { try { saveState(); } catch (e) { /* armazenamento cheio */ } if (typeof refreshMirrors === 'function') refreshMirrors(); eqRender(); }
 
         function eqToggle(it) {
             const inv = state.inventory;
@@ -9600,7 +9208,7 @@ function renderIdentity() {
 
             document.getElementById('eqTop').innerHTML = `<button type="button" class="hud-l1" data-eq-step="-1" aria-label="Categoria anterior">L1</button>
                 <div class="hud-nav"><span class="on">Arsenal</span><span>Armas <b>${slots.filter(Boolean).length}/2</b></span><span>Kits <b>${ar.kits}</b></span><span class="${tol ? 'warn' : ''}">Ervas <b>${ar.ervas}${tol ? ' ⚠' : ''}</b></span><span>${org ? idEsc(ID_ORG[org].nome) : 'Sem organização'}</span></div>
-                <div class="hud-ops"><button type="button" data-eq-act="grant" title="Preenche as 2 armas, 2 Kits e 2 Ervas da sua Organização">⇩ Receber da Org.</button><button type="button" data-eq-act="mode" class="${ar.mestre ? 'on' : ''}" title="Libera itens fora da regra de criação">Modo ${ar.mestre ? 'Mestre' : 'Criação'}</button></div>
+                <div class="hud-ops"><button type="button" data-eq-act="grant" title="Preenche as 2 armas, 2 Kits e 2 Ervas da sua Organização">⇩ Receber da Org.</button><button type="button" data-eq-act="scene" title="Controla a tolerância da Erva do Véu">Encerrar cena</button><button type="button" data-eq-act="mode" class="${ar.mestre ? 'on' : ''}" title="Libera itens fora da regra de criação">Modo ${ar.mestre ? 'Mestre' : 'Criação'}</button></div>
                 <button type="button" class="hud-r1" data-eq-step="1" aria-label="Próxima categoria">R1</button>`;
 
             document.getElementById('eqCats').innerHTML = EQ_CATS.map(([k, label], i) => {
@@ -9700,22 +9308,14 @@ function renderIdentity() {
         }
 
         // =============================================
-        // ✨ ACESSÓRIOS — 1 Colar, 2 Anéis, 1 Amuleto, 1 Tomo (5 slots totais)
+        // ✨ ACESSÓRIOS — 2 Anéis, 1 Amuleto e 2 slots extras (concedidos pelo Mestre)
         // =============================================
         const AC_STD = [
-            { id: 'Colar', nome: 'Colar', tipo: 'colar', icon: '📿', rk: 'E', units: 1, efeito: 'Colar de acesso.', regra: 'Slot de colar.' },
             { id: 'Anel', nome: 'Anel', tipo: 'anel', icon: '💍', rk: 'B', units: 2, efeito: '1 vez por cena, permite repetir a rolagem de efeito de uma magia, mantendo o segundo resultado.', regra: 'Custo de SAN é pago apenas uma vez.' },
-            { id: 'Amuleto', nome: 'Amuleto', tipo: 'amuleto', icon: '🔮', rk: 'E', units: 1, efeito: '+5 SAN máximo.', regra: 'Não recupera SAN por si só.' },
-            { id: 'Tomo', nome: 'Tomo', tipo: 'tomo', icon: '📖', rk: 'D', units: 1, efeito: '+1 Superno em testes de conjuração realizados com o tomo. Concede +1 slot de magia.', regra: 'Não reduz custo de SAN. Concede +1 slot de magia enquanto equipado.' },
-            // Acessórios catalogados (Arsenal)
-            { id: 'anel-trevo', nome: 'Anel Trevo de Três Folhas', tipo: 'anel', icon: '🍀', rk: 'B', units: 2, efeito: '3 vezes por cena, permite repetir a rolagem de efeito de uma magia, mantendo o segundo resultado.', regra: 'O custo de SAN da magia é pago apenas uma vez.' },
-            { id: 'anel-ambicao', nome: 'Anel da Ambição', tipo: 'anel', icon: '💍', rk: 'C', units: 1, efeito: 'Ao causar dano a um inimigo, no próximo turno recebe +2 Superno e +1D4 de dano.', regra: 'Custa 15 SAN por utilização; 2 vezes por cena.' },
-            { id: 'tomo-notas-seo', nome: 'Notas de Seo', tipo: 'tomo', icon: '📖', rk: 'D', units: 1, efeito: '+1 Superno em testes de conjuração realizados com o tomo. Se a magia for de cura, cura +2D6.', regra: 'Não reduz custo de SAN. Concede +1 slot de magia enquanto equipado.' },
-            { id: 'amuleto-quartzo', nome: 'Amuleto de Quartzo', tipo: 'amuleto', icon: '🔮', rk: 'E', units: 1, efeito: '+20 SAN máximo.', regra: 'Não recupera SAN por si só.' },
-            { id: 'anel-fogo', nome: 'Anel de Fogo', tipo: 'anel', icon: '🔥', rk: 'S', units: 1, efeito: 'Amplifica magia de fogo: +4D6 em dano e multiplica por 2 o alcance, o tamanho e o raio da técnica. Também permite criar teletransportes através de símbolos.', regra: 'Para ativar o teletransporte, precisa de fonte externa de calor: fogo mágico, isqueiro, fósforo, fogueira ou tocha.' },
+            { id: 'Amuleto', nome: 'Amuleto', tipo: 'amuleto', icon: '📿', rk: 'E', units: 1, efeito: '+5 SAN máximo.', regra: 'Não recupera SAN por si só.' }
         ];
-        // índice do slot: 0 Colar · 1 Anel I · 2 Anel II · 3 Amuleto · 4 Tomo (a = ângulo no pentágono)
-        const AC_SLOTS = [{ k: 'colar', n: 'Colar', a: 198 }, { k: 'anel', n: 'Anel I', a: 126 }, { k: 'anel', n: 'Anel II', a: 54 }, { k: 'amuleto', n: 'Amuleto', a: -90 }, { k: 'tomo', n: 'Tomo', a: -18 }];
+        // índice do slot: 0 Anel I · 1 Anel II · 2 Amuleto · 3 Extra I · 4 Extra II (a = ângulo no pentágono)
+        const AC_SLOTS = [{ k: 'anel', n: 'Anel I', a: 198 }, { k: 'anel', n: 'Anel II', a: 126 }, { k: 'amuleto', n: 'Amuleto', a: -90 }, { k: 'extra', n: 'Extra I', a: 54 }, { k: 'extra', n: 'Extra II', a: -18 }];
         const AC_RING = [2, 4, 3, 1, 0];
         const AC_NODES = ['◉', 'Ω', '☾', '△', '☀'];
         let acSel = 'Anel', acSlot = -1, acMsg = null;
@@ -9821,7 +9421,7 @@ function renderIdentity() {
 
             const it = acItem(acSel), used = it ? acUsed(it.id) : 0;
             document.getElementById('acInfo').innerHTML = it ? `<h3>${it.icon} ${idEsc(it.nome)}</h3><p>${idEsc(it.efeito)}</p>${it.regra ? `<p>${idEsc(it.regra)}</p>` : ''}
-                <div class="meta">${it.tipo === 'outro' ? 'Slot extra' : it.tipo === 'anel' ? 'Slot de anel' : it.tipo === 'colar' ? 'Slot de colar' : it.tipo === 'amuleto' ? 'Slot de amuleto' : 'Slot de tomo'} · equipado ${used}/${it.units}${it.custom ? ' · acessório da campanha' : ' · item Superno'}</div>
+                <div class="meta">${it.tipo === 'outro' ? 'Slot extra' : it.tipo === 'anel' ? 'Slot de anel' : 'Slot de amuleto'} · equipado ${used}/${it.units}${it.custom ? ' · acessório da campanha' : ' · item Superno'}</div>
                 ${it.custom ? `<button type="button" class="del" data-ac-del="${idEsc(it.id)}">Excluir acessório</button>` : ''}` : '<p>Selecione um acessório.</p>';
 
             const msg = document.getElementById('acMsg');
@@ -9852,125 +9452,6 @@ function renderIdentity() {
             root.addEventListener('dblclick', ev => { const item = ev.target.closest('[data-ac-item]'); if (item) { acSel = item.dataset.acItem; acEquip(); } });
             document.querySelector('.tab-btn[data-tab="acessorios"]')?.addEventListener('click', () => setTimeout(acRender, 0));
             acCommit();
-        }
-
-        // =============================================
-        // ✨ SUBABAS DE EQUIPAMENTOS (ARSENAL | ACESSÓRIOS | INVENTÁRIO)
-        // =============================================
-        let eqSubcatsInitialized = false;
-        function setupEqSubcats() {
-            if (eqSubcatsInitialized) return;
-            eqSubcatsInitialized = true;
-            const root = document.getElementById('equipamento');
-            if (!root) return;
-            
-            const subcats = root.querySelectorAll('.eq-subcat');
-            const eqHud = document.getElementById('eqHud');
-            const acPanel = document.getElementById('acessorios');
-            const invPanel = document.querySelector('.inv-wrap');
-            
-            subcats.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    subcats.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    
-                    const sub = btn.dataset.eqSubcat;
-                    
-                    if (sub === 'arsenal') {
-                        if (eqHud) eqHud.style.display = 'flex';
-                        if (acPanel) acPanel.style.display = 'none';
-                        if (invPanel) invPanel.style.display = 'none';
-                        eqRender();
-                    } else if (sub === 'acessorios') {
-                        if (eqHud) eqHud.style.display = 'none';
-                        if (acPanel) acPanel.style.display = 'grid';
-                        if (invPanel) invPanel.style.display = 'none';
-                        if (typeof acRender === 'function') acRender();
-                    } else if (sub === 'inventario') {
-                        if (eqHud) eqHud.style.display = 'none';
-                        if (acPanel) acPanel.style.display = 'none';
-                        if (invPanel) invPanel.style.display = 'flex';
-                        renderInventario();
-                    }
-                });
-            });
-        }
-
-        function renderInventario() {
-            const grid = document.getElementById('invGrid');
-            if (!grid) return;
-            
-            const inv = state.inventory || {};
-            const ar = state.arsenal || {};
-            const acc = state.acessorios || { equipados: [], lista: [] };
-            
-            const items = [];
-            
-            if (inv.armaPrincipal) items.push({ nome: inv.armaPrincipal, tipo: 'arma', icone: '⚔️' });
-            if (inv.armaSecundaria) items.push({ nome: inv.armaSecundaria, tipo: 'arma', icone: '⚔️' });
-            if (inv.granada1) items.push({ nome: inv.granada1, tipo: 'arremessavel', icone: '💣' });
-            if (inv.granada2) items.push({ nome: inv.granada2, tipo: 'arremessavel', icone: '💣' });
-            if (ar.kits > 0) items.push({ nome: 'Kit Médico', tipo: 'consumivel', icone: '🏥', qtd: ar.kits });
-            if (ar.ervas > 0) items.push({ nome: 'Erva do Véu', tipo: 'consumivel', icone: '🌿', qtd: ar.ervas });
-            if (acc.equipados) {
-                acc.equipados.forEach(id => {
-                    if (id) {
-                        const it = acc.lista.find(i => i.id === id);
-                        if (it) items.push({ nome: it.nome, tipo: 'acessorio', icone: it.icon || '💍', tipoItem: it.tipo });
-                    }
-                });
-            }
-            
-            grid.innerHTML = '';
-            
-            if (items.length === 0) {
-                grid.innerHTML = '<div class="inv-empty">Nenhum item equipado</div>';
-                return;
-            }
-            
-            items.forEach((item, idx) => {
-                const el = document.createElement('div');
-                el.className = 'inv-item';
-                el.innerHTML = '<span class="inv-item-icon">' + item.icone + '</span><span class="inv-item-nome">' + item.nome + '</span>' + (item.qtd ? '<span class="inv-item-qtd">×' + item.qtd + '</span>' : '');
-                el.dataset.idx = idx;
-                
-                el.addEventListener('click', () => {
-                    grid.querySelectorAll('.inv-item').forEach(i => i.classList.remove('selected'));
-                    el.classList.add('selected');
-                    
-                    const content = document.getElementById('invDetailContent');
-                    const empty = document.querySelector('.inv-detail-empty');
-                    if (content && empty) {
-                        empty.style.display = 'none';
-                        content.style.display = 'block';
-                        document.getElementById('invItemIcon').textContent = item.icone;
-                        document.getElementById('invItemNome').textContent = item.nome;
-                        document.getElementById('invItemRank').textContent = item.tipo.toUpperCase();
-                        document.getElementById('invItemEfeito').textContent = item.tipoItem ? 'Tipo: ' + item.tipoItem : 'Categoria: ' + item.tipo;
-                        document.getElementById('invItemMeta').innerHTML = item.qtd ? '<div>Quantidade: ' + item.qtd + '</div>' : '';
-                    }
-                });
-                
-                grid.appendChild(el);
-            });
-            
-            if (items.length > 0) {
-                const first = grid.querySelector('.inv-item');
-                if (first) {
-                    first.classList.add('selected');
-                    const content = document.getElementById('invDetailContent');
-                    const empty = document.querySelector('.inv-detail-empty');
-                    if (content && empty) {
-                        empty.style.display = 'none';
-                        content.style.display = 'block';
-                        document.getElementById('invItemIcon').textContent = items[0].icone;
-                        document.getElementById('invItemNome').textContent = items[0].nome;
-                        document.getElementById('invItemRank').textContent = items[0].tipo.toUpperCase();
-                        document.getElementById('invItemEfeito').textContent = items[0].tipoItem ? 'Tipo: ' + items[0].tipoItem : 'Categoria: ' + items[0].tipo;
-                        document.getElementById('invItemMeta').innerHTML = items[0].qtd ? '<div>Quantidade: ' + items[0].qtd + '</div>' : '';
-                    }
-                }
-            }
         }
 
         // =============================================
@@ -10166,7 +9647,6 @@ function renderIdentity() {
             setupGrimorioUI();
             setupEquipamento();
             setupAcessorios();
-            setupEqSubcats();
             setupCombate();
             renderCombate();
             setupCardFlip();
@@ -10179,705 +9659,212 @@ function renderIdentity() {
         // =============================================
         let cbSelecionado = { tipo: null, nome: null }; // 'arma' | 'magia'
 
+        // =============================================
+        // ✨ COMBATE — coluna fixa, arsenal em roda (magias ⇄ acessórios) e painel de detalhe
+        // =============================================
+        let cxView = 'magias', cxSel = null, cxTab = 'attr', cxNote = null;
+        const CX_SYM = (k, x, y) => {
+            const g = `fill="none" stroke="#cfcfcf" stroke-width="1"`;
+            const tri = up => `<polygon points="${up ? `${x},${y - 5} ${x + 5},${y + 4} ${x - 5},${y + 4}` : `${x},${y + 5} ${x + 5},${y - 4} ${x - 5},${y - 4}`}" ${g}/>`;
+            return `<circle cx="${x}" cy="${y}" r="8" fill="#101010" stroke="#9a9a9a" stroke-width=".8"/>` +
+                ({ fogo: tri(true), agua: tri(false), ar: tri(true) + `<line x1="${x - 4}" y1="${y + 1}" x2="${x + 4}" y2="${y + 1}" ${g}/>`, terra: tri(false) + `<line x1="${x - 4}" y1="${y - 1}" x2="${x + 4}" y2="${y - 1}" ${g}/>`, merc: `<text x="${x}" y="${y + 3.4}" text-anchor="middle" font-size="10" fill="#cfcfcf">☿</text>` })[k];
+        };
+        function cxPentagram() {
+            const star = [0, 2, 4, 1, 3].map(k => acPt(-90 + 72 * k, 40).join(',')).join(' ');
+            const sy = [['agua', 0], ['fogo', 1], ['ar', 2], ['merc', 3], ['terra', 4]].map(([k, i]) => { const p = acPt(-90 + 72 * i + 36, 24, 0); return CX_SYM(k, p[0], p[1]); }).join('');
+            return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#121010" stroke="#bdbdbd" stroke-width="1.4"/><circle cx="50" cy="50" r="44" fill="none" stroke="#6b6b6b" stroke-width=".6"/><polygon points="${star}" fill="rgba(255,255,255,.03)" stroke="#d4d4d4" stroke-width="1.1" stroke-linejoin="round"/>${sy}</svg>`;
+        }
+        const cxSpells = () => { const known = (state.elemental && state.elemental.aprendidas) || []; return known; };
+
+        function cxRenderRing() {
+            const ring = document.getElementById('cxRing');
+            if (!ring) return;
+            if (cxView === 'magias') {
+                const known = cxSpells(), rk = grRankIdx(), limit = Math.max(0, rk + 1), R = 37, ang = [-90, -30, 30, 90, 150, 210];
+                const filled = ang.map((_, i) => !!(known[i] && grSpell(known[i])));
+                const arcs = ang.map((a, i) => { const j = (i + 1) % 6; if (!filled[i] || !filled[j]) return ''; const p = acPt(a, R), q = acPt(j === 0 ? 270 : ang[j], R); return `<path class="arc" d="M${p[0]} ${p[1]} A${R} ${R} 0 0 1 ${q[0]} ${q[1]}"/>`; }).join('');
+                const hexes = ang.map((a, i) => {
+                    const p = acPt(a, R), s = known[i] && grSpell(known[i]);
+                    if (s) { const m = GR_EL[s[2]]; return `<button type="button" class="cx-hex ${cxSel && cxSel.type === 'spell' && cxSel.id === s[0] ? 'sel' : ''}" data-cx-spell="${idEsc(s[0])}" style="left:${p[0]}%;top:${p[1]}%" title="${idEsc(s[0])}"><span class="in"><i>${m[0]}</i></span></button>`; }
+                    if (i < limit) return `<div class="cx-hex empty" style="left:${p[0]}%;top:${p[1]}%" title="Slot livre — aprenda uma magia no Grimório"><span class="in">◇</span></div>`;
+                    return `<div class="cx-hex lock" style="left:${p[0]}%;top:${p[1]}%" title="Libera no Rank ${GR_ORDER[i]}"><span class="in">🔒<span>${GR_ORDER[i]}</span></span></div>`;
+                }).join('');
+                ring.innerHTML = `<svg class="cx-lines" viewBox="0 0 100 100" aria-hidden="true"><circle class="base" cx="50" cy="50" r="${R}"/>${arcs}</svg>${hexes}<button type="button" class="cx-core" data-cx-toggle title="Alternar para os acessórios" aria-label="Alternar para os acessórios">${cxPentagram()}</button>`;
+            } else {
+                const e = acE(), R = 37;
+                const arcs = AC_RING.map((si, k) => { const sj = AC_RING[(k + 1) % 5]; if (!e.equipados[si] || !e.equipados[sj]) return ''; const a = acPt(AC_SLOTS[si].a, R), b = acPt(AC_SLOTS[sj].a, R); return `<path class="arc" style="stroke:#f2b84b" d="M${a[0]} ${a[1]} A${R} ${R} 0 0 1 ${b[0]} ${b[1]}"/>`; }).join('');
+                const nodes = AC_RING.map((si, k) => { const sj = AC_RING[(k + 1) % 5], a2 = k === 4 ? 270 : AC_SLOTS[sj].a, p = acPt((AC_SLOTS[si].a + a2) / 2, R); return `<span class="cx-node ${e.equipados[si] && e.equipados[sj] ? 'on' : ''}" style="left:${p[0]}%;top:${p[1]}%">${AC_NODES[k]}</span>`; }).join('');
+                const slots = AC_SLOTS.map((s, i) => {
+                    const p = acPt(s.a, R), it = e.equipados[i] ? acItem(e.equipados[i]) : null, open = acOpen(i);
+                    const sel = it && cxSel && cxSel.type === 'acc' && cxSel.id === it.id && cxSel.slot === i;
+                    return `<button type="button" class="cx-dia ${it ? 'full' : ''} ${open ? '' : 'lock'} ${sel ? 'sel' : ''}" ${it ? `data-cx-acc="${idEsc(it.id)}" data-slot="${i}"` : ''} style="left:${p[0]}%;top:${p[1]}%" title="${s.n}${it ? ' — ' + idEsc(it.nome) : open ? ' (livre)' : ' (bloqueado)'}"><span class="fr"><span class="gem">${it ? it.icon : (open ? '◇' : '🔒')}</span></span></button>`;
+                }).join('');
+                ring.innerHTML = `<svg class="cx-lines" viewBox="0 0 100 100" aria-hidden="true">${acMedal()}${arcs}</svg>${nodes}${slots}<button type="button" class="cx-core" data-cx-toggle title="Alternar para as magias" aria-label="Alternar para as magias"></button>`;
+            }
+        }
+
+        function cxRenderBar() {
+            const bar = document.getElementById('cxBar');
+            if (!bar) return;
+            const ar = eqAr(), inv = state.inventory;
+            const sel = (type, id) => (cxSel && cxSel.type === type && cxSel.id === id ? 'sel' : '');
+            const tile = (name, cap, cnt, type) => {
+                const it = name ? eqByName(name) : null, img = it ? (ar.imagens || {})[it.nome] : '';
+                if (!it) return `<div class="cx-slot empty" title="Slot vazio">${cap ? `<span class="cap">${cap}</span>` : ''}</div>`;
+                return `<button type="button" class="cx-slot ${sel('item', it.nome)}" data-cx-item="${idEsc(it.nome)}" title="${idEsc(it.nome)}">${img ? `<img src="${img}" alt="">` : eqSvg(it.icon)}${cnt != null ? `<span class="cnt">${cnt}</span>` : ''}${cap ? `<span class="cap">${cap}</span>` : ''}</button>`;
+            };
+            bar.innerHTML = `<div class="cx-grp"><em>Consumíveis</em>${tile('Kit Médico', '', ar.kits)}${tile('Erva do Véu', '', ar.ervas)}</div>
+                <div class="cx-grp"><em>&nbsp;</em>${tile(inv.armaPrincipal, 'Arma 1')}</div>
+                <div class="cx-grp"><em>&nbsp;</em>${tile(inv.armaSecundaria, 'Arma 2')}</div>
+                <div class="cx-grp"><em>Arremessáveis</em>${tile(inv.granada1, '')}${tile(inv.granada2, '')}</div>`;
+        }
+
+        function cxInfo() {
+            if (!cxSel) return null;
+            if (cxSel.type === 'item') {
+                const it = eqByName(cxSel.id); if (!it) return null;
+                const img = (eqAr().imagens || {})[it.nome];
+                const m = it.dano.match(/(\d+)D6/), flat = (it.dano.match(/D6\s*\+\s*(\d+)(?!\s*D)/) || [0, 0])[1] | 0, avg = m ? +m[1] * 3.5 + flat : null;
+                const rows = it.rows || [['Dano', it.dano + ' + Atributo + Habilidade'], ['Atributo', it.atr], ...it.regras.map(x => ['Regra', x])];
+                return { title: it.nome, sub: it.cls, rk: it.rk, art: img ? `<img src="${img}" alt="">` : eqSvg(it.icon), rows, req: it.req, info: it.info, pct: avg === null ? null : Math.min(100, Math.round(avg / 17.5 * 100)), avg,
+                    act: it.consume ? ['use', `Usar ×${it.consume === 'kit' ? eqAr().kits : eqAr().ervas}`, (it.consume === 'kit' ? eqAr().kits : eqAr().ervas) < 1] : (m ? ['dmg', '🎲 Rolar dano', false] : null) };
+            }
+            if (cxSel.type === 'spell') {
+                const s = grSpell(cxSel.id); if (!s) return null;
+                const [nome, rk, el, cat, alc, area, f, x, d] = s, m = GR_EL[el], I = ID_RANK_INFO[rk], img = (grE().imagens || {})[nome];
+                return { title: nome, sub: `${el} · ${cat}`, rk, el: m[1], art: img ? `<img src="${img}" alt="">` : `<span class="big">${m[0]}</span>`,
+                    rows: [['Categoria', `${GR_CAT[cat]} ${cat}`], ['Elemento', `${m[0]} ${el}`], ['Rank', `Rank ${rk} · custo ${I.custo} SAN`], ['Alcance', alc], ['Área', area], ...(f !== 'N/A' ? [['Rolagem', `🎲 ${f}`]] : [])],
+                    req: `Conjuração: D20 ≥ 10 · custo ${I.custo} SAN`, info: [x, d], pct: null, act: ['cast', '🎲 Conjurar', false] };
+            }
+            const it = acItem(cxSel.id); if (!it) return null;
+            return { title: it.nome, sub: 'Acessório · ' + (it.tipo === 'outro' ? 'slot extra' : it.tipo), rk: it.rk, art: `<span class="big">${it.icon}</span>`,
+                rows: [['Efeito', it.efeito], ...(it.regra ? [['Regra', it.regra]] : []), ['Slot', AC_SLOTS[cxSel.slot] ? AC_SLOTS[cxSel.slot].n : '—']], req: 'Acessório equipado', info: [it.efeito, it.regra].filter(Boolean), pct: null, act: null };
+        }
+
+        function cxRenderDetail() {
+            const box = document.getElementById('cxDetail');
+            if (!box) return;
+            const d = cxInfo();
+            if (!d) { box.style.removeProperty('--rkc'); box.innerHTML = '<div class="cx-empty">Selecione uma arma, um item,<br>uma magia ou um acessório</div>'; return; }
+            box.style.setProperty('--rkc', d.rk ? rankVar(d.rk) : 'var(--bone-dim)');
+            const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+            box.innerHTML = `<div class="cx-d-head"><div><div class="cx-d-title">${idEsc(d.title)}</div><div class="cx-d-sub">${idEsc(d.sub)}</div></div>${d.rk ? `<span class="cx-d-rk">${d.rk}</span>` : ''}</div>
+                <div class="cx-img" ${d.el ? `style="--el:${d.el}"` : ''}>${d.art}${d.rk ? `<span class="rkb">RANK ${d.rk}</span>` : ''}</div>
+                <div class="cx-tabs"><button type="button" data-cx-tab="attr" class="${cxTab === 'attr' ? 'on' : ''}">ATRIBUTOS</button><button type="button" data-cx-tab="info" class="${cxTab === 'info' ? 'on' : ''}">INFO</button></div>
+                ${cxTab === 'attr' ? `<div class="cx-rows">${d.rows.map((r, i) => `<div><i>${ROM[i] || i + 1}</i><b>${idEsc(r[0])}</b><span>${idEsc(r[1])}</span></div>`).join('')}</div><div class="cx-req">${idEsc(d.req)}</div>`
+                    : `<div class="cx-text">${(d.info || []).map(x => `<p>${idEsc(x)}</p>`).join('')}</div>`}
+                ${d.pct !== null ? `<div class="cx-pot"><div><span>Potência (dano médio ${d.avg % 1 ? d.avg.toFixed(1) : d.avg})</span><span>${d.pct}%</span></div><div class="tr"><i style="width:${d.pct}%"></i></div></div>` : ''}
+                <div class="cx-note ${cxNote && cxNote.bad ? 'bad' : ''}">${cxNote ? idEsc(cxNote.msg) : ''}</div>
+                ${d.act ? `<div class="cx-acts"><button type="button" data-cx-act="${d.act[0]}" ${d.act[2] ? 'disabled' : ''}>${d.act[1]}</button></div>` : ''}`;
+        }
+
+        function cxRenderAll() { cxRenderRing(); cxRenderBar(); cxRenderDetail(); }
+
+        // dano de arma/arremessável: dados + atributo da arma (automático) + habilidades e modificadores da caixa de dados
+        function cxRollDamage(it) {
+            const m = it.dano.match(/(\d+)D6/); if (!m) return;
+            const flat = (it.dano.match(/D6\s*\+\s*(\d+)(?!\s*D)/) || [0, 0])[1] | 0;
+            const attrName = ['Força', 'Destreza', 'Precisão', 'Superno', 'Reflexo'].find(a => it.dano.includes(a)) || it.atr.split(' ')[0];
+            const attr = Number(state.attributes[slug(attrName)]) || 0;
+            const r = rollDice(+m[1], 6, 0).rolls, parts = [`${m[1]}D6 = ${r.join(' + ')}`];
+            let total = r.reduce((a, b) => a + b, 0) + flat;
+            if (flat) parts.push(`+ Fixo +${flat}`);
+            if (attr) { total += attr; parts.push(`+ ${attrName} +${attr}`); }
+            let mod = flat + attr;
+            cbDicePool.filter(x => x.kind !== 'attr').forEach(x => { total += x.value; mod += x.value; x.applied = true; parts.push(`+ ${x.label} ${x.value < 0 ? '−' : '+'}${Math.abs(x.value)}`); });
+            showDiceResult(total, '| ' + parts.join(' | ') + ' |', { dice: r.map(v => ({ value: v })), mod, sides: 6, title: it.nome, face: r[0] });
+            addDiceHistory('Dano: ' + it.nome, total, parts.join(' '));
+            cxNote = { msg: `${it.nome}: ${total} de dano. Efeitos especiais e Sangramento (crítico 20) somam à parte.` };
+        }
+        function cxCast(nome) {
+            const s = grSpell(nome); if (!s) return;
+            const I = ID_RANK_INFO[s[1]], v = state.vitals;
+            if (grRankIdx() < GR_ORDER.indexOf(s[1])) { cxNote = { msg: `Requer Rank ${s[1]}.`, bad: true }; return; }
+            if ((v.sanAtual || 0) < I.custo) { cxNote = { msg: `SAN insuficiente: custo ${I.custo}, atual ${v.sanAtual || 0}.`, bad: true }; return; }
+            v.sanAtual -= I.custo;
+            const d20 = rollDice(1, 20, 0).rolls[0], ok = d20 === 20 || (d20 !== 1 && d20 >= 10), sup = Number(state.attributes.superno) || 0;
+            const parts = [`D20 = ${d20} (≥ 10)`, `− ${I.custo} SAN`], dice = [{ value: d20 }];
+            let total = d20, mod = 0, sides = 20, face = d20;
+            if (ok) {
+                const m = s[6].match(/(\d+)D6/), n = m ? +m[1] : (/resultado/i.test(s[7]) ? parseInt(I.dado, 10) : 0);
+                if (n) { const r = rollDice(n, 6, 0).rolls; total = r.reduce((a, b) => a + b, 0) + sup; mod = sup; parts.push(`${n}D6 = ${r.join(' + ')}`, `+ Superno +${sup}`); dice.length = 0; r.forEach(x => dice.push({ value: x })); sides = 6; face = r[0]; }
+            }
+            const flag = d20 === 20 ? 'crit' : d20 === 1 ? 'fumble' : ok ? 'ok' : '';
+            showDiceResult(total, '| ' + parts.join(' | ') + ' |', { dice, mod, flag, sides, face, title: ok ? nome : 'Falhou' });
+            addDiceHistory('Conjurar: ' + nome, total, parts.join(' '), flag === 'ok' ? '' : flag);
+            cxNote = { msg: ok ? `${nome} conjurada (−${I.custo} SAN).` : `${nome} falhou (−${I.custo} SAN).`, bad: !ok };
+            updateGauges(); saveState();
+        }
+
         function renderCombate() {
-            // Atributos (Heptagrama) na lista do Box1
             const attrList = document.getElementById('cbAttrList');
             if (attrList) {
                 attrList.innerHTML = '';
                 ATTRIBUTES_ORDERED.forEach(name => {
-                    const key = slug(name);
-                    const val = state.attributes[key] !== undefined ? state.attributes[key] : 0;
-                    const item = document.createElement('div');
-                    item.className = 'cb-attr-item';
-                    item.innerHTML = `<span class="cb-attr-label">${name}</span><span class="cb-attr-value">${val}</span>`;
-                    attrList.appendChild(item);
+                    const val = state.attributes[slug(name)] !== undefined ? state.attributes[slug(name)] : 0;
+                    const item = document.createElement('div'); item.className = 'cb-attr-item';
+                    item.innerHTML = `<span class="cb-attr-label">${name}</span><span class="cb-attr-value">${val}</span>`; attrList.appendChild(item);
                 });
             }
-
-            // Habilidades (Árvore) na lista do Box1
             const skillList = document.getElementById('cbSkillList');
             if (skillList) {
                 skillList.innerHTML = '';
                 SPECIALIZATIONS.forEach(name => {
-                    const key = slug(name);
-                    const val = state.specializations[key] !== undefined ? state.specializations[key] : 0;
+                    const val = state.specializations[slug(name)] !== undefined ? state.specializations[slug(name)] : 0;
                     if (val <= 0) return;
-                    // Busca o limite máximo da habilidade na árvore
-                    let max = 5;
-                    Object.values(TREE_DEFS).forEach(tree => {
-                        if (tree[name]) max = tree[name].max;
-                    });
-                    const item = document.createElement('div');
-                    item.className = 'cb-skill-item';
-                    item.innerHTML = `<span class="cb-skill-name">${name}</span><span class="cb-skill-value">${val}/${max}</span>`;
-                    skillList.appendChild(item);
+                    let max = 5; Object.values(TREE_DEFS).forEach(tree => { if (tree[name]) max = tree[name].max; });
+                    const item = document.createElement('div'); item.className = 'cb-skill-item';
+                    item.innerHTML = `<span class="cb-skill-name">${name}</span><span class="cb-skill-value">${val}/${max}</span>`; skillList.appendChild(item);
                 });
+                if (!skillList.children.length) skillList.innerHTML = '<div class="cx-pool-empty">Nenhuma habilidade treinada</div>';
             }
-
-            // Magias como itens clicáveis na grid horizontal (6 slots, como o Grimório)
-            const magicList = document.getElementById('cbMagicList');
-            if (magicList) {
-                magicList.innerHTML = '';
-                const conhecidas = (state.elemental && state.elemental.aprendidas) || [];
-                const rank = state.personal.ranking || 'E';
-                const rankSlots = { E: 1, D: 2, C: 3, B: 4, A: 5, S: 6 };
-                const totalSlots = rankSlots[rank] || 1;
-
-                for (let i = 1; i <= 6; i++) {
-                    const item = document.createElement('div');
-                    item.className = 'cb-magic-item';
-                    const slotMagia = conhecidas[i - 1];
-
-                    if (i > totalSlots) {
-                        // Slot bloqueado por rank
-                        item.classList.add('locked');
-                        item.innerHTML = `
-                            <div class="cb-magic-lock">
-                                <div class="lock-icon">🔒</div>
-                                <div class="lock-text">RANK ${['E','D','C','B','A','S'][i-1]}</div>
-                            </div>
-                        `;
-                    } else if (slotMagia) {
-                        const s = GR_SPELLS.find(sp => sp[0] === slotMagia);
-                        const el = s ? s[2] : '';
-                        const m = GR_EL[el] || ['✦', '#aaa'];
-                        const rkC = s ? rankVar(s[1]) : 'var(--bone-dim)', rkT = s ? rankText(s[1]) : '#fff';
-                        item.dataset.magia = slotMagia;
-                        item.style.setProperty('--rk', rkC);
-                        item.style.setProperty('--rkText', rkT);
-                        item.innerHTML = `
-                            <div class="cb-magic-rank">Rank ${s[1]}</div>
-                            <div class="cb-magic-icon" style="color:${m[1]}">${m[0]}</div>
-                            <div class="cb-magic-nome">${slotMagia}</div>
-                        `;
-                        item.addEventListener('click', () => {
-                            document.querySelectorAll('#combate .cb-magic-item').forEach(it => it.classList.remove('selected'));
-                            item.classList.add('selected');
-                            cbSelecionado = { tipo: 'magia', nome: slotMagia };
-                            renderInfoBox();
-                        });
-                    } else {
-                        // Slot vazio disponível
-                        item.innerHTML = `
-                            <div class="cb-magic-rank">—</div>
-                            <div class="cb-magic-icon" style="color:var(--bone-dim)">✦</div>
-                            <div class="cb-magic-nome" style="color:var(--bone-dim)">—</div>
-                        `;
-                    }
-                    magicList.appendChild(item);
-                }
+            const res = document.getElementById('cbResList');
+            if (res) {
+                res.innerHTML = RESISTANCES.map(name => {
+                    const key = slug(name), v = Math.max(0, Math.min(10, Math.trunc(Number(state.resistances[key]) || 0))), [icon, tint] = RESIST_META[name] || ['◆', '#f2efe8'];
+                    return `<div class="cx-res-row" style="--tint:${tint}"><span aria-hidden="true">${icon}</span><span class="nm">${name}</span><span class="ctl"><button type="button" data-res="${key}" data-d="-1" ${v <= 0 ? 'disabled' : ''} aria-label="Diminuir ${name}">−</button><output>${v}</output><button type="button" data-res="${key}" data-d="1" ${v >= 10 ? 'disabled' : ''} aria-label="Aumentar ${name}">+</button></span></div>`;
+                }).join('');
             }
-
-            // Atualiza vitais
             updateGauges();
-
-            // Atualiza Box2 com seleção atual (se houver)
-            renderInfoBox();
-
-            // Atualiza os slots do Arsenal de Combate
-            renderCombatSlots();
+            updateDiceAttrSelect(); updateDiceSkillSelect();
+            cxRenderAll();
         }
 
-        // =============================================
-        // ✨ COMBATE — HUD de informações do item (Box2)
-        // =============================================
-        let cbHudTab = 'traits'; // 'traits' | 'info'
-
-        function cbHudTraits(list) {
-            if (!list || !list.length) return '';
-            return `<div class="cb-hud-panel cb-hud-panel--traits" data-hud-panel="traits">
-                <div class="cb-hud-panel-head"><span>Traits</span><span>${list.length}</span></div>
-                ${list.map(t => `<div class="cb-hud-trait"><span>${idEsc(t.nome)}</span>${t.valor ? `<span class="cb-hud-trait-val">${idEsc(t.valor)}</span>` : ''}</div>`).join('')}
-            </div>`;
-        }
-
-        function cbHudInfo(rows, notas) {
-            const r = (rows || []).filter(x => x && x[0]);
-            const n = (notas || []).filter(Boolean);
-            if (!r.length && !n.length) return '';
-            return `<div class="cb-hud-panel cb-hud-panel--info" data-hud-panel="info">
-                <div class="cb-hud-panel-head">Ficha técnica</div>
-                ${r.map(x => `<div class="cb-hud-row"><span>${idEsc(x[0])}</span><b>${idEsc(x[1])}</b></div>`).join('')}
-                ${n.map(x => `<div class="cb-hud-row"><span>Nota</span><b>${idEsc(x)}</b></div>`).join('')}
-            </div>`;
-        }
-
-        function cbHudApplyTab() {
-            const box = document.getElementById('cbHudBody');
-            if (!box) return;
-            box.querySelectorAll('[data-hud-panel]').forEach(p => {
-                p.style.display = (p.dataset.hudPanel === cbHudTab) ? '' : 'none';
-            });
-            document.querySelectorAll('#combate [data-hud-tab]').forEach(b => {
-                b.classList.toggle('active', b.dataset.hudTab === cbHudTab);
-            });
-        }
-
-        // Arte grande do item selecionado (painel a direita)
-        function cbHudArt(tipo, nome, id) {
-            const box = document.getElementById('cbHudArtBig');
-            if (!box) return;
-            const ph = '<span class="cb-hud-art-ph">IMAGEM DO ITEM<br>SELECIONADO</span>';
-            if (!tipo || !nome) { box.innerHTML = ph; return; }
-            if (tipo === 'magia') {
-                const s = GR_SPELLS.find(sp => sp[0] === nome);
-                const m = s ? (GR_EL[s[2]] || null) : null;
-                box.innerHTML = m ? `<span class="glyph" style="color:${m[1]}">${m[0]}</span>` : ph;
-                return;
-            }
-            if (tipo === 'acessorio') {
-                const it = (id && acItem(id)) || acItems().find(i => i.nome === nome);
-                box.innerHTML = it ? `<span class="glyph">${it.icon}</span>` : ph;
-                return;
-            }
-            const it = EQ_ITEMS.find(i => i.nome === nome);
-            box.innerHTML = it ? eqSvg(it.icon) : ph;
-        }
-
-        // Nome do item no cabecalho do painel
-        function cbHudTitle(tipo, nome) {
-            const el = document.getElementById('cbHudName');
-            if (!el) return;
-            el.textContent = (!tipo || !nome) ? 'SELECIONE UM ITEM' : String(nome).toUpperCase();
-        }
-
-        // Barra de potencia no rodape do painel
-        function cbHudPotencia(pct, label) {
-            const v = Math.max(0, Math.min(100, Math.round(pct || 0)));
-            return `<div class="cb-hud-power"><div class="cb-hud-power-lab"><span>Potencia</span><span>${idEsc(label || (v + '%'))}</span></div><div class="cb-hud-power-bar"><i style="width:${v}%"></i></div></div>`;
-        }
-
-        function renderInfoBox() {
-            const body = document.getElementById('cbHudBody');
-            if (!body) return;
-
-            cbHudArt(cbSelecionado.tipo, cbSelecionado.nome, cbSelecionado.id);
-            cbHudTitle(cbSelecionado.tipo, cbSelecionado.nome);
-
-            if (!cbSelecionado.tipo || !cbSelecionado.nome) {
-                body.innerHTML = `<div class="cb-hud-vazio">Selecione uma arma, magia, acessório ou consumível<br>para ver os dados de combate</div>`;
-                return;
-            }
-
-            if (cbSelecionado.tipo === 'arma' || cbSelecionado.tipo === 'granada') {
-                const it = EQ_ITEMS.find(i => i.nome === cbSelecionado.nome);
-                if (!it) {
-                    body.innerHTML = `<div class="cb-hud-vazio">Arma não encontrada</div>`;
+        function setupCombate() {
+            const root = document.getElementById('combate');
+            if (!root) return;
+            root.addEventListener('click', e => {
+                const q = s => e.target.closest(s);
+                const res = q('[data-res]'), tog = q('[data-cx-toggle]'), spell = q('[data-cx-spell]'), acc = q('[data-cx-acc]'), item = q('[data-cx-item]'), tab = q('[data-cx-tab]'), act = q('[data-cx-act]');
+                if (res) {
+                    const k = res.dataset.res; state.resistances[k] = Math.max(0, Math.min(10, (Number(state.resistances[k]) || 0) + (+res.dataset.d)));
+                    saveState(); return renderCombate();
+                }
+                if (tog) {
+                    const ring = document.getElementById('cxRing');
+                    ring.classList.add('out');
+                    setTimeout(() => { cxView = cxView === 'magias' ? 'acessorios' : 'magias'; cxSel = null; cxNote = null; cxRenderRing(); cxRenderDetail(); ring.classList.remove('out'); }, 300);
                     return;
                 }
-                const rkC = eqRankVar(it.rk);
-                const dano = it.dano || '—';
-                const dm = dano.match(/(\d+)D6(?:\s*\+\s*(\d+))?/);
-                const qtd = dm ? dm[1] : '1';
-                const flat = dm && dm[2] ? Number(dm[2]) : 0;
-                const attr = (it.atr && it.atr !== '—') ? it.atr : '';
-                const attrVal = attr && state.attributes[slug(attr)] !== undefined ? state.attributes[slug(attr)] : 0;
-                const cls = it.cls || 'Equipamento';
-
-                const traits = (it.regras || []).map(r => ({ nome: r }));
-                const rows = it.rows || [
-                    ['Dano', `${dano} + Atributo + Habilidade`],
-                    ...(attr ? [['Atributo', attr]] : []),
-                    ...(it.t3 ? [[it.t3[0], it.t3[1]]] : [])
-                ];
-
-                body.innerHTML = `
-                    <div class="cb-hud-title">${idEsc(it.nome)} <span class="cb-hud-rank" style="--rk:${rkC}">${it.rk} · ${idEsc(EQ_RANK_LABEL[it.rk] || it.rk)}</span></div>
-                    <div class="cb-hud-sub">${idEsc(cls)}${attr ? ' · ' + idEsc(attr) : ''} · ${idEsc(dano)}</div>
-                        ${cbHudTraits(traits)}
-                    ${cbHudInfo(rows, it.info)}
-                    ${it.req ? `<div class="cb-hud-req">${idEsc(it.req)}</div>` : ''}
-                    <div class="cb-hud-roll">
-                        <div class="cb-hud-dado">${idEsc(qtd)}D6</div>
-                        <div class="cb-hud-mods">Mod: ${attr ? idEsc(attr) + ' (+' + attrVal + ')' : '—'} · Habilidade +0${flat ? ' · +' + flat : ''}</div>
-                            </div>
-                    ${cbHudPotencia(12 + ['E','D','C','B','A','S'].indexOf(it.rk) * 14 + Math.min(18, Number(qtd) * 4), it.rk + ' · ' + idEsc(dano))}`;
-            } else if (cbSelecionado.tipo === 'magia') {
-                const s = GR_SPELLS.find(sp => sp[0] === cbSelecionado.nome);
-                if (!s) {
-                    body.innerHTML = `<div class="cb-hud-vazio">Magia não encontrada</div>`;
-                    return;
-                }
-                const [nome, rk, el, cat, alc, area, f, x, desc] = s;
-                const m = GR_EL[el] || ['✦', '#aaa'];
-                const R = ID_RANK_INFO[rk] || { dado: '1D6', custo: 5, acesso: 'Elementos Primários' };
-                const rkC = rankVar(rk);
-                const sup = state.attributes[slug('Superno')] !== undefined ? state.attributes[slug('Superno')] : 0;
-
-                const traits = [
-                    { nome: cat, valor: 'Rank ' + rk },
-                    { nome: alc },
-                    { nome: area },
-                    { nome: x }
-                ];
-                const rows = [
-                    ['Elemento', el],
-                    ['Categoria', cat],
-                    ['Alcance', alc],
-                    ['Área', area],
-                    ['Fórmula', f],
-                    ['Custo SAN', R.custo + ' SAN'],
-                    ['Dado base', R.dado],
-                    ['Acesso', R.acesso]
-                ];
-
-                body.innerHTML = `
-                    <div class="cb-hud-title">${idEsc(nome)} <span class="cb-hud-rank" style="--rk:${rkC}">${rk}</span></div>
-                    <div class="cb-hud-sub">${idEsc(el)} · ${idEsc(cat)} · ${idEsc(R.dado)}</div>
-                    ${cbHudTraits(traits)}
-                    ${cbHudInfo(rows, [desc])}
-                    <div class="cb-hud-req">Rank ${rk} · ${idEsc(R.acesso)} · ${R.custo} SAN</div>
-                    <div class="cb-hud-roll">
-                        <div class="cb-hud-dado">${idEsc(R.dado)}</div>
-                        <div class="cb-hud-mods">+ Superno (+${sup}) · ${idEsc(f)}</div>
-                    </div>
-                    ${cbHudPotencia(12 + ['E','D','C','B','A','S'].indexOf(rk) * 17, 'Rank ' + rk)}`;
-            } else if (cbSelecionado.tipo === 'consumivel') {
-                const it = EQ_ITEMS.find(i => i.nome === cbSelecionado.nome);
-                if (!it) {
-                    body.innerHTML = `<div class="cb-hud-vazio">Consumível não encontrado</div>`;
-                    return;
-                }
-                const rkC = eqRankVar(it.rk);
-                const ar = eqAr();
-                const qtd = it.consume === 'kit' ? (ar.kits || 0) : (ar.ervas || 0);
-                const uso = it.consume === 'kit' ? 'Recupera +20 HP' : 'Recupera +20 SAN';
-
-                body.innerHTML = `
-                    <div class="cb-hud-title">${idEsc(it.nome)} <span class="cb-hud-rank" style="--rk:${rkC}">${it.rk} · ${idEsc(EQ_RANK_LABEL[it.rk] || it.rk)}</span></div>
-                    <div class="cb-hud-sub">${idEsc(it.cls || 'Consumível')} · ${idEsc(uso)}</div>
-                        ${cbHudTraits((it.rows || []).map(r => ({ nome: r[0], valor: r[1] })))}
-                    ${cbHudInfo([['Disponível', String(qtd)], ['Rank', it.rk + ' · ' + (EQ_RANK_LABEL[it.rk] || it.rk)]], it.info)}
-                    ${it.req ? `<div class="cb-hud-req">${idEsc(it.req)}</div>` : ''}
-                    <div class="cb-hud-roll">
-                        <div class="cb-hud-dado">${qtd}</div>
-                        <div class="cb-hud-mods">${idEsc(uso)} · ${qtd} em estoque</div>
-                    </div>
-                    ${cbHudPotencia(10 + ['E','D','C','B','A','S'].indexOf(it.rk) * 10, it.rk + ' · consumível')}`;
-            } else if (cbSelecionado.tipo === 'acessorio') {
-                const ac = (cbSelecionado.id && acItem(cbSelecionado.id)) || acItems().find(i => i.nome === cbSelecionado.nome);
-                if (!ac) {
-                    body.innerHTML = `<div class="cb-hud-vazio">Acessório não encontrado</div>`;
-                    return;
-                }
-                const ar2 = acE();
-                const idx = ar2.equipados.indexOf(ac.id);
-                const slotNome = idx >= 0 ? AC_SLOTS[idx].n : '—';
-                const tipoLabel = ac.tipo === 'anel' ? 'Anel' : ac.tipo === 'amuleto' ? 'Amuleto' : 'Slot extra';
-                const rkC = ac.rk ? eqRankVar(ac.rk) : 'var(--bone-dim)';
-                const traits = [
-                    { nome: tipoLabel, valor: slotNome },
-                    { nome: 'Tipo', valor: ac.tipo },
-                    { nome: 'Unidades', valor: (acUsed(ac.id) || 0) + '/' + (ac.units || 1) }
-                ];
-                const rows = [
-                    ['Rank', ac.rk ? (ac.rk + ' · ' + (EQ_RANK_LABEL[ac.rk] || ac.rk)) : '—'],
-                    ['Slot', slotNome],
-                    ['Equipado', (acUsed(ac.id) || 0) + '/' + (ac.units || 1)]
-                ];
-                body.innerHTML = `
-                    <div class="cb-hud-title">${idEsc(ac.nome)} ${ac.rk ? `<span class="cb-hud-rank" style="--rk:${rkC}">${ac.rk}</span>` : ''}</div>
-                    <div class="cb-hud-sub">${idEsc(tipoLabel)} · ${idEsc(slotNome)}</div>
-                    ${cbHudTraits(traits)}
-                    ${cbHudInfo(rows, [ac.efeito, ac.regra].filter(Boolean))}
-                    ${cbHudPotencia(ac.rk ? (12 + ['E','D','C','B','A','S'].indexOf(ac.rk) * 17) : 16, ac.rk ? ('Rank ' + ac.rk) : 'Item de campanha')}`;
-            }
-
-            cbHudApplyTab();
+                if (spell) { cxSel = { type: 'spell', id: spell.dataset.cxSpell }; cxNote = null; }
+                else if (acc) { cxSel = { type: 'acc', id: acc.dataset.cxAcc, slot: +acc.dataset.slot }; cxNote = null; }
+                else if (item) { cxSel = { type: 'item', id: item.dataset.cxItem }; cxNote = null; }
+                else if (tab) cxTab = tab.dataset.cxTab;
+                else if (act) {
+                    const a = act.dataset.cxAct;
+                    if (a === 'use') { const it = eqByName(cxSel.id); eqUse(it); cxNote = eqMsg; updateGauges(); }
+                    else if (a === 'dmg') cxRollDamage(eqByName(cxSel.id));
+                    else if (a === 'cast') cxCast(cxSel.id);
+                } else return;
+                cxRenderAll();
+            });
+            document.getElementById('cbBtnNovaRodada')?.addEventListener('click', () => { if (window.cxClearPool) window.cxClearPool(); cxNote = null; cxRenderDetail(); });
+            document.getElementById('cbBtnResetVitais')?.addEventListener('click', () => {
+                const v = state.vitals; v.hpAtual = v.hpMax || 0; v.spAtual = v.spMax || 0; v.sanAtual = v.sanMax || 0;
+                updateGauges(); saveState();
+            });
+            renderCombate();
         }
-
-        function rolarSelecionado() {
-            if (!cbSelecionado.tipo || !cbSelecionado.nome) return;
-
-            if (cbSelecionado.tipo === 'arma' || cbSelecionado.tipo === 'granada') {
-                const it = EQ_ITEMS.find(i => i.nome === cbSelecionado.nome);
-                if (!it) return;
-                if (/(\d+)D6/.test(it.dano)) eqRollDamage(it);
-                else eqSay(`${it.nome}: sem dano direto (${it.dano}).`);
-            } else if (cbSelecionado.tipo === 'magia') {
-                grCast(cbSelecionado.nome);
-            } else if (cbSelecionado.tipo === 'consumivel') {
-                const it = EQ_ITEMS.find(i => i.nome === cbSelecionado.nome);
-                if (it) eqUse(it);
-                renderInfoBox();
-            }
-        }
-
-        // =============================================
-        // ✨ COMBATE — event listeners
-        // =============================================
-        // =============================================
-        // ✨ COMBATE — Difficulty Class / D20 e slots do arsenal
-        // =============================================
-        /* =============================================
-         * ✨ COMBATE — Arsenal de Combate (slots)
-         * Modo ARMAS: arma 1, arma 2, kit medico, erva do veu
-         * Modo MAGIAS: magia 1..6 na ordem das slots (1 e2 nas laterais,
-         * 3 e4 embaixo, 5 embaixo-centro, 6 topo-centro)
-         * ============================================= */
-        // =============================================
-// ✨ COMBATE — Arsenal: roda de magias / acessorios + barra fixa
-// =============================================
-let cbWheelView = 'magias'; // 'magias' | 'acessorios'
-const CB_WHEEL_MAGIC_A = [-90, -30, 30, 90, 150, 210];
-const CB_WHEEL_MAGIC_R = 40;
-const CB_WHEEL_NODE_A = [-90, -18, 54, 126, 198];
-const CB_WHEEL_NODE_R = 19;
-const cbPt = (deg, r) => [50 + r * Math.cos(deg * Math.PI / 180), 50 + r * Math.sin(deg * Math.PI / 180)];
-const CB_EL_PADRAO = ['Fogo', 'Água', 'Terra', 'Ar', 'Luz'];
-
-// Desenha o selo da roda de magias: circulos, raios e pentagrama central
-function cbWheelSvgMagias() {
-    const star = [0, 2, 4, 1, 3].map(k => cbPt(-90 + 72 * k, 14).join(',')).join(' ');
-    const rays = Array.from({ length: 7 }, (_, k) => {
-        const a = -90 + (360 / 7) * k;
-        const p1 = cbPt(a - 25.7, 25), p2 = cbPt(a + 25.7, 25), tip = cbPt(a, 46);
-        return `<polygon class="ray" points="${p1[0]},${p1[1]} ${tip[0]},${tip[1]} ${p2[0]},${p2[1]}"/>`;
-    }).join('');
-    return `<circle class="ring" cx="50" cy="50" r="47"/>
-        <circle class="ring" cx="50" cy="50" r="44" stroke-dasharray="1.2 1.8"/>
-        <circle class="ring-in" cx="50" cy="50" r="25"/>
-        ${rays}
-        <polygon class="star-red" points="${star}"/>`;
-}
-
-// Desenha o selo da roda de acessorios (mesmo desenho da aba Acessorios)
-function cbWheelSvgAcessorios() {
-    const e = acE(), R = 37;
-    const arcs = AC_RING.map((si, k) => {
-        const sj = AC_RING[(k + 1) % 5];
-        if (!e.equipados[si] || !e.equipados[sj]) return '';
-        const a = cbPt(AC_SLOTS[si].a, R), b = cbPt(AC_SLOTS[sj].a, R);
-        return `<path class="arc" d="M${a[0]} ${a[1]} A${R} ${R} 0 0 1 ${b[0]} ${b[1]}"/>`;
-    }).join('');
-    return `<circle class="ring" cx="50" cy="50" r="47"/>
-        <circle class="ring" cx="50" cy="50" r="44" stroke-dasharray="1.2 1.8"/>
-        ${arcs}`;
-}
-
-// Roda de magias: 6 slots hexagonais + selos das afinidades elementais
-function renderCombatWheelMagias() {
-    const magias = (state.elemental && state.elemental.aprendidas) || [];
-    const svg = document.getElementById('cbWheelSvgMagic');
-    if (svg) svg.innerHTML = cbWheelSvgMagias();
-
-    const afin = (state.elemental && Array.isArray(state.elemental.afinidades)) ? state.elemental.afinidades : [];
-    const elList = (afin.length ? afin : CB_EL_PADRAO).slice(0, 5);
-
-    const nodes = document.getElementById('cbWheelNodesMagic');
-    if (nodes) {
-        nodes.innerHTML = CB_WHEEL_NODE_A.map((a, i) => {
-            const el = elList[i % elList.length];
-            const m = GR_EL[el] || null;
-            const p = cbPt(a, CB_WHEEL_NODE_R);
-            return `<span class="cb-wheel-node ${m ? 'on' : ''}" style="left:${p[0]}%;top:${p[1]}%" title="${idEsc(el)}">${m ? m[0] : '✦'}</span>`;
-        }).join('');
-    }
-
-    const slots = document.getElementById('cbWheelSlotsMagic');
-    if (slots) {
-        slots.innerHTML = CB_WHEEL_MAGIC_A.map((a, i) => {
-            const nome = magias[i] || '';
-            const s = nome ? GR_SPELLS.find(sp => sp[0] === nome) : null;
-            const m = s ? (GR_EL[s[2]] || null) : null;
-            const p = cbPt(a, CB_WHEEL_MAGIC_R);
-            const sel = !!(cbSelecionado && cbSelecionado.tipo === 'magia' && cbSelecionado.nome === nome && nome);
-            const gem = m ? `<span class="gem" style="color:${m[1]}">${m[0]}</span>` : '<span class="gem">✦</span>';
-            return `<button type="button" class="cb-ar-slot ${s ? 'full' : ''} ${sel ? 'sel' : ''}" data-cb-magic="${i}" style="left:${p[0]}%;top:${p[1]}%" title="${idEsc(nome || ('Magia ' + (i + 1)))}"><span class="fr">${gem}</span><em>${s ? idEsc(s[1]) : '—'}</em></button>`;
-        }).join('');
-    }
-}
-
-// Roda de acessorios: 5 slots (mesmo layout/padrao da aba Acessorios)
-function renderCombatWheelAcessorios() {
-    const e = acE();
-    const svg = document.getElementById('cbWheelSvgAcc');
-    if (svg) svg.innerHTML = cbWheelSvgAcessorios();
-
-    const nodes = document.getElementById('cbWheelNodesAcc');
-    if (nodes) {
-        nodes.innerHTML = AC_RING.map((si, k) => {
-            const sj = AC_RING[(k + 1) % 5];
-            const a1 = AC_SLOTS[si].a, a2 = k === 4 ? 270 : AC_SLOTS[sj].a;
-            const p = cbPt((a1 + a2) / 2, 37);
-            const on = !!(e.equipados[si] && e.equipados[sj]);
-            return `<span class="cb-wheel-node ${on ? 'on' : ''}" style="left:${p[0]}%;top:${p[1]}%">${AC_NODES[k]}</span>`;
-        }).join('');
-    }
-
-    const slots = document.getElementById('cbWheelSlotsAcc');
-    if (slots) {
-        slots.innerHTML = AC_SLOTS.map((s, i) => {
-            const p = cbPt(s.a, 37);
-            const it = e.equipados[i] ? acItem(e.equipados[i]) : null;
-            const open = acOpen(i);
-            const sel = !!(cbSelecionado && cbSelecionado.tipo === 'acessorio' && it && cbSelecionado.nome === it.nome);
-            return `<button type="button" class="cb-ar-slot ${it ? 'full' : ''} ${open ? '' : 'lock'} ${sel ? 'sel' : ''}" data-cb-acc="${i}" style="left:${p[0]}%;top:${p[1]}%" title="${idEsc(s.n)}"><span class="fr"><span class="gem">${it ? it.icon : (open ? '◇' : '🔒')}</span></span><em>${idEsc(s.n)}</em></button>`;
-        }).join('');
-    }
-}
-
-// Barra fixa: consumiveis / armas / arremessaveis
-function renderCombatBar() {
-    const bar = document.getElementById('cbArBar');
-    if (!bar) return;
-    const inv = state.inventory || {};
-    const ar = eqAr();
-
-    const tile = (tipo, nome, cap) => {
-        const it = nome ? eqByName(nome) : null;
-        const sel = !!(cbSelecionado && cbSelecionado.tipo === tipo && cbSelecionado.nome === nome && nome);
-        const art = it ? eqSvg(it.icon) : '<span class="ic">◇</span>';
-        return `<div class="cb-ar-slot-wrap"><button type="button" class="cb-ar-tile ${it ? '' : 'empty'} ${sel ? 'sel' : ''}" data-cb-item="${tipo}" data-cb-nome="${idEsc(nome || '')}" title="${idEsc(nome || cap)}">${art}</button>${cap ? `<span class="cb-ar-cap">${idEsc(cap)}</span>` : ''}</div>`;
-    };
-
-    const consum = [
-        { n: 'Kit Médico', cap: 'KIT MÉDICO', qtd: ar.kits || 0 },
-        { n: 'Erva do Véu', cap: 'ERVA SAN', qtd: ar.ervas || 0 }
-    ];
-    const armas = [
-        { n: inv.armaPrincipal || '', cap: 'ARMA 1' },
-        { n: inv.armaSecundaria || '', cap: 'ARMA 2' }
-    ];
-    const arrem = [
-        { n: inv.granada1 || '', cap: 'ARREMESSÁVEL 1' },
-        { n: inv.granada2 || '', cap: 'ARREMESSÁVEL 2' }
-    ];
-
-    const group = (label, items, tipo, comQtd) => {
-        const tiles = items.map(o => {
-            const it = o.n ? eqByName(o.n) : null;
-            const sel = !!(cbSelecionado && cbSelecionado.tipo === tipo && cbSelecionado.nome === o.n && o.n);
-            const art = it ? eqSvg(it.icon) : '<span class="ic">◇</span>';
-            const cnt = comQtd ? `<span class="cnt">${o.qtd}</span>` : '';
-            return `<div class="cb-ar-slot-wrap"><button type="button" class="cb-ar-tile ${it ? '' : 'empty'} ${sel ? 'sel' : ''}" data-cb-item="${tipo}" data-cb-nome="${idEsc(o.n || '')}" title="${idEsc(o.n || o.cap)}">${art}${cnt}</button><span class="cb-ar-cap">${idEsc(o.cap)}</span></div>`;
-        }).join('');
-        return `<div class="cb-ar-group"><div class="cb-ar-group-items">${tiles}</div><span class="cb-ar-group-label">${idEsc(label)}</span></div>`;
-    };
-
-    bar.innerHTML = group('CONSUMÍVEIS', consum, 'consumivel', true)
-        + group('ARMAS', armas, 'arma', false)
-        + group('ARREMESSÁVEIS', arrem, 'granada', false);
-}
-
-// Render completo do arsenal (rodas + barra)
-function renderCombatSlots() {
-    renderCombatWheelMagias();
-    renderCombatWheelAcessorios();
-    renderCombatBar();
-    const zone = document.getElementById('cbWheelZone');
-    if (zone) zone.dataset.view = cbWheelView;
-    document.getElementById('cbWheelMagic')?.classList.toggle('is-on', cbWheelView === 'magias');
-    document.getElementById('cbWheelAcc')?.classList.toggle('is-on', cbWheelView === 'acessorios');
-}
-
-// Clona o elemento antes de ligar o listener (evita acúmulo quando setupCombate roda de novo)
-function cbBindOnce(el, ev, fn) {
-    if (!el) return null;
-    const fresh = el.cloneNode(true);
-    el.parentNode.replaceChild(fresh, el);
-    fresh.addEventListener(ev, fn);
-    return fresh;
-}
-
-function setupCombatSlots() {
-    // Alterna a roda de magias <-> acessorios (fade in/out)
-    const setView = v => {
-        cbWheelView = v;
-        const zone = document.getElementById('cbWheelZone');
-        if (zone) zone.dataset.view = v;
-        document.getElementById('cbWheelMagic')?.classList.toggle('is-on', v === 'magias');
-        document.getElementById('cbWheelAcc')?.classList.toggle('is-on', v === 'acessorios');
-    };
-    const coreM = document.getElementById('cbWheelCoreMagic');
-    const coreA = document.getElementById('cbWheelCoreAcc');
-    if (coreM && !coreM.dataset.cbBound) { coreM.dataset.cbBound = '1'; coreM.addEventListener('click', () => setView('acessorios')); }
-    if (coreA && !coreA.dataset.cbBound) { coreA.dataset.cbBound = '1'; coreA.addEventListener('click', () => setView('magias')); }
-    setView(cbWheelView);
-
-    // Clique nos slots de magia
-    cbBindOnce(document.getElementById('cbWheelSlotsMagic'), 'click', (e) => {
-        const btn = e.target.closest('[data-cb-magic]');
-        if (!btn) return;
-        const magias = (state.elemental && state.elemental.aprendidas) || [];
-        const nome = magias[Number(btn.dataset.cbMagic)] || '';
-        if (!nome) return;
-        cbSelecionado = { tipo: 'magia', nome };
-        renderInfoBox();
-        renderCombatSlots();
-    });
-
-    // Clique nos slots de acessorios
-    cbBindOnce(document.getElementById('cbWheelSlotsAcc'), 'click', (e) => {
-        const btn = e.target.closest('[data-cb-acc]');
-        if (!btn) return;
-        const id = acE().equipados[Number(btn.dataset.cbAcc)];
-        const it = id ? acItem(id) : null;
-        if (!it) return;
-        cbSelecionado = { tipo: 'acessorio', nome: it.nome, id: it.id };
-        renderInfoBox();
-        renderCombatSlots();
-    });
-
-    // Clique nos tiles da barra (armas / consumiveis / arremessaveis)
-    cbBindOnce(document.getElementById('cbArBar'), 'click', (e) => {
-        const btn = e.target.closest('[data-cb-item]');
-        if (!btn) return;
-        const tipo = btn.dataset.cbItem, nome = btn.dataset.cbNome;
-        if (!nome) return;
-        cbSelecionado = { tipo, nome };
-        renderInfoBox();
-        renderCombatSlots();
-    });
-}
-
-function setupCombate() {
-            setupCombatSlots();
-
-            // Botao de fechar do painel (colapsa o arsenal)
-            const toggle = document.getElementById('cbSlotsToggle');
-            const panel = document.querySelector('#combate .cb-arsenal-panel');
-            if (toggle && panel) {
-                toggle.addEventListener('click', () => {
-                    panel.classList.toggle('cb-collapsed');
-                });
-            }
-
-            renderCombatSlots();
-// Usar Kit Médico
-            const btnKit = document.getElementById('cbBtnUseKit');
-            if (btnKit) btnKit.addEventListener('click', () => {
-                const ar = eqAr();
-                if (ar.kits < 1) return;
-                const med = state.specializations && state.specializations[slug('Medicina')];
-                if (med !== undefined && !(Number(med) > 0)) return;
-                ar.kits--;
-                const v = state.vitals;
-                const antes = v.hpAtual || 0;
-                v.hpAtual = Math.min(v.hpMax || antes + 20, antes + 20);
-                updateGauges();
-                saveState();
-            });
-
-            // Usar Erva
-            const btnErva = document.getElementById('cbBtnUseErva');
-            if (btnErva) btnErva.addEventListener('click', () => {
-                const ar = eqAr();
-                if (ar.ervas < 1) return;
-                const tol = ar.cena.n >= 2 || ar.cena.streak >= 3;
-                ar.ervas--;
-                ar.cena.n++;
-                const v = state.vitals;
-                const antes = v.sanAtual || 0;
-                const ganho = tol ? 5 : 20;
-                v.sanAtual = Math.min(v.sanMax || antes + ganho, antes + ganho);
-                updateGauges();
-                saveState();
-            });
-
-            // Rolagem de dano armas
-            const btnArmaP = document.getElementById('cbBtnRollArmaPrincipal');
-            if (btnArmaP) btnArmaP.addEventListener('click', () => {
-                const nome = document.getElementById('cbArmaPrincipal').textContent;
-                if (nome && nome !== '—') {
-                    const it = EQ_ITEMS.find(i => i.nome === nome);
-                    if (it) eqRollDamage(it);
-                }
-            });
-            const btnArmaS = document.getElementById('cbBtnRollArmaSecundaria');
-            if (btnArmaS) btnArmaS.addEventListener('click', () => {
-                const nome = document.getElementById('cbArmaSecundaria').textContent;
-                if (nome && nome !== '—') {
-                    const it = EQ_ITEMS.find(i => i.nome === nome);
-                    if (it) eqRollDamage(it);
-                }
-            });
-
-            // Conjurar magias (delegation)
-            document.getElementById('cbMagicList')?.addEventListener('click', (e) => {
-                const btn = e.target.closest('.cb-btn-cast');
-                if (btn) {
-                    const nome = btn.dataset.cast;
-                    if (nome) {
-                        const s = GR_SPELLS.find(sp => sp[0] === nome);
-                        if (s) grCast(nome);
-                    }
-                }
-            });
-
-            // Nova rodada
-            const btnNova = document.getElementById('cbBtnNovaRodada');
-            if (btnNova) btnNova.addEventListener('click', () => {
-                document.getElementById('cbMagicList')?.classList.add('cb-updated');
-                setTimeout(() => document.getElementById('cbMagicList')?.classList.remove('cb-updated'), 300);
-            });
-
-            // Resetar vitais
-            const btnReset = document.getElementById('cbBtnResetVitais');
-            if (btnReset) btnReset.addEventListener('click', () => {
-                state.vitals.hpAtual = state.vitals.hpMax || 0;
-                state.vitals.spAtual = state.vitals.spMax || 0;
-                state.vitals.sanAtual = state.vitals.sanMax || 0;
-                updateGauges();
-                saveState();
-            });
-
-            // Selecionar ARMA 1 no Box2 (clique no card)
-            const card1 = document.getElementById('cbArmaCard1');
-            if (card1) card1.addEventListener('click', () => {
-                const nome = document.getElementById('cbArmaPrincipal').textContent;
-                if (nome && nome !== '—') {
-                    card1.classList.add('selected');
-                    cbSelecionado = { tipo: 'arma', nome: nome.trim() };
-                    renderInfoBox();
-                }
-            });
-
-            // Selecionar ARMA 2 no Box2 (clique no card)
-            const card2 = document.getElementById('cbArmaCard2');
-            if (card2) card2.addEventListener('click', () => {
-                const nome = document.getElementById('cbArmaSecundaria').textContent;
-                if (nome && nome !== '—') {
-                    card2.classList.add('selected');
-                    cbSelecionado = { tipo: 'arma', nome: nome.trim() };
-                    renderInfoBox();
-                }
-            });
-
-            // Abas TRAITS / INFO da HUD
-            document.querySelectorAll('#combate [data-hud-tab]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    cbHudTab = btn.dataset.hudTab;
-                    cbHudApplyTab();
-                });
-            });
-
-            // Selecionar CONSUMÍVEL na HUD (clique no slot)
-            document.querySelectorAll('#combate .cb-consumivel-slot').forEach(slot => {
-                slot.addEventListener('click', e => {
-                    if (e.target.closest('.cb-btn-use')) return; // o botão "Usar" tem ação própria
-                    const nome = slot.querySelector('.cb-consumivel-label')?.textContent.trim();
-                    if (!nome) return;
-                    document.querySelectorAll('#combate .cb-consumivel-slot').forEach(s => s.classList.remove('selected'));
-                    document.querySelectorAll('#combate .cb-magic-item').forEach(m => m.classList.remove('selected'));
-                    slot.classList.add('selected');
-                    cbSelecionado = { tipo: 'consumivel', nome };
-                    renderInfoBox();
-                });
-            });
-
-            // Foto do personagem: placeholder ou imagem salva
-            const fotoPlaceholder = document.getElementById('cbFotoPlaceholder');
-            const fotoImg = document.getElementById('cbFotoImg');
-            if (state.credCard && state.credCard.fotoBase64) {
-                if (fotoPlaceholder) fotoPlaceholder.style.display = 'none';
-                if (fotoImg) {
-                    fotoImg.src = state.credCard.fotoBase64;
-                    fotoImg.style.display = 'block';
-                }
-            }
-        }
-
 
         // Inicializa imediatamente se o DOM já estiver carregado (script no final do body)
         if (document.readyState === 'loading') {
