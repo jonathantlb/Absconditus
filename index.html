@@ -8972,14 +8972,42 @@ function renderIdentity() {
             I.innerHTML = `${last ? `<div class="cast-out ${last.cls}">${last.html}</div>` : ''}<ul class="tl">${rows.map(([k, v, raw]) => `<li><b>${k}</b><span>${raw ? v : idEsc(v)}</span></li>`).join('')}<li><b>Descrição</b><span class="nar">${idEsc(d)}</span></li></ul>`;
         }
 
+        // =============================================
+        // ✨ BÔNUS DE SLOTS DE MAGIA POR ITENS EQUIPADOS
+        // =============================================
+        // Itens que concedem +1 slot de magia quando equipados
+        const ITENS_BONUS_SLOTS = ['Grimório', 'Grimório Marcado', 'Varinha', 'Cajado', 'Tomo', 'Notas de Seo'];
+
+        function getBonusSlotsMagia() {
+            let bonus = 0;
+            const inv = state.inventory || {};
+
+            // Verifica armas equipadas (armaPrincipal e armaSecundaria)
+            [inv.armaPrincipal, inv.armaSecundaria].forEach(nome => {
+                if (nome && ITENS_BONUS_SLOTS.includes(nome)) bonus++;
+            });
+
+            // Verifica acessórios equipados
+            const acc = state.acessorios || {};
+            (acc.equipados || []).forEach(id => {
+                if (id) {
+                    const it = acItem(id);
+                    if (it && ITENS_BONUS_SLOTS.includes(it.nome)) bonus++;
+                }
+            });
+
+            return bonus;
+        }
+
         function grRenderSlots() {
-            const rk = grRankIdx(), limit = Math.max(0, rk + 1), known = grKnown().map(grSpell).filter(Boolean), R = ID_RANK_INFO[state.personal.ranking], v = state.vitals || {};
+            const rk = grRankIdx(), baseLimit = Math.max(0, rk + 1), bonusSlots = getBonusSlotsMagia(), limit = baseLimit + bonusSlots, known = grKnown().map(grSpell).filter(Boolean), R = ID_RANK_INFO[state.personal.ranking], v = state.vitals || {};
             let slots = '';
             for (let i = 0; i < 6; i++) {
                 if (known[i]) { const s = known[i], m = GR_EL[s[2]], rkC = rankVar(s[1]), rkT = rankText(s[1]); slots += `<button type="button" class="slot full ${s[0] === grSel ? 'on' : ''}" data-gr-sp="${idEsc(s[0])}" data-gr-pin style="--el:${m[1]};--rk:${rkC};--rkText:${rkT}" title="${idEsc(s[0])}"><i>${m[0]}</i><b>${s[1]}</b><span>${idEsc(s[0])}</span></button>`; }
                 else if (i < limit) slots += `<div class="slot empty"><i>＋</i><span>Livre</span></div>`;
                 else slots += `<div class="slot lock" style="--rk:${rankVar(GR_ORDER[i])}"><i>🔒</i><span>Rank ${GR_ORDER[i]}</span></div>`;
             }
+            const bonusTxt = bonusSlots > 0 ? ` + ${bonusSlots} bônus` : '';
             document.getElementById('grSlots').innerHTML = `<div class="slots-h"><strong>Magias equipadas</strong><span>Slots <b>${known.length}/${limit}</b></span><span>Rank <b>${state.personal.ranking || '—'}</b></span><span>Custo <b>${R ? R.custo + ' SAN' : '—'}</b></span><span>SAN <b>${v.sanAtual || 0}/${v.sanMax || 0}</b></span></div><div class="slots">${slots}</div>`;
         }
 
