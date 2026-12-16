@@ -4772,6 +4772,8 @@
         /* Imagens dos acessórios */
         #acessorios .ac-tile-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;z-index:1}
         #acessorios .ac-tile-icon{font-size:clamp(1.3rem,3vw,1.9rem);display:block;z-index:1}
+        #acessorios .ac-slot-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;border-radius:2px}
+        #acessorios .ac-slot-icon{font-size:clamp(1.2rem,3.4vw,1.9rem);display:block;z-index:1}
         #acessorios .ac-info-img{width:80px;height:80px;object-fit:cover;object-position:center;display:block;margin-right:12px;float:left;border-radius:4px}
         #acessorios .ac-info-icon{font-size:2.2rem;display:block;margin-right:12px;float:left}
 
@@ -9594,7 +9596,8 @@ function renderIdentity() {
             }).join('');
             const slots = AC_SLOTS.map((s, i) => {
                 const p = acPt(s.a, R), it = e.equipados[i] ? acItem(e.equipados[i]) : null, open = acOpen(i);
-                return `<button type="button" class="ac-slot ${it ? 'full' : ''} ${open ? '' : 'lock'} ${acSlot === i ? 'sel' : ''}" data-ac-slot="${i}" style="left:${p[0]}%;top:${p[1]}%" title="${s.n}${open ? '' : ' (bloqueado: concedido pelo Mestre)'}"><span class="fr"><span class="gem">${it ? it.icon : (open ? '◇' : '🔒')}</span></span><em>${s.n}</em></button>`;
+                const gem = it ? (it.img ? `<img src="${it.img}" alt="${idEsc(it.nome)}" class="ac-slot-img">` : `<span class="ac-slot-icon">${it.icon}</span>`) : (open ? '◇' : '🔒');
+                return `<button type="button" class="ac-slot ${it ? 'full' : ''} ${open ? '' : 'lock'} ${acSlot === i ? 'sel' : ''}" data-ac-slot="${i}" style="left:${p[0]}%;top:${p[1]}%" title="${s.n}${open ? '' : ' (bloqueado: concedido pelo Mestre)'}"><span class="fr">${gem}</span><em>${s.n}</em></button>`;
             }).join('');
             stage.innerHTML = `<svg class="ac-lines" viewBox="0 0 100 100" aria-hidden="true">${acMedal()}${arcs}</svg>${nodes}${slots}`;
 
