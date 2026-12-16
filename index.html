@@ -4922,6 +4922,9 @@
         #combate .cx-img .big{font-size:clamp(3rem,8vw,4.6rem);filter:drop-shadow(0 0 14px var(--el,var(--rkc)))}
         #combate .cx-img img{max-width:88%;max-height:88%;object-fit:contain}
         #combate .cx-img .rkb{position:absolute;top:10px;right:12px;padding:3px 9px;background:var(--rkc);color:#050505;font-family:var(--font-mono);font-size:.64rem;font-weight:700;letter-spacing:1px}
+        #grimoire .art{position:relative;display:grid;place-items:center;aspect-ratio:1/1;background:radial-gradient(ellipse at 50% 25%,#1d1719,#070606 75%);border:1px solid var(--line-strong);outline:2px solid rgba(138,20,32,.4);outline-offset:4px;overflow:hidden;margin:0 auto 12px;max-width:240px}
+        #grimoire .art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+        #grimoire .art .art-rk{position:absolute;bottom:8px;right:12px;padding:3px 9px;background:rgba(0,0,0,.6);color:#fff;font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:1px;border:1px solid var(--line-strong)}
         #combate .cx-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-strong)}
         #combate .cx-tabs button{padding:9px;background:transparent;border:0;color:var(--bone-dim);font-family:var(--font-mono);font-size:.68rem;letter-spacing:2px;cursor:pointer}
         #combate .cx-tabs button.on{background:rgba(138,20,32,.4);color:#fff}
@@ -8987,7 +8990,7 @@ function renderIdentity() {
             const T = document.getElementById('grTitle'), A = document.getElementById('grArtCol'), I = document.getElementById('grInfo');
             if (!s) { T.innerHTML = '<h2>Grimório</h2><p>Selecione uma magia na lista ao lado.</p>'; A.innerHTML = ''; I.innerHTML = ''; return; }
             const [nome, rk, el, cat, alc, area, f, x, d] = s, m = GR_EL[el], R = ID_RANK_INFO[rk];
-            const known = grKnown().includes(nome), why = grWhy(s), img = (grE().imagens || {})[nome], last = grLast[nome];
+            const known = grKnown().includes(nome), why = grWhy(s), img = (grE().imagens || {})[nome] || m[2], last = grLast[nome];
             const rkC = rankVar(rk), rkT = rankText(rk);
             T.innerHTML = `<h2>${idEsc(nome)}</h2><p>${idEsc(x)}</p>`;
             A.innerHTML = `<div class="art" data-gr-art style="--el:${m[1]};--rk:${rkC};--rkText:${rkT}" title="Clique para colocar a arte da magia (Shift+clique remove)">${img ? `<img src="${img}" alt="${idEsc(nome)}">` : `<span class="art-el">${m[0]}</span><span class="art-cat">${GR_CAT[cat]}</span><span class="art-cap">arte · placeholder</span>`}<span class="art-rk">RANK ${rk}</span></div>
@@ -10063,7 +10066,7 @@ function renderIdentity() {
             }
             if (cxSel.type === 'spell') {
                 const s = grSpell(cxSel.id); if (!s) return null;
-                const [nome, rk, el, cat, alc, area, f, x, d] = s, m = GR_EL[el], I = ID_RANK_INFO[rk], img = (grE().imagens || {})[nome];
+                const [nome, rk, el, cat, alc, area, f, x, d] = s, m = GR_EL[el], I = ID_RANK_INFO[rk], img = (grE().imagens || {})[nome] || m[2];
                 return { title: nome, sub: `${el} · ${cat}`, rk, el: m[1], art: img ? `<img src="${img}" alt="">` : `<span class="big">${m[0]}</span>`,
                     rows: [['Categoria', `${GR_CAT[cat]} ${cat}`], ['Elemento', `${m[0]} ${el}`], ['Rank', `Rank ${rk} · custo ${I.custo} SAN`], ['Alcance', alc], ['Área', area], ...(f !== 'N/A' ? [['Rolagem', `🎲 ${f}`]] : [])],
                     req: `Conjuração: D20 ≥ 10 · custo ${I.custo} SAN`, info: [x, d], pct: null, act: ['cast', '🎲 Conjurar', false] };
