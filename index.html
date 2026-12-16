@@ -3990,6 +3990,7 @@
             cursor:pointer;overflow:hidden;transition:all .18s;display:block;
         }
         .rc-face svg{display:block;width:100%;height:auto}
+        .rc-face-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
         .rc-face-name{
             position:absolute;left:0;right:0;bottom:0;padding:5px 4px;
             background:linear-gradient(180deg,transparent,rgba(0,0,0,.92));
@@ -4023,6 +4024,7 @@
             overflow:hidden;display:grid;place-items:center;
         }
         .rc-portrait svg{width:100%;height:100%;display:block}
+        .rc-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
         .rc-portrait::after{
             content:'';position:absolute;inset:0;pointer-events:none;
             background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65) 100%);
@@ -4284,8 +4286,9 @@
             background:rgba(0,0,0,.4);border:1px solid var(--line);
             font-family:var(--font-mono);font-size:.72rem;color:var(--bone);
         }
-        .og-gear li .og-gear-ic{width:30px;height:20px;flex:0 0 auto;color:var(--bone-dim)}
+        .og-gear li .og-gear-ic{width:30px;height:30px;flex:0 0 auto;color:var(--bone-dim);overflow:hidden}
         .og-gear li .og-gear-ic svg{width:100%;height:100%}
+        .og-gear li .og-gear-ic img{width:100%;height:100%;object-fit:cover;display:block}
         .og-skills{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
         .og-skills li{
             font-family:var(--font-mono);font-size:.72rem;color:var(--bone-dim);
@@ -4756,6 +4759,8 @@
         #acessorios .ac-tile .cnt{position:absolute;right:3px;bottom:2px;z-index:1;padding:0 4px;background:rgba(0,0,0,.65);font-family:var(--font-mono);font-size:.55rem;color:#fff}
         #acessorios .ac-tile .rkb{position:absolute;left:3px;top:2px;z-index:1;padding:0 4px;background:rgba(0,0,0,.65);font-family:var(--font-mono);font-size:.55rem;color:var(--bone)}
         #acessorios .ac-tile.empty{border-color:var(--line);background:var(--void);opacity:.55;pointer-events:none}
+        #acessorios .ac-tile img{width:100%;height:100%;object-fit:cover;display:block}
+        #acessorios .ac-slot .gem img{width:84%;height:84%;object-fit:cover;border-radius:50%;display:block}
         #acessorios .ac-info{margin-top:16px;min-height:150px;padding:16px;background:var(--ink);border:1px solid var(--line-strong);font-size:.88rem;line-height:1.55;color:var(--bone)}
         #acessorios .ac-info h3{font-family:var(--font-body);font-size:1.15rem;color:var(--bone);margin-bottom:8px}
         #acessorios .ac-info p+p{margin-top:8px;color:var(--ac-dim)}
@@ -4877,6 +4882,7 @@
         #combate .cx-dia.sel .fr{border-color:#fff;box-shadow:0 0 0 3px #080c1c,0 0 0 5px #fff,0 0 22px rgba(255,255,255,.5)}
         #combate .cx-dia.lock{cursor:not-allowed}
         #combate .cx-dia.lock .fr{border-color:#2d3558;box-shadow:0 0 0 3px #080c1c}
+        #combate .cx-dia .gem img{width:84%;height:84%;object-fit:cover;border-radius:50%;display:block}
         #combate .cx-node{position:absolute;display:grid;place-items:center;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#10183a;border:2px solid #56648f;color:#ffe0a0;font-size:.7rem}
         #combate .cx-node.on{border-color:#f2b84b;box-shadow:0 0 8px #f2b84b}
         #combate .cx-bar{display:grid;grid-template-columns:auto auto auto auto;justify-content:center;gap:6px;padding:14px 8px 20px;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:6px}
@@ -6506,6 +6512,47 @@
             'Investigador': 'assets/logos/Classes Logo/classe_investigador.png?v=2'
         };
 
+        /* Caminhos de assets têm acentos, espaços e "&" (ex.: "assets/Raças/raca_vampiro.png",
+           "assets/Armas Branca/Arco & Flecha.webp"): codifica cada trecho para a URL funcionar
+           tanto no GitHub Pages quanto abrindo o arquivo localmente. */
+        const assetUrl = path => String(path).split('/').map(encodeURIComponent).join('/');
+
+        /* Imagens padrão do Arsenal (pasta assets/). Uma imagem enviada pelo jogador
+           (state.arsenal.imagens) continua tendo prioridade sobre estas. */
+        const ITEM_ASSETS = {
+            'Katana': 'assets/Armas Branca/Katana.webp',
+            'Espada reta': 'assets/Armas Branca/Espada Reta.webp',
+            'Rapieira': 'assets/Armas Branca/Rapieira.webp',
+            'Machado 1 mão': 'assets/Armas Branca/Machado 1 Mão.webp',
+            'Machado 2 mãos': 'assets/Armas Branca/Machado 2 Mãos.webp',
+            'Adaga': 'assets/Armas Branca/Adaga.webp',
+            'Arco & Flecha': 'assets/Armas Branca/Arco & Flecha.webp',
+            'Bastão curto': 'assets/Armas Branca/Bastão Curto.webp',
+            'Bastão longo': 'assets/Armas Branca/Bastão Longo.webp',
+            'Corrente/Chicote': 'assets/Armas Branca/Corrente - Chicote.webp',
+            'Pistola': 'assets/Armas de Fogo/Pistola — E Branco.webp',
+            'SMG': 'assets/Armas de Fogo/SMG — C Azul.webp',
+            'Rifle de assalto': 'assets/Armas de Fogo/Rifle de Assalto — B Roxo.webp',
+            'Rifle de precisão': 'assets/Armas de Fogo/Rifle de Precisão — A Laranja.webp',
+            'Faca': 'assets/Arremessáveis/Faca — E Branco.webp',
+            'Estrelas ninja': 'assets/Arremessáveis/Estrelas Ninja — E Branco.webp',
+            'Granada de Fragmentação': 'assets/Arremessáveis/Granada de Fragmentação — B Roxo.webp',
+            'Granada de Luz': 'assets/Arremessáveis/Granada de Luz — C Azul.webp',
+            'Granada de Fumaça': 'assets/Arremessáveis/Granada de Fumaça — C Azul.webp',
+            'Grimório/Tomo': 'assets/Itens Superno/Grimório — D Verde.webp',
+            'Grimório/Tomo Marcado': 'assets/Acessórios/Tomo — E Branco.webp',
+            'Varinha': 'assets/Itens Superno/Varinha — B Roxo.webp',
+            'Cajado': 'assets/Itens Superno/Cajado — B Roxo.webp',
+            'Erva do Véu': 'assets/Consumíveis/Erva do Véu — C Azul.webp',
+            'Kit Médico': 'assets/Consumíveis/Kit Médico — D Verde.webp'
+        };
+
+        /* Imagens padrão dos acessórios padrão (pasta assets/Acessórios/). */
+        const ACCESSORY_ASSETS = {
+            'Anel': 'assets/Acessórios/Anel Trevo de 3 Folhas — B Roxo.webp',
+            'Amuleto': 'assets/Acessórios/Amuleto de Quartzo — E Branco.webp'
+        };
+
         function updateCategoriaLogos(categoria) {
             const src = CATEGORIA_LOGOS[categoria] || CATEGORIA_LOGOS['Velado'];
             document.querySelectorAll('[data-cat-logo]').forEach(img => {
@@ -6655,7 +6702,8 @@ function updateOrganizationDetails(organization) {
                 const lema = [info.especialidade, info.visaoSuperno].filter(Boolean).join(' · ');
                 const gear = (org.gear || []).map(g => {
                     const item = (typeof eqByName === 'function') ? eqByName(g) : null;
-                    const svg = item ? eqSvg(item.icon) : '';
+                    const asset = ITEM_ASSETS[g] || ACCESSORY_ASSETS[g];
+                    const svg = asset ? `<img src="${assetUrl(asset)}" alt="" loading="lazy" onerror="this.remove()">` : (item ? eqSvg(item.icon) : '');
                     return `<li><span class="og-gear-ic">${svg}</span><span>${idEsc(g)}</span></li>`;
                 }).join('');
                 const skills = (ORGANIZATION_SKILLS[nome] || []).map(s => `<li><b>${idEsc(s)}</b> <span class="og-plus">+1</span></li>`).join('');
@@ -6871,31 +6919,37 @@ function updateOrganizationDetails(organization) {
         // =============================================
         const RACE_INFO = {
             'Humano': {
+                img: 'assets/Raças/raca_humano.png',
                 ic: '👤',
                 desc: 'O tipo-base da espécie. Não carrega a marca do Outro Lado, mas também não tem a marca que denunciaria um deles. Aceita qualquer organização e se adapta rápido a qualquer cidade.',
                 skills: ['Adaptabilidade', 'Rede de contatos', 'Sem preço racial']
             },
             'Vampiro': {
+                img: 'assets/Raças/raca_vampiro.png',
                 ic: '🧛',
                 desc: 'Sobrevivente de uma linhagem que negocia sangue por tempo. Mais rápido e mais resistente que um humano comum, mas a sede nunca desaparece — e o sol cobra o preço.',
                 skills: ['Sede antiga', 'Regenereração', 'Predador noturno']
             },
             'Licantropo': {
+                img: 'assets/Raças/raca_licantropo.png',
                 ic: '🐺',
                 desc: 'Metade humano, metade fera. A lua decide quem comanda. Nos outros dias, a pessoa recupera a própria força — e a própria fome.',
                 skills: ['Fúria lunar', 'Instinto predador', 'Regenereração']
             },
             'Celestial': {
+                img: 'assets/Raças/raca_celestial.png',
                 ic: '👑',
                 desc: 'Tocado por algo acima da cidade. Os velhos chamam de escolhido; a polícia chama de incidente. A marca não pede licença e não aceita silêncio.',
                 skills: ['Sinal celeste', 'Palavra antiga', 'Aura Luzida']
             },
             'Demônio': {
+                img: 'assets/Raças/raca_demonio.png',
                 ic: '😈',
                 desc: 'Contrato assinado antes de saber o preço. O poder vem pronto, a dívida vem depois — e o cobrador já sabe o seu nome.',
                 skills: ['Pacto de sangue', 'Chama interna', 'Maldição suspensa']
             },
             'Híbrido': {
+                img: 'assets/Raças/raca_hibrido.png',
                 ic: '🧬',
                 desc: 'Metade de uma coisa, metade de outra. Nenhuma regra se aplica inteira: os outros lados te aceitam pela metade, e o que sobra fica com você.',
                 skills: ['Herança dupla', 'Instinto híbrido', 'Forma instável']
@@ -6904,7 +6958,7 @@ function updateOrganizationDetails(organization) {
         const RACE_ORDER = ['Humano', 'Vampiro', 'Licantropo', 'Celestial', 'Demônio', 'Híbrido'];
         let rcPreview = null;
 
-        /* Placeholder de retrato — silhueta procedural (substituir por imagem real depois) */
+        /* Placeholder de retrato — silhueta procedural, usada só se a imagem da raça não carregar */
         function rcPlaceholderSVG(nome, ic) {
             const id = 'rcph' + Math.random().toString(36).slice(2, 8);
             return `<svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Retrato de ${nome}">
@@ -6932,7 +6986,8 @@ function updateOrganizationDetails(organization) {
             const current = (state.personal || {}).raca || '';
             grid.innerHTML = RACE_ORDER.map(nome => {
                 const info = RACE_INFO[nome] || { ic: '✦' };
-                return `<button type="button" class="rc-face ${nome === current ? 'selected' : ''}" data-value="${idEsc(nome)}" title="${idEsc(nome)}" aria-label="Raça ${idEsc(nome)}">${rcPlaceholderSVG(nome, info.ic)}<span class="rc-face-name">${idEsc(nome)}</span></button>`;
+                const img = info.img ? `<img class="rc-face-img" src="${assetUrl(info.img)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+                return `<button type="button" class="rc-face ${nome === current ? 'selected' : ''}" data-value="${idEsc(nome)}" title="${idEsc(nome)}" aria-label="Raça ${idEsc(nome)}">${rcPlaceholderSVG(nome, info.ic)}${img}<span class="rc-face-name">${idEsc(nome)}</span></button>`;
             }).join('');
         }
 
@@ -6963,7 +7018,7 @@ function updateOrganizationDetails(organization) {
 
             const info = RACE_INFO[nome] || { ic: '✦', desc: '', skills: [] };
             const mods = RACE_MODS[nome] || { hp: 0, sp: 0, san: 0 };
-            portrait.innerHTML = rcPlaceholderSVG(nome, info.ic);
+            portrait.innerHTML = rcPlaceholderSVG(nome, info.ic) + (info.img ? `<img src="${assetUrl(info.img)}" alt="Retrato da raça ${idEsc(nome)}" onerror="this.remove()">` : '');
             pname.textContent = nome;
             rname.textContent = nome;
             rdesc.textContent = info.desc || '';
@@ -8972,50 +9027,14 @@ function renderIdentity() {
             I.innerHTML = `${last ? `<div class="cast-out ${last.cls}">${last.html}</div>` : ''}<ul class="tl">${rows.map(([k, v, raw]) => `<li><b>${k}</b><span>${raw ? v : idEsc(v)}</span></li>`).join('')}<li><b>Descrição</b><span class="nar">${idEsc(d)}</span></li></ul>`;
         }
 
-        // =============================================
-        // ✨ BÔNUS DE SLOTS DE MAGIA POR ITENS EQUIPADOS
-        // =============================================
-        // Itens que concedem +1 slot de magia quando equipados
-        const ITENS_BONUS_SLOTS = ['Grimório', 'Grimório Marcado', 'Varinha', 'Cajado', 'Tomo', 'Notas de Seo'];
-
-        // Categorias Superno que concedem +1 slot de magia quando escolhidas
-        const CATEGORIAS_SUPERNO_BONUS_SLOTS = ['Testemunha', 'Absconditus'];
-
-        function getBonusSlotsMagia() {
-            let bonus = 0;
-            const inv = state.inventory || {};
-            const p = state.personal || {};
-
-            // Verifica armas equipadas (armaPrincipal e armaSecundaria)
-            [inv.armaPrincipal, inv.armaSecundaria].forEach(nome => {
-                if (nome && ITENS_BONUS_SLOTS.includes(nome)) bonus++;
-            });
-
-            // Verifica acessórios equipados
-            const acc = state.acessorios || {};
-            (acc.equipados || []).forEach(id => {
-                if (id) {
-                    const it = acItem(id);
-                    if (it && ITENS_BONUS_SLOTS.includes(it.nome)) bonus++;
-                }
-            });
-
-            // Verifica categoria Superno do personagem
-            const categoriaSuperno = p.categoriaSuperno || '';
-            if (CATEGORIAS_SUPERNO_BONUS_SLOTS.includes(categoriaSuperno)) bonus++;
-
-            return bonus;
-        }
-
         function grRenderSlots() {
-            const rk = grRankIdx(), baseLimit = Math.max(0, rk + 1), bonusSlots = getBonusSlotsMagia(), limit = baseLimit + bonusSlots, known = grKnown().map(grSpell).filter(Boolean), R = ID_RANK_INFO[state.personal.ranking], v = state.vitals || {};
+            const rk = grRankIdx(), limit = Math.max(0, rk + 1), known = grKnown().map(grSpell).filter(Boolean), R = ID_RANK_INFO[state.personal.ranking], v = state.vitals || {};
             let slots = '';
             for (let i = 0; i < 6; i++) {
                 if (known[i]) { const s = known[i], m = GR_EL[s[2]], rkC = rankVar(s[1]), rkT = rankText(s[1]); slots += `<button type="button" class="slot full ${s[0] === grSel ? 'on' : ''}" data-gr-sp="${idEsc(s[0])}" data-gr-pin style="--el:${m[1]};--rk:${rkC};--rkText:${rkT}" title="${idEsc(s[0])}"><i>${m[0]}</i><b>${s[1]}</b><span>${idEsc(s[0])}</span></button>`; }
                 else if (i < limit) slots += `<div class="slot empty"><i>＋</i><span>Livre</span></div>`;
                 else slots += `<div class="slot lock" style="--rk:${rankVar(GR_ORDER[i])}"><i>🔒</i><span>Rank ${GR_ORDER[i]}</span></div>`;
             }
-            const bonusTxt = bonusSlots > 0 ? ` + ${bonusSlots} bônus` : '';
             document.getElementById('grSlots').innerHTML = `<div class="slots-h"><strong>Magias equipadas</strong><span>Slots <b>${known.length}/${limit}</b></span><span>Rank <b>${state.personal.ranking || '—'}</b></span><span>Custo <b>${R ? R.custo + ' SAN' : '—'}</b></span><span>SAN <b>${v.sanAtual || 0}/${v.sanMax || 0}</b></span></div><div class="slots">${slots}</div>`;
         }
 
@@ -9218,6 +9237,9 @@ function renderIdentity() {
         let eqCat = 'armas-brancas', eqSel = null, eqTab = 'attr', eqMsg = null;
         const eqByName = n => EQ_ITEMS.find(i => i.nome === n);
         const eqAr = () => (state.arsenal = Object.assign({ kits: 0, ervas: 0, mestre: false, orgGrant: '', cena: { n: 0, streak: 0 }, imagens: {} }, state.arsenal || {}));
+        /* Imagem do item: upload do jogador tem prioridade; senão, o asset padrão da pasta assets/. */
+        const eqImg = it => (eqAr().imagens || {})[it.nome] || (ITEM_ASSETS[it.nome] ? assetUrl(ITEM_ASSETS[it.nome]) : '');
+        const eqHasCustomImg = it => !!((eqAr().imagens || {})[it.nome]);
         const eqSlots = () => [state.inventory.armaPrincipal || '', state.inventory.armaSecundaria || ''];
         const eqIsEq = n => eqSlots().includes(n) || state.inventory.granada1 === n || state.inventory.granada2 === n;
         const eqOrgGear = o => (ID_ORG[o] ? ID_ORG[o].gear : []);
@@ -9357,10 +9379,10 @@ function renderIdentity() {
 
             const c = document.getElementById('eqCenter'), r = document.getElementById('eqRight');
             if (!it) { c.innerHTML = ''; r.innerHTML = '<div class="hud-empty">SELECIONE UM ITEM</div>'; return; }
-            const img = ar.imagens[it.nome];
+            const img = eqImg(it);
             const orgs = eqOrgsOf(it.nome);
             const rkC = eqRankVar(it.rk), rkT = eqRankText(it.rk);
-            c.innerHTML = `<div class="hud-view" data-eq-img style="--rk:${rkC};--rkText:${rkT}" title="Clique para usar sua própria imagem"><span class="hud-view-rank">RANK ${it.rk}</span>${img ? `<img src="${img}" alt="${idEsc(it.nome)}">` : eqSvg(it.icon)}<span class="tip">${img ? 'CLIQUE PARA TROCAR · SHIFT+CLIQUE REMOVE' : 'CLIQUE PARA ADICIONAR IMAGEM'}</span></div>
+            c.innerHTML = `<div class="hud-view" data-eq-img style="--rk:${rkC};--rkText:${rkT}" title="Clique para usar sua própria imagem"><span class="hud-view-rank">RANK ${it.rk}</span>${img ? `<img src="${img}" alt="${idEsc(it.nome)}">` : eqSvg(it.icon)}<span class="tip">${eqHasCustomImg(it) ? 'CLIQUE PARA TROCAR · SHIFT+CLIQUE VOLTA AO ASSET PADRÃO' : 'CLIQUE PARA USAR SUA PRÓPRIA IMAGEM'}</span></div>
                 <div class="hud-info" style="--rk:${rkC};--rkText:${rkT}"><div><span>Classificação</span><b>${idEsc(it.cls)}</b></div><div><span>Rank</span><b><span class="rk-badge">${it.rk} · ${idEsc(EQ_RANK_LABEL[it.rk] || it.rk)}</span></b></div><div><span>Organizações</span><b>${orgs.length ? idEsc(orgs.join(', ')) : 'Sem vínculo (Mestre)'}</b></div><div><span>${idEsc(it.t3[0])}</span><b>${idEsc(it.t3[1])}</b></div></div>`;
 
             const trows = it.rows || [['Dano', it.dano + ' + Atributo + Habilidade'], ['Atributo', it.atr], ...it.regras.map(x => ['Regra', x])];
@@ -9439,25 +9461,14 @@ function renderIdentity() {
         }
 
         // =============================================
-        // ✨ ACESSÓRIOS — 1 Colar, 2 Anéis, 1 Amuleto, 1 Tomo (5 slots totais)
+        // ✨ ACESSÓRIOS — 2 Anéis, 1 Amuleto e 2 slots extras (concedidos pelo Mestre)
         // =============================================
         const AC_STD = [
-            // Itens padrão do sistema (para criação manual)
-            { id: 'Colar', nome: 'Colar', tipo: 'colar', icon: '📿', rk: 'E', units: 1, efeito: 'Colar de acesso.', regra: 'Slot de colar.' },
-            { id: 'Anel', nome: 'Anel', tipo: 'anel', icon: '💍', rk: 'B', units: 2, efeito: '1 vez por cena, permite repetir a rolagem de efeito de uma magia, mantendo o segundo resultado.', regra: 'Custo de SAN é pago apenas uma vez.' },
-            { id: 'Amuleto', nome: 'Amuleto', tipo: 'amuleto', icon: '🔮', rk: 'E', units: 1, efeito: '+5 SAN máximo.', regra: 'Não recupera SAN por si só.' },
-            { id: 'Tomo', nome: 'Tomo', tipo: 'tomo', icon: '📖', rk: 'D', units: 1, efeito: '+1 Superno em testes de conjuração realizados com o tomo. Concede +1 slot de magia.', regra: 'Não reduz custo de SAN. Concede +1 slot de magia enquanto equipado.' },
-
-            // Acessórios catalogados (regra 7.2)
-            { id: 'anel-trevo', nome: 'Anel Trevo de Três Folhas', tipo: 'anel', icon: '🍀', rk: 'B', units: 2, efeito: '3 vezes por cena, permite repetir a rolagem de efeito de uma magia, mantendo o segundo resultado.', regra: 'O custo de SAN da magia é pago apenas uma vez.' },
-            { id: 'anel-ambicao', nome: 'Anel da Ambição', tipo: 'anel', icon: '💍', rk: 'C', units: 1, efeito: 'Ao causar dano a um inimigo, no próximo turno recebe +2 Superno e +1D4 de dano.', regra: 'Custa 15 SAN por utilização; 2 vezes por cena.' },
-            { id: 'tomo-notas-seo', nome: 'Notas de Seo', tipo: 'tomo', icon: '📖', rk: 'D', units: 1, efeito: '+1 Superno em testes de conjuração realizados com o tomo. Se a magia for de cura, cura +2D6.', regra: 'Não reduz custo de SAN. Concede +1 slot de magia enquanto equipado.' },
-            { id: 'amuleto-quartzo', nome: 'Amuleto de Quartzo', tipo: 'amuleto', icon: '🔮', rk: 'E', units: 1, efeito: '+20 SAN máximo.', regra: 'Não recupera SAN por si só.' },
-            { id: 'anel-fogo', nome: 'Anel de Fogo', tipo: 'anel', icon: '🔥', rk: 'S', units: 1, efeito: 'Amplifica magia de fogo: +4D6 em dano e multiplica por 2 o alcance, o tamanho e o raio da técnica. Também permite criar teletransportes através de símbolos.', regra: 'Para ativar o teletransporte, precisa de fonte externa de calor: fogo mágico, isqueiro, fósforo, fogueira ou tocha.' },
+            { id: 'Anel', nome: 'Anel', tipo: 'anel', icon: '💍', img: ACCESSORY_ASSETS['Anel'], rk: 'B', units: 2, efeito: '1 vez por cena, permite repetir a rolagem de efeito de uma magia, mantendo o segundo resultado.', regra: 'Custo de SAN é pago apenas uma vez.' },
+            { id: 'Amuleto', nome: 'Amuleto', tipo: 'amuleto', icon: '📿', img: ACCESSORY_ASSETS['Amuleto'], rk: 'E', units: 1, efeito: '+5 SAN máximo.', regra: 'Não recupera SAN por si só.' }
         ];
-
-        // índice do slot: 0 Colar · 1 Anel I · 2 Anel II · 3 Amuleto · 4 Tomo (a = ângulo no pentágono)
-        const AC_SLOTS = [{ k: 'colar', n: 'Colar', a: 198 }, { k: 'anel', n: 'Anel I', a: 126 }, { k: 'anel', n: 'Anel II', a: 54 }, { k: 'amuleto', n: 'Amuleto', a: -90 }, { k: 'tomo', n: 'Tomo', a: -18 }];
+        // índice do slot: 0 Anel I · 1 Anel II · 2 Amuleto · 3 Extra I · 4 Extra II (a = ângulo no pentágono)
+        const AC_SLOTS = [{ k: 'anel', n: 'Anel I', a: 198 }, { k: 'anel', n: 'Anel II', a: 126 }, { k: 'amuleto', n: 'Amuleto', a: -90 }, { k: 'extra', n: 'Extra I', a: 54 }, { k: 'extra', n: 'Extra II', a: -18 }];
         const AC_RING = [2, 4, 3, 1, 0];
         const AC_NODES = ['◉', 'Ω', '☾', '△', '☀'];
         let acSel = 'Anel', acSlot = -1, acMsg = null;
@@ -9550,7 +9561,7 @@ function renderIdentity() {
             }).join('');
             const slots = AC_SLOTS.map((s, i) => {
                 const p = acPt(s.a, R), it = e.equipados[i] ? acItem(e.equipados[i]) : null, open = acOpen(i);
-                return `<button type="button" class="ac-slot ${it ? 'full' : ''} ${open ? '' : 'lock'} ${acSlot === i ? 'sel' : ''}" data-ac-slot="${i}" style="left:${p[0]}%;top:${p[1]}%" title="${s.n}${open ? '' : ' (bloqueado: concedido pelo Mestre)'}"><span class="fr"><span class="gem">${it ? it.icon : (open ? '◇' : '🔒')}</span></span><em>${s.n}</em></button>`;
+                return `<button type="button" class="ac-slot ${it ? 'full' : ''} ${open ? '' : 'lock'} ${acSlot === i ? 'sel' : ''}" data-ac-slot="${i}" style="left:${p[0]}%;top:${p[1]}%" title="${s.n}${open ? '' : ' (bloqueado: concedido pelo Mestre)'}"><span class="fr"><span class="gem">${it ? (it.img ? `<img src="${assetUrl(it.img)}" alt="">` : it.icon) : (open ? '◇' : '🔒')}</span></span><em>${s.n}</em></button>`;
             }).join('');
             stage.innerHTML = `<svg class="ac-lines" viewBox="0 0 100 100" aria-hidden="true">${acMedal()}${arcs}</svg>${nodes}${slots}`;
 
@@ -9558,12 +9569,12 @@ function renderIdentity() {
             const items = acItems(), total = Math.max(10, Math.ceil(items.length / 5) * 5);
             document.getElementById('acGrid').innerHTML = items.map(it => {
                 const used = acUsed(it.id), rkv = (it.rk && typeof eqRankVar === 'function') ? '' : '';
-                return `<button type="button" class="ac-tile ${it.tipo} ${used ? 'eq' : ''} ${it.id === acSel ? 'sel' : ''}" data-ac-item="${idEsc(it.id)}" title="${idEsc(it.nome)}">${it.icon}${it.rk ? `<span class="rkb">${it.rk}</span>` : ''}${it.units > 1 ? `<span class="cnt">${used}/${it.units}</span>` : ''}</button>`;
+                return `<button type="button" class="ac-tile ${it.tipo} ${used ? 'eq' : ''} ${it.id === acSel ? 'sel' : ''}" data-ac-item="${idEsc(it.id)}" title="${idEsc(it.nome)}">${it.img ? `<img src="${assetUrl(it.img)}" alt="" loading="lazy" onerror="this.remove()">` : it.icon}${it.rk ? `<span class="rkb">${it.rk}</span>` : ''}${it.units > 1 ? `<span class="cnt">${used}/${it.units}</span>` : ''}</button>`;
             }).join('') + Array.from({ length: total - items.length }, () => '<div class="ac-tile empty" aria-hidden="true"></div>').join('');
 
             const it = acItem(acSel), used = it ? acUsed(it.id) : 0;
             document.getElementById('acInfo').innerHTML = it ? `<h3>${it.icon} ${idEsc(it.nome)}</h3><p>${idEsc(it.efeito)}</p>${it.regra ? `<p>${idEsc(it.regra)}</p>` : ''}
-                <div class="meta">${it.tipo === 'outro' ? 'Slot extra' : it.tipo === 'anel' ? 'Slot de anel' : it.tipo === 'colar' ? 'Slot de colar' : it.tipo === 'amuleto' ? 'Slot de amuleto' : 'Slot de tomo'} · equipado ${used}/${it.units}${it.custom ? ' · acessório da campanha' : ' · item Superno'}</div>
+                <div class="meta">${it.tipo === 'outro' ? 'Slot extra' : it.tipo === 'anel' ? 'Slot de anel' : 'Slot de amuleto'} · equipado ${used}/${it.units}${it.custom ? ' · acessório da campanha' : ' · item Superno'}</div>
                 ${it.custom ? `<button type="button" class="del" data-ac-del="${idEsc(it.id)}">Excluir acessório</button>` : ''}` : '<p>Selecione um acessório.</p>';
 
             const msg = document.getElementById('acMsg');
@@ -9622,9 +9633,9 @@ function renderIdentity() {
         }
 
         function ivArt(o) {
-            if (o.type === 'item') { const it = eqByName(o.nome), img = (eqAr().imagens || {})[o.nome]; return { html: img ? `<img src="${img}" alt="">` : eqSvg(it.icon), rk: it.rk, it }; }
+            if (o.type === 'item') { const it = eqByName(o.nome), img = eqImg(it); return { html: img ? `<img src="${img}" alt="">` : eqSvg(it.icon), rk: it.rk, it }; }
             if (o.type === 'spell') { const s = grSpell(o.nome), m = GR_EL[s[2]]; return { html: `<i style="font-style:normal">${m[0]}</i>`, rk: s[1], el: m[1], s }; }
-            const it = acItem(o.id); return { html: `<i style="font-style:normal">${it.icon}</i>`, rk: it.rk || '', acc: it };
+            const it = acItem(o.id); return { html: it.img ? `<img src="${assetUrl(it.img)}" alt="">` : `<i style="font-style:normal">${it.icon}</i>`, rk: it.rk || '', acc: it };
         }
         const ivRk = r => (r ? `--rk:${eqRankVar(r)};--rkText:${eqRankText(r)}` : '--rk:#5a4a4a');
 
@@ -9962,7 +9973,7 @@ function renderIdentity() {
                 const slots = AC_SLOTS.map((s, i) => {
                     const p = acPt(s.a, R), it = e.equipados[i] ? acItem(e.equipados[i]) : null, open = acOpen(i);
                     const sel = it && cxSel && cxSel.type === 'acc' && cxSel.id === it.id && cxSel.slot === i;
-                    return `<button type="button" class="cx-dia ${it ? 'full' : ''} ${open ? '' : 'lock'} ${sel ? 'sel' : ''}" ${it ? `data-cx-acc="${idEsc(it.id)}" data-slot="${i}"` : ''} style="left:${p[0]}%;top:${p[1]}%" title="${s.n}${it ? ' — ' + idEsc(it.nome) : open ? ' (livre)' : ' (bloqueado)'}"><span class="fr"><span class="gem">${it ? it.icon : (open ? '◇' : '🔒')}</span></span></button>`;
+                    return `<button type="button" class="cx-dia ${it ? 'full' : ''} ${open ? '' : 'lock'} ${sel ? 'sel' : ''}" ${it ? `data-cx-acc="${idEsc(it.id)}" data-slot="${i}"` : ''} style="left:${p[0]}%;top:${p[1]}%" title="${s.n}${it ? ' — ' + idEsc(it.nome) : open ? ' (livre)' : ' (bloqueado)'}"><span class="fr"><span class="gem">${it ? (it.img ? `<img src="${assetUrl(it.img)}" alt="">` : it.icon) : (open ? '◇' : '🔒')}</span></span></button>`;
                 }).join('');
                 ring.innerHTML = `<svg class="cx-lines" viewBox="0 0 100 100" aria-hidden="true">${acMedal()}${arcs}</svg>${nodes}${slots}<button type="button" class="cx-core" data-cx-toggle title="Alternar para as magias" aria-label="Alternar para as magias"></button>`;
             }
@@ -9974,7 +9985,7 @@ function renderIdentity() {
             const ar = eqAr(), inv = state.inventory;
             const sel = (type, id) => (cxSel && cxSel.type === type && cxSel.id === id ? 'sel' : '');
             const tile = (name, cap, cnt, type) => {
-                const it = name ? eqByName(name) : null, img = it ? (ar.imagens || {})[it.nome] : '';
+                const it = name ? eqByName(name) : null, img = it ? eqImg(it) : '';
                 if (!it) return `<div class="cx-slot empty" title="Slot vazio">${cap ? `<span class="cap">${cap}</span>` : ''}</div>`;
                 return `<button type="button" class="cx-slot ${sel('item', it.nome)}" data-cx-item="${idEsc(it.nome)}" title="${idEsc(it.nome)}">${img ? `<img src="${img}" alt="">` : eqSvg(it.icon)}${cnt != null ? `<span class="cnt">${cnt}</span>` : ''}${cap ? `<span class="cap">${cap}</span>` : ''}</button>`;
             };
@@ -9988,7 +9999,7 @@ function renderIdentity() {
             if (!cxSel) return null;
             if (cxSel.type === 'item') {
                 const it = eqByName(cxSel.id); if (!it) return null;
-                const img = (eqAr().imagens || {})[it.nome];
+                const img = eqImg(it);
                 const m = it.dano.match(/(\d+)D6/), flat = (it.dano.match(/D6\s*\+\s*(\d+)(?!\s*D)/) || [0, 0])[1] | 0, avg = m ? +m[1] * 3.5 + flat : null;
                 const rows = it.rows || [['Dano', it.dano + ' + Atributo + Habilidade'], ['Atributo', it.atr], ...it.regras.map(x => ['Regra', x])];
                 return { title: it.nome, sub: it.cls, rk: it.rk, art: img ? `<img src="${img}" alt="">` : eqSvg(it.icon), rows, req: it.req, info: it.info, pct: avg === null ? null : Math.min(100, Math.round(avg / 17.5 * 100)), avg,
@@ -10002,7 +10013,7 @@ function renderIdentity() {
                     req: `Conjuração: D20 ≥ 10 · custo ${I.custo} SAN`, info: [x, d], pct: null, act: ['cast', '🎲 Conjurar', false] };
             }
             const it = acItem(cxSel.id); if (!it) return null;
-            return { title: it.nome, sub: 'Acessório · ' + (it.tipo === 'outro' ? 'slot extra' : it.tipo), rk: it.rk, art: `<span class="big">${it.icon}</span>`,
+            return { title: it.nome, sub: 'Acessório · ' + (it.tipo === 'outro' ? 'slot extra' : it.tipo), rk: it.rk, art: it.img ? `<img src="${assetUrl(it.img)}" alt="">` : `<span class="big">${it.icon}</span>`,
                 rows: [['Efeito', it.efeito], ...(it.regra ? [['Regra', it.regra]] : []), ['Slot', AC_SLOTS[cxSel.slot] ? AC_SLOTS[cxSel.slot].n : '—']], req: 'Acessório equipado', info: [it.efeito, it.regra].filter(Boolean), pct: null, act: null };
         }
 
