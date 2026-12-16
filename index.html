@@ -9230,18 +9230,10 @@ function renderIdentity() {
 
         function eqWhy(it) {
             if (eqIsEq(it.nome)) return '';
-            // Arremessáveis vão para slots Granada 1/2 — sem restrição de organização
-            if (it.cat === 'arremessaveis') return '';
             const slots = eqSlots();
             if (slots[0] && slots[1]) return 'Slots cheios: remova uma arma antes.';
             if (eqAr().mestre) return '';
             if (it.cat === 'lendarias') return 'Lendárias não podem ser escolhidas na criação (Modo Mestre libera).';
-            if (!eqAllGear().has(it.nome)) return 'Não consta nas armas de nenhuma Organização (Modo Mestre libera).';
-            const org = state.personal.organizacao;
-            if (org) {
-                const own = eqOrgGear(org);
-                if (!own.includes(it.nome) && slots.filter(n => n && !own.includes(n)).length >= 1) return 'Só 1 das duas armas pode vir de outra Organização.';
-            }
             return '';
         }
 
