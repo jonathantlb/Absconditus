@@ -329,7 +329,7 @@
 
     <section class="full-screen" id="loginScreen" hidden>
         <form class="gate-card" id="loginForm">
-            <img class="gate-logo" src="assets/logos/absconditus-a.png" alt="Absconditus">
+            <img class="gate-logo" src="../assets/logos/absconditus-a.png" alt="Absconditus">
             <h1>ABSCONDITUS</h1>
             <p class="gate-kicker">Painel do Mestre</p>
             <label for="masterEmail">E-mail</label>
@@ -347,7 +347,7 @@
 
     <section class="full-screen" id="deniedScreen" hidden>
         <div class="gate-card">
-            <img class="gate-logo" src="assets/logos/absconditus-a.png" alt="Absconditus">
+            <img class="gate-logo" src="../assets/logos/absconditus-a.png" alt="Absconditus">
             <h1>Acesso restrito</h1>
             <p>Esta conta não possui permissão de mestre.</p>
             <div class="gate-actions">
@@ -360,7 +360,7 @@
     <div class="master-app" id="masterApp" hidden>
         <header class="topbar">
             <div class="brand">
-                <img src="assets/logos/absconditus-a.png" alt="">
+                <img src="../assets/logos/absconditus-a.png" alt="">
                 <div><h1>ABSCONDITUS</h1><small>Painel do Mestre</small></div>
             </div>
             <div class="top-actions">
@@ -404,7 +404,7 @@
                 </section>
                 <section class="empty-state" id="emptyState">
                     <div>
-                        <img src="assets/logos/absconditus-a.png" alt="">
+                        <img src="../assets/logos/absconditus-a.png" alt="">
                         <h2>Selecione um personagem</h2>
                         <p>Escolha uma ficha na lista para iniciar a consulta.</p>
                     </div>
@@ -412,7 +412,7 @@
 
                 <section id="characterView" hidden>
                     <div class="character-hero">
-                        <img class="hero-photo" id="heroPhoto" src="assets/logos/absconditus-a.png" alt="Foto do personagem">
+                        <img class="hero-photo" id="heroPhoto" src="../assets/logos/absconditus-a.png" alt="Foto do personagem">
                         <div class="hero-info">
                             <h2 id="heroName">Personagem</h2>
                             <div class="hero-codename" id="heroCodename"></div>
@@ -636,7 +636,7 @@
                 button.type = 'button';
                 button.className = `character-item${character.id === activeCharacterId ? ' active' : ''}${character.arquivado ? ' archived' : ''}`;
                 button.innerHTML = `
-                    <img class="character-thumb" src="${escapeHtml(character.miniatura || character.ficha?.credCard?.fotoBase64 || 'assets/logos/absconditus-a.png')}" alt="">
+                    <img class="character-thumb" src="${escapeHtml(character.miniatura || character.ficha?.credCard?.fotoBase64 || '../assets/logos/absconditus-a.png')}" alt="">
                     <span>
                         <span class="character-name">${escapeHtml(summary.nome || 'Investigador sem nome')}</span>
                         <span class="character-codename">${escapeHtml(summary.codinome || 'Sem codinome')}</span>
@@ -685,7 +685,7 @@
             return {
                 name: summary.nome || (npc ? 'NPC sem nome' : 'Jogador sem nome'),
                 codename: summary.codinome || (npc ? (item.tipo === 'inimigo' ? 'Inimigo' : 'NPC') : 'Sem codinome'),
-                photo: item.miniatura || item.ficha?.credCard?.fotoBase64 || 'assets/logos/absconditus-a.png',
+                photo: item.miniatura || item.ficha?.credCard?.fotoBase64 || '../assets/logos/absconditus-a.png',
                 currentHp: npc ? (item.ficha?.vitals?.hpAtual ?? summary.hpAtual ?? 0) : (summary.hpAtual ?? 0),
                 maxHp: npc ? (item.ficha?.vitals?.hpMax ?? summary.hpMax ?? 0) : (summary.hpMax ?? 0),
                 ranking: item.ficha?.personal?.ranking || summary.ranking || '—'
@@ -831,7 +831,7 @@
             const sheet = activeSheet;
             const personal = sheet.personal || {};
             const vitals = sheet.vitals || {};
-            $('heroPhoto').src = sheet.credCard?.fotoBase64 || character.miniatura || 'assets/logos/absconditus-a.png';
+            $('heroPhoto').src = sheet.credCard?.fotoBase64 || character.miniatura || '../assets/logos/absconditus-a.png';
             $('heroName').textContent = personal.nome || 'Investigador sem nome';
             $('heroCodename').textContent = personal.codinome ? `Codinome: ${personal.codinome}` : 'Sem codinome';
             $('heroFacts').innerHTML = [
