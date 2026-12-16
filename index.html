@@ -9230,6 +9230,8 @@ function renderIdentity() {
 
         function eqWhy(it) {
             if (eqIsEq(it.nome)) return '';
+            // Arremessáveis vão para slots Granada 1/2 — sem restrição de organização
+            if (it.cat === 'arremessaveis') return '';
             const slots = eqSlots();
             if (slots[0] && slots[1]) return 'Slots cheios: remova uma arma antes.';
             if (eqAr().mestre) return '';
