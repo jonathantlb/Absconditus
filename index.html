@@ -4886,6 +4886,9 @@
         #combate .cx-dia.sel .fr{border-color:#fff;box-shadow:0 0 0 3px #080c1c,0 0 0 5px #fff,0 0 22px rgba(255,255,255,.5)}
         #combate .cx-dia.lock{cursor:not-allowed}
         #combate .cx-dia.lock .fr{border-color:#2d3558;box-shadow:0 0 0 3px #080c1c}
+        #combate .cx-gem-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;border-radius:2px}
+        #combate .cx-gem{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font-size:clamp(1.1rem,3vw,1.7rem);opacity:1;z-index:1}
+        #combate .cx-art-img{max-width:120px;max-height:120px;object-fit:cover;object-position:center;display:block;margin:0 auto 12px;border-radius:4px}
         #combate .cx-node{position:absolute;display:grid;place-items:center;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#10183a;border:2px solid #56648f;color:#ffe0a0;font-size:.7rem}
         #combate .cx-node.on{border-color:#f2b84b;box-shadow:0 0 8px #f2b84b}
         #combate .cx-bar{display:grid;grid-template-columns:auto auto auto auto;justify-content:center;gap:6px;padding:14px 8px 20px;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:6px}
@@ -10010,7 +10013,8 @@ function renderIdentity() {
                 const slots = AC_SLOTS.map((s, i) => {
                     const p = acPt(s.a, R), it = e.equipados[i] ? acItem(e.equipados[i]) : null, open = acOpen(i);
                     const sel = it && cxSel && cxSel.type === 'acc' && cxSel.id === it.id && cxSel.slot === i;
-                    return `<button type="button" class="cx-dia ${it ? 'full' : ''} ${open ? '' : 'lock'} ${sel ? 'sel' : ''}" ${it ? `data-cx-acc="${idEsc(it.id)}" data-slot="${i}"` : ''} style="left:${p[0]}%;top:${p[1]}%" title="${s.n}${it ? ' — ' + idEsc(it.nome) : open ? ' (livre)' : ' (bloqueado)'}"><span class="fr"><span class="gem">${it ? it.icon : (open ? '◇' : '🔒')}</span></span></button>`;
+                    const gem = it ? (it.img ? `<img src="${it.img}" alt="${idEsc(it.nome)}" class="cx-gem-img">` : `<span class="cx-gem">${it.icon}</span>`) : (open ? '◇' : '🔒');
+                    return `<button type="button" class="cx-dia ${it ? 'full' : ''} ${open ? '' : 'lock'} ${sel ? 'sel' : ''}" ${it ? `data-cx-acc="${idEsc(it.id)}" data-slot="${i}"` : ''} style="left:${p[0]}%;top:${p[1]}%" title="${s.n}${it ? ' — ' + idEsc(it.nome) : open ? ' (livre)' : ' (bloqueado)'}"><span class="fr">${gem}</span></button>`;
                 }).join('');
                 ring.innerHTML = `<svg class="cx-lines" viewBox="0 0 100 100" aria-hidden="true">${acMedal()}${arcs}</svg>${nodes}${slots}<button type="button" class="cx-core" data-cx-toggle title="Alternar para as magias" aria-label="Alternar para as magias"></button>`;
             }
@@ -10050,7 +10054,7 @@ function renderIdentity() {
                     req: `Conjuração: D20 ≥ 10 · custo ${I.custo} SAN`, info: [x, d], pct: null, act: ['cast', '🎲 Conjurar', false] };
             }
             const it = acItem(cxSel.id); if (!it) return null;
-            return { title: it.nome, sub: 'Acessório · ' + (it.tipo === 'outro' ? 'slot extra' : it.tipo), rk: it.rk, art: `<span class="big">${it.icon}</span>`,
+            return { title: it.nome, sub: 'Acessório · ' + (it.tipo === 'outro' ? 'slot extra' : it.tipo), rk: it.rk, art: it.img ? `<img src="${it.img}" alt="${idEsc(it.nome)}" class="cx-art-img">` : `<span class="big">${it.icon}</span>`,
                 rows: [['Efeito', it.efeito], ...(it.regra ? [['Regra', it.regra]] : []), ['Slot', AC_SLOTS[cxSel.slot] ? AC_SLOTS[cxSel.slot].n : '—']], req: 'Acessório equipado', info: [it.efeito, it.regra].filter(Boolean), pct: null, act: null };
         }
 
