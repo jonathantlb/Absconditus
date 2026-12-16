@@ -4532,19 +4532,23 @@
         #grimoire .slots-h{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:12px;font-family:var(--font-mono);font-size:.64rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--bone-dim)}
         #grimoire .slots-h strong{font-family:var(--font-display);font-weight:400;font-size:1.05rem;letter-spacing:2px;color:#fff}
         #grimoire .slots-h b{font-weight:400;color:#fff}
-        #grimoire .slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-        #grimoire .slot{--el:#888;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 2px;background:none;border:0;color:var(--bone-dim);font-family:var(--font-mono);font-size:.55rem;letter-spacing:.5px;text-transform:uppercase;text-align:center}
-        #grimoire .slot i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;font-style:normal;font-size:1.7rem;background:radial-gradient(circle,#2a1a1a,#080606);border:2px solid var(--line-strong);outline:2px solid rgba(138,20,32,.5);outline-offset:2px}
+        #grimoire .slots{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+        #grimoire .slot{--el:#888;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:90px;height:110px;background:none;border:0;color:var(--bone-dim);font-family:var(--font-mono);font-size:.6rem;letter-spacing:.5px;text-transform:uppercase;text-align:center}
+        #grimoire .slot .slot-frame{position:relative;width:70px;height:70px;margin:0 auto 6px}
+        #grimoire .slot .slot-moldura{position:absolute;inset:0;width:100%;height:100%;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,2 78,21 98,50 78,79 50,98 22,79 2,50 22,21" fill="none" stroke="%23c41f2e" stroke-width="6" stroke-linejoin="round"/><polygon points="50,8 74,26 92,50 74,74 50,92 26,74 8,50 26,26" fill="none" stroke="%23f2efe8" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="50" r="28" fill="none" stroke="%234a1015" stroke-width="3"/></svg>');background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none;z-index:2}
+        #grimoire .slot .slot-inner{position:relative;width:56px;height:56px;margin:0 auto;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#2a1a1a,#080606);border:2px solid var(--line-strong);z-index:1}
+        #grimoire .slot .slot-inner img{width:100%;height:100%;object-fit:cover;object-position:center}
+        #grimoire .slot .slot-inner i{width:100%;height:100%;display:grid;place-items:center;font-style:normal;font-size:1.9rem;color:var(--el)}
+        #grimoire .slot .slot-label{position:absolute;bottom:-18px;left:0;width:100%;font-family:var(--font-mono);font-size:.62rem;letter-spacing:1px;text-transform:uppercase;color:var(--bone-dim);opacity:.9}
         #grimoire button.slot{cursor:pointer}
-        #grimoire .slot.full i{border-color:var(--rk,var(--blood-bright));text-shadow:0 0 12px var(--el);box-shadow:0 0 14px -3px var(--rk,var(--blood-bright))}
-        #grimoire .slot.on i{border-color:#fff}
-        #grimoire .slot.empty i{border-style:dashed;opacity:.6}
-        #grimoire .slot.lock i{opacity:.35;filter:grayscale(1)}
-        #grimoire .slot b{position:absolute;top:2px;left:calc(50% + 14px);padding:1px 5px;background:var(--rk,var(--blood));color:var(--rkText,#fff);border:1px solid var(--rk,var(--blood-bright));font-weight:400}
-        #grimoire .slot.lock b{background:#2a2a2a;color:var(--bone-dim);border-color:var(--line-strong)}
-        #grimoire .slot.lock span{color:var(--rk,var(--bone-dim));opacity:.75}
+        #grimoire .slot.full .slot-inner{border-color:var(--rk,var(--blood-bright));box-shadow:0 0 14px -3px var(--rk,var(--blood-bright))}
+        #grimoire .slot.on .slot-inner{border-color:#fff;box-shadow:0 0 18px -3px #fff}
+        #grimoire .slot.empty .slot-inner{border-style:dashed;opacity:.6}
+        #grimoire .slot.lock .slot-inner{opacity:.35;filter:grayscale(1)}
+        #grimoire .slot .slot-rank{position:absolute;top:2px;right:2px;padding:1px 5px;background:var(--rk,var(--blood));color:var(--rkText,#fff);border:1px solid var(--rk,var(--blood-bright));font-weight:400;font-size:.55rem}
+        #grimoire .slot.lock .slot-rank{background:#2a2a2a;color:var(--bone-dim);border-color:var(--line-strong)}
         #grimoire .slot span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-        @media (max-width:620px){#grimoire .slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+        @media (max-width:620px){#grimoire .slots{gap:10px}#grimoire .slot{width:70px;height:90px}#grimoire .slot .slot-frame{width:54px;height:54px}}
         @media (prefers-reduced-motion:reduce){#grimoire *{transition:none!important}}
         /* ================= EQUIPAMENTO — HUD ================= */
         #equipamento{--h-bg:#050505;--h-panel:rgba(13,13,13,.85);--h-line:#423f3a;--h-dim:#a29c8e;--h-text:#f2efe8;--h-glow:#c41f2e;--h-amber:#8a1420}
@@ -9043,12 +9047,12 @@ function renderIdentity() {
             const rk = grRankIdx(), baseLimit = Math.max(0, rk + 1), bonusSlots = getBonusSlotsMagia(), limit = baseLimit + bonusSlots, known = grKnown().map(grSpell).filter(Boolean), R = ID_RANK_INFO[state.personal.ranking], v = state.vitals || {};
             let slots = '';
             for (let i = 0; i < 6; i++) {
-                if (known[i]) { const s = known[i], m = GR_EL[s[2]], rkC = rankVar(s[1]), rkT = rankText(s[1]); slots += `<button type="button" class="slot full ${s[0] === grSel ? 'on' : ''}" data-gr-sp="${idEsc(s[0])}" data-gr-pin style="--el:${m[1]};--rk:${rkC};--rkText:${rkT}" title="${idEsc(s[0])}">${m[2] ? `<img src="${m[2]}" alt="${s[2]}" class="slot-el-img">` : `<i>${m[0]}</i>`}<b>${s[1]}</b><span>${idEsc(s[0])}</span></button>`; }
-                else if (i < limit) slots += `<div class="slot empty"><i>＋</i><span>Livre</span></div>`;
-                else slots += `<div class="slot lock" style="--rk:${rankVar(GR_ORDER[i])}"><i>🔒</i><span>Rank ${GR_ORDER[i]}</span></div>`;
+                if (known[i]) { const s = known[i], m = GR_EL[s[2]], rkC = rankVar(s[1]), rkT = rankText(s[1]); slots += `<button type="button" class="slot full ${s[0] === grSel ? 'on' : ''}" data-gr-sp="${idEsc(s[0])}" data-gr-pin style="--el:${m[1]};--rk:${rkC};--rkText:${rkT}" title="${idEsc(s[0])}"><div class="slot-frame"><div class="slot-moldura"></div><div class="slot-inner">${m[2] ? `<img src="${m[2]}" alt="${s[2]}" class="slot-el-img">` : `<i>${m[0]}</i>`}</div><span class="slot-rank">Rank ${rkT}</span></div><div class="slot-label">${idEsc(s[0])}</div></button>`; }
+                else if (i < limit) slots += `<div class="slot empty"><div class="slot-frame"><div class="slot-moldura"></div><div class="slot-inner"><i style="color:var(--bone-dim)">＋</i></div></div><div class="slot-label">Livre</div></div>`;
+                else slots += `<div class="slot lock" style="--rk:${rankVar(GR_ORDER[i])}"><div class="slot-frame"><div class="slot-moldura"></div><div class="slot-inner"><i style="color:var(--bone-dim)">🔒</i></div></div><div class="slot-label">Rank ${GR_ORDER[i]}</div></div>`;
             }
             const bonusTxt = bonusSlots > 0 ? ` + ${bonusSlots} bônus` : '';
-            document.getElementById('grSlots').innerHTML = `<div class="slots-h"><strong>Magias equipadas</strong><span>Slots <b>${known.length}/${limit}</b></span><span>Rank <b>${state.personal.ranking || '—'}</b></span><span>Custo <b>${R ? R.custo + ' SAN' : '—'}</b></span><span>SAN <b>${v.sanAtual || 0}/${v.sanMax || 0}</b></span></div><div class="slots">${slots}</div>`;
+            document.getElementById('grSlots').innerHTML = `<div class="slots-h"><strong>MAGIAS EQUIPADAS</strong><span>Slots <b>${known.length}/${limit}</b></span><span>Rank <b>${state.personal.ranking || '—'}</b></span><span>Custo <b>${R ? R.custo + ' SAN' : '—'}</b></span><span>SAN <b>${v.sanAtual || 0}/${v.sanMax || 0}</b></span></div><div class="slots">${slots}</div>`;
         }
 
         function renderGrimoire() {
