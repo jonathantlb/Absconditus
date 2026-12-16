@@ -9218,6 +9218,48 @@ function renderIdentity() {
          ['Ōtenta (大典太)', 'Katana Larga (3,5 cm) / Grande — Requer Força 3+', '5D6 + Força + Espadas', 'Força / Superno', '8 SAN por Expurgo', 'Barreira Maeda: a largura anormal repele o sobrenatural; pássaros e insetos não se aproximam a 2 m. Aliados a 3 m ganam +3 HP Máx temporário com lâmina desembainhada. 1x/dia, tocar a lâmina em um aliado cura 1D6+2 HP sem Medicina.', 'Expulsão do Corvo: ao gastar 8 SAN e erguer a lâmina, pulso de 8 m. Yokai, Sombras e Corrompidos fazem teste de Determinação CD 18 ou são empurrados 6 m e não podem entrar por 2 turnos. Contra possuídos, chance de expulsar a entidade (CD 20).', 'Curou a filha de Maeda Toshiie; nenhuma ave se aproxima de onde está guardada. Regalia dos shoguns Ashikaga. Mantida por Maeda-ikueikai.']
         ].forEach(([nome, tipo, dano, atr, san, pas, ati, lenda]) => EQ_ITEMS.push({ nome, icon: 'katana', rk: 'S', cat: 'lendarias', cls: 'Arma Superno Lendária · Rank S', dano, atr, t3: ['Tipo / Porte', tipo], rows: [['Dano', dano], ['Custo SAN', san], ['Passivo', pas], ['Ativo', ati]], info: [lenda, 'No crítico 20, aplica 2D4 de Sangramento + Efeito Especial. Causa 1 Corrupção se usada com SAN < 10.', 'Todas as Lendárias ignoram imunidade a Sangramento de criaturas Rank A−. Se o usuário falhar em teste de SAN enquanto empunha Rank S, role 1D6: em 1, a arma toma controle por 1 turno narrado pelo Mestre.'], req: 'Superno 5 · 5 pts na Habilidade · SAN Máx 40+' }));
 
+        // =============================================
+        // 🖼️ IMAGENS DOS ASSETS — associar imagens aos itens do Arsenal
+        // =============================================
+        const EQ_IMGS = {
+            // Armas Brancas
+            'Katana': 'assets/Armas Branca/Katana.webp',
+            'Espada reta': 'assets/Armas Branca/Espada Reta.webp',
+            'Rapieira': 'assets/Armas Branca/Rapieira.webp',
+            'Machado 1 mão': 'assets/Armas Branca/Machado 1 Mão.webp',
+            'Machado 2 mãos': 'assets/Armas Branca/Machado 2 Mãos.webp',
+            'Adaga': 'assets/Armas Branca/Adaga.webp',
+            'Arco & Flecha': 'assets/Armas Branca/Arco & Flecha.webp',
+            'Bastão curto': 'assets/Armas Branca/Bastão Curto.webp',
+            'Bastão longo': 'assets/Armas Branca/Bastão Longo.webp',
+            'Corrente/Chicote': 'assets/Armas Branca/Corrente - Chicote.webp',
+
+            // Armas de Fogo
+            'Pistola': 'assets/Armas de Fogo/Pistola — E Branco.webp',
+            'SMG': 'assets/Armas de Fogo/SMG — C Azul.webp',
+            'Rifle de assalto': 'assets/Armas de Fogo/Rifle de Assalto — B Roxo.webp',
+            'Rifle de precisão': 'assets/Armas de Fogo/Rifle de Precisão — A Laranja.webp',
+
+            // Arremessáveis
+            'Faca': 'assets/Arremessáveis/Faca — E Branco.webp',
+            'Estrelas ninja': 'assets/Arremessáveis/Estrelas Ninja — E Branco.webp',
+            'Granada de Fragmentação': 'assets/Arremessáveis/Granada de Fragmentação — B Roxo.webp',
+            'Granada de Luz': 'assets/Arremessáveis/Granada de Luz — C Azul.webp',
+            'Granada de Fumaça': 'assets/Arremessáveis/Granada de Fumaça — C Azul.webp',
+
+            // Itens Superno
+            'Grimório/Tomo': 'assets/Itens Superno/Grimório — D Verde.webp',
+            'Grimório/Tomo Marcado': 'assets/Itens Superno/Grimório — D Verde.webp',
+            'Varinha': 'assets/Itens Superno/Varinha — B Roxo.webp',
+            'Cajado': 'assets/Itens Superno/Cajado — B Roxo.webp',
+
+            // Consumíveis
+            'Erva do Véu': 'assets/Consumíveis/Erva do Véu — C Azul.webp',
+            'Kit Médico': 'assets/Consumíveis/Kit Médico — D Verde.webp',
+        };
+
+        EQ_ITEMS.forEach(it => { if (EQ_IMGS[it.nome]) it.img = EQ_IMGS[it.nome]; });
+
         let eqCat = 'armas-brancas', eqSel = null, eqTab = 'attr', eqMsg = null;
         const eqByName = n => EQ_ITEMS.find(i => i.nome === n);
         const eqAr = () => (state.arsenal = Object.assign({ kits: 0, ervas: 0, mestre: false, orgGrant: '', cena: { n: 0, streak: 0 }, imagens: {} }, state.arsenal || {}));
@@ -9354,7 +9396,7 @@ function renderIdentity() {
 
             const c = document.getElementById('eqCenter'), r = document.getElementById('eqRight');
             if (!it) { c.innerHTML = ''; r.innerHTML = '<div class="hud-empty">SELECIONE UM ITEM</div>'; return; }
-            const img = ar.imagens[it.nome];
+            const img = ar.imagens[it.nome] || it.img;
             const orgs = eqOrgsOf(it.nome);
             const rkC = eqRankVar(it.rk), rkT = eqRankText(it.rk);
             c.innerHTML = `<div class="hud-view" data-eq-img style="--rk:${rkC};--rkText:${rkT}" title="Clique para usar sua própria imagem"><span class="hud-view-rank">RANK ${it.rk}</span>${img ? `<img src="${img}" alt="${idEsc(it.nome)}">` : eqSvg(it.icon)}<span class="tip">${img ? 'CLIQUE PARA TROCAR · SHIFT+CLIQUE REMOVE' : 'CLIQUE PARA ADICIONAR IMAGEM'}</span></div>
@@ -9985,7 +10027,7 @@ function renderIdentity() {
             if (!cxSel) return null;
             if (cxSel.type === 'item') {
                 const it = eqByName(cxSel.id); if (!it) return null;
-                const img = (eqAr().imagens || {})[it.nome];
+                const img = (eqAr().imagens || {})[it.nome] || it.img;
                 const m = it.dano.match(/(\d+)D6/), flat = (it.dano.match(/D6\s*\+\s*(\d+)(?!\s*D)/) || [0, 0])[1] | 0, avg = m ? +m[1] * 3.5 + flat : null;
                 const rows = it.rows || [['Dano', it.dano + ' + Atributo + Habilidade'], ['Atributo', it.atr], ...it.regras.map(x => ['Regra', x])];
                 return { title: it.nome, sub: it.cls, rk: it.rk, art: img ? `<img src="${img}" alt="">` : eqSvg(it.icon), rows, req: it.req, info: it.info, pct: avg === null ? null : Math.min(100, Math.round(avg / 17.5 * 100)), avg,
