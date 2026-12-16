@@ -4470,13 +4470,17 @@
         #grimoire .sp-title h2::before,#grimoire .sp-title h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--blood-bright))}
         #grimoire .sp-title h2::after{transform:scaleX(-1)}
         #grimoire .sp-title p{max-width:520px;margin:8px auto 0;font-size:.92rem;line-height:1.5;color:var(--bone-dim)}
-        #grimoire .sp-cols{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:22px;align-items:start}
+        #grimoire .sp-cols{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:22px;align-items:start;position:relative}
+        #grimoire #grArtCol{position:relative}
         @media (max-width:640px){#grimoire .sp-cols{grid-template-columns:1fr}}
         #grimoire .art{--el:#aaa;position:relative;display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),radial-gradient(circle at 50% 45%,#261b1b,#0a0808 75%);border:2px solid var(--line-strong);outline:1px solid var(--blood);outline-offset:-8px}
         #grimoire .art img{width:100%;height:100%;object-fit:cover}
         #grimoire .art-el{font-size:5rem;filter:drop-shadow(0 0 18px var(--el))}
         #grimoire .art-cat{position:absolute;left:14px;bottom:12px;font-size:1.2rem;opacity:.85}
         #grimoire .art-rk{position:absolute;top:12px;right:12px;padding:2px 8px;background:var(--rk,var(--blood));color:var(--rkText,#fff);border:1px solid var(--rk,var(--blood-bright));font-family:var(--font-mono);font-size:.62rem;letter-spacing:1px;box-shadow:0 0 10px -3px var(--rk,var(--blood-bright))}
+        #grimoire .gr-art-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;border-radius:4px}
+        #grimoire .gr-art-placeholder{font-size:5rem;filter:drop-shadow(0 0 18px var(--el,var(--bone-dim)));display:block;width:100%;height:100%;display:grid;place-items:center}
+        #grimoire .gr-art-rank{position:absolute;top:12px;right:12px;padding:2px 8px;background:var(--rk,var(--blood));color:var(--rkText,#fff);border:1px solid var(--rk,var(--blood-bright));font-family:var(--font-mono);font-size:.62rem;letter-spacing:1px;box-shadow:0 0 10px -3px var(--rk,var(--blood-bright))}
         #grimoire .art-cap{position:absolute;right:14px;bottom:12px;font-family:var(--font-mono);font-size:.5rem;letter-spacing:2px;color:var(--bone-dim);text-transform:uppercase}
         #grimoire .learn {
             width: 100%;
@@ -4922,9 +4926,6 @@
         #combate .cx-img .big{font-size:clamp(3rem,8vw,4.6rem);filter:drop-shadow(0 0 14px var(--el,var(--rkc)))}
         #combate .cx-img img{max-width:88%;max-height:88%;object-fit:contain}
         #combate .cx-img .rkb{position:absolute;top:10px;right:12px;padding:3px 9px;background:var(--rkc);color:#050505;font-family:var(--font-mono);font-size:.64rem;font-weight:700;letter-spacing:1px}
-        #grimoire .art{position:relative;display:grid;place-items:center;aspect-ratio:1/1;background:radial-gradient(ellipse at 50% 25%,#1d1719,#070606 75%);border:1px solid var(--line-strong);outline:2px solid rgba(138,20,32,.4);outline-offset:4px;overflow:hidden;margin:0 auto 12px;max-width:240px}
-        #grimoire .art img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-        #grimoire .art .art-rk{position:absolute;bottom:8px;right:12px;padding:3px 9px;background:rgba(0,0,0,.6);color:#fff;font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:1px;border:1px solid var(--line-strong)}
         #combate .cx-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-strong)}
         #combate .cx-tabs button{padding:9px;background:transparent;border:0;color:var(--bone-dim);font-family:var(--font-mono);font-size:.68rem;letter-spacing:2px;cursor:pointer}
         #combate .cx-tabs button.on{background:rgba(138,20,32,.4);color:#fff}
@@ -8993,9 +8994,9 @@ function renderIdentity() {
             const known = grKnown().includes(nome), why = grWhy(s), img = (grE().imagens || {})[nome] || m[2], last = grLast[nome];
             const rkC = rankVar(rk), rkT = rankText(rk);
             T.innerHTML = `<h2>${idEsc(nome)}</h2><p>${idEsc(x)}</p>`;
-            A.innerHTML = `<div class="art" data-gr-art style="--el:${m[1]};--rk:${rkC};--rkText:${rkT}" title="Clique para colocar a arte da magia (Shift+clique remove)">${img ? `<img src="${img}" alt="${idEsc(nome)}">` : `<span class="art-el">${m[0]}</span><span class="art-cat">${GR_CAT[cat]}</span><span class="art-cap">arte · placeholder</span>`}<span class="art-rk">RANK ${rk}</span></div>
-                <button type="button" class="learn ${known ? 'forget' : ''}" data-gr-learn="${idEsc(nome)}" ${!known && why ? 'disabled' : ''}>${known ? 'Esquecer' : 'Aprender'}</button>
-                    ${!known && why ? `<div class="why">${idEsc(why)}</div>` : ''}`;
+            A.innerHTML = img ? `<img src="${img}" alt="${idEsc(nome)}" data-gr-art style="--el:${m[1]};--rk:${rkC};--rkText:${rkT}" title="Clique para colocar a arte da magia (Shift+clique remove)" class="gr-art-img">` : `<span data-gr-art style="--el:${m[1]};--rk:${rkC};--rkText:${rkT}" title="Clique para colocar a arte da magia (Shift+clique remove)" class="gr-art-placeholder">${m[0]}</span><span class="gr-art-rank">RANK ${rk}</span>`;
+            const btnHtml = `<button type="button" class="learn ${known ? 'forget' : ''}" data-gr-learn="${idEsc(nome)}" ${!known && why ? 'disabled' : ''}>${known ? 'Esquecer' : 'Aprender'}</button>${!known && why ? `<div class="why">${idEsc(why)}</div>` : ''}`;
+            A.innerHTML += btnHtml;
             const rows = [['Categoria', `${GR_CAT[cat]} ${cat}`], ['Elemento', `${m[0]} ${el}`],
                 ['Rank', `<span class="rk" style="--rk:${rkC}">Rank ${rk}</span> · custo ${R.custo} SAN${known ? ' · ★ equipada' : why ? ' · ' + idEsc(why) : ' · você pode aprender'}`, true],
                 ['Alcance', alc], ['Área', area]];
