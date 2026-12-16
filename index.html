@@ -6871,32 +6871,32 @@ function updateOrganizationDetails(organization) {
         // =============================================
         const RACE_INFO = {
             'Humano': {
-                ic: '👤',
+                ic: '👤', img: 'assets/Raças/raca_humano.png',
                 desc: 'O tipo-base da espécie. Não carrega a marca do Outro Lado, mas também não tem a marca que denunciaria um deles. Aceita qualquer organização e se adapta rápido a qualquer cidade.',
                 skills: ['Adaptabilidade', 'Rede de contatos', 'Sem preço racial']
             },
             'Vampiro': {
-                ic: '🧛',
+                ic: '🧛', img: 'assets/Raças/raca_vampiro.png',
                 desc: 'Sobrevivente de uma linhagem que negocia sangue por tempo. Mais rápido e mais resistente que um humano comum, mas a sede nunca desaparece — e o sol cobra o preço.',
                 skills: ['Sede antiga', 'Regenereração', 'Predador noturno']
             },
             'Licantropo': {
-                ic: '🐺',
+                ic: '🐺', img: 'assets/Raças/raca_licantropo.png',
                 desc: 'Metade humano, metade fera. A lua decide quem comanda. Nos outros dias, a pessoa recupera a própria força — e a própria fome.',
                 skills: ['Fúria lunar', 'Instinto predador', 'Regenereração']
             },
             'Celestial': {
-                ic: '👑',
+                ic: '👑', img: 'assets/Raças/raca_celestial.png',
                 desc: 'Tocado por algo acima da cidade. Os velhos chamam de escolhido; a polícia chama de incidente. A marca não pede licença e não aceita silêncio.',
                 skills: ['Sinal celeste', 'Palavra antiga', 'Aura Luzida']
             },
             'Demônio': {
-                ic: '😈',
+                ic: '😈', img: 'assets/Raças/raca_demonio.png',
                 desc: 'Contrato assinado antes de saber o preço. O poder vem pronto, a dívida vem depois — e o cobrador já sabe o seu nome.',
                 skills: ['Pacto de sangue', 'Chama interna', 'Maldição suspensa']
             },
             'Híbrido': {
-                ic: '🧬',
+                ic: '🧬', img: 'assets/Raças/raca_hibrido.png',
                 desc: 'Metade de uma coisa, metade de outra. Nenhuma regra se aplica inteira: os outros lados te aceitam pela metade, e o que sobra fica com você.',
                 skills: ['Herança dupla', 'Instinto híbrido', 'Forma instável']
             }
@@ -6931,8 +6931,9 @@ function updateOrganizationDetails(organization) {
             if (!grid) return;
             const current = (state.personal || {}).raca || '';
             grid.innerHTML = RACE_ORDER.map(nome => {
-                const info = RACE_INFO[nome] || { ic: '✦' };
-                return `<button type="button" class="rc-face ${nome === current ? 'selected' : ''}" data-value="${idEsc(nome)}" title="${idEsc(nome)}" aria-label="Raça ${idEsc(nome)}">${rcPlaceholderSVG(nome, info.ic)}<span class="rc-face-name">${idEsc(nome)}</span></button>`;
+                const info = RACE_INFO[nome] || { ic: '✦', img: '' };
+                const imgTag = info.img ? `<img src="${info.img}" alt="${idEsc(nome)}" class="rc-face-img">` : rcPlaceholderSVG(nome, info.ic);
+                return `<button type="button" class="rc-face ${nome === current ? 'selected' : ''}" data-value="${idEsc(nome)}" title="${idEsc(nome)}" aria-label="Raça ${idEsc(nome)}">${imgTag}<span class="rc-face-name">${idEsc(nome)}</span></button>`;
             }).join('');
         }
 
@@ -6961,9 +6962,9 @@ function updateOrganizationDetails(organization) {
                 return;
             }
 
-            const info = RACE_INFO[nome] || { ic: '✦', desc: '', skills: [] };
+            const info = RACE_INFO[nome] || { ic: '✦', img: '' };
             const mods = RACE_MODS[nome] || { hp: 0, sp: 0, san: 0 };
-            portrait.innerHTML = rcPlaceholderSVG(nome, info.ic);
+            portrait.innerHTML = info.img ? `<img src="${info.img}" alt="${idEsc(nome)}" class="rc-portrait-img">` : rcPlaceholderSVG(nome, info.ic);
             pname.textContent = nome;
             rname.textContent = nome;
             rdesc.textContent = info.desc || '';
